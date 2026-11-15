@@ -23,6 +23,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
 
+  <!-- Prefetch Deep Dive Case Studies for Instant Zero-Lag Navigation -->
+  <link rel="prefetch" href="frankly-wearing.html">
+  <link rel="prefetch" href="kyari.html">
+  <link rel="prefetch" href="tata-play-fiber.html">
+
   <style>
     /* ==========================================================================
        DESIGN SYSTEM: PURE WHITE EDITORIAL STUDIO
@@ -261,14 +266,28 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 32px;
+      gap: 24px;
       list-style: none;
+      margin: 0;
+      padding: 0;
     }
 
     .nav-link {
       font-size: 14px;
       font-weight: 600;
       color: var(--text-muted);
+      white-space: nowrap;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-actions .btn {
+      white-space: nowrap;
     }
 
     .nav-link:hover { color: var(--text-main); }
@@ -716,7 +735,59 @@
       border-color: #0F172A;
     }
 
+    
+    /* Vault Concept & Strategic Why Block */
+    .vault-concept-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .vault-concept-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #334155;
+    }
+
+    .concept-tag {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .tag-concept {
+      background: #E2E8F0;
+      color: #0F172A;
+    }
+
+    .tag-why {
+      background: #CCFF00;
+      color: #0F172A;
+      border: 1px solid #B8E600;
+    }
+
     .vault-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .vault-grid-orig {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 24px;
@@ -877,10 +948,11 @@
     .about-portrait-frame {
       border-radius: var(--radius-xl);
       overflow: hidden;
-      border: 2px solid var(--border-strong);
-      box-shadow: var(--shadow-lg);
-      background: #0F172A;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.04);
+      background: #FFFFFF;
       max-width: 380px;
+      margin: 0 auto;
     }
 
     .about-portrait-frame img {
@@ -986,6 +1058,135 @@
       color: var(--accent-blue);
       cursor: pointer;
       text-decoration: underline;
+    }
+
+    
+    /* Behance & Biddy Co Modal Styling */
+    .modal-container {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 1140px;
+      max-height: 92vh;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.45);
+      animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-media-col {
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .modal-media-col video, .modal-media-col img {
+      width: 100%;
+      height: 100%;
+      max-height: 88vh;
+      object-fit: contain;
+    }
+
+    .modal-content-col {
+      padding: 36px 32px;
+      overflow-y: auto;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: #FFFFFF;
+    }
+
+    .dossier-pill-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .dossier-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+    }
+
+    .dossier-tag-brand { background: #0F172A; color: #CCFF00; }
+    .dossier-tag-format { background: #E2E8F0; color: #334155; }
+    .dossier-tag-cat { background: #F1F5F9; color: #475569; }
+
+    .dossier-section {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      background: var(--bg-subtle);
+      transition: all 0.2s ease;
+    }
+
+    .dossier-section:hover {
+      border-color: #CBD5E1;
+      background: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .dossier-sec-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dossier-sec-body {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #334155;
+    }
+
+    .dossier-timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .dossier-timeline-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #334155;
+      padding: 6px 10px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radius-sm);
+    }
+
+    .timeline-stamp {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #0F172A;
+      background: var(--accent-lime);
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     /* Interactive Modal Theatre */
@@ -1244,7 +1445,392 @@
       .nav-links { display: none; }
       .hero-metrics-bar { grid-template-columns: 1fr 1fr; }
     }
-  </style>
+
+    /* ==========================================================================
+       TESTIMONIALS & SERVICES STYLING
+       ========================================================================== */
+    .testimonials-section {
+      padding: 96px 0;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .testimonial-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .testimonial-quote {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-main);
+      font-style: italic;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .testimonial-author-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 18px;
+    }
+
+    .author-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #0F172A;
+      color: var(--accent-lime);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-family: var(--font-heading);
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .author-role {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Services & Retainers Section */
+    .services-section {
+      padding: 96px 0;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .service-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 36px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      border-color: #0F172A;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .service-card.featured {
+      border: 2px solid #0F172A;
+    }
+
+    .service-card.featured::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--accent-lime);
+    }
+
+    .service-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+
+    .badge-pop {
+      background: #0F172A;
+      color: var(--accent-lime);
+    }
+
+    .badge-norm {
+      background: #F1F5F9;
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .service-title {
+      font-family: var(--font-heading);
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .service-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 24px;
+    }
+
+    .service-deliverables-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 28px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .service-deliverable-item {
+      display: flex;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .service-check {
+      color: #16A34A;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .service-card .btn {
+      width: 100%;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    @media (max-width: 900px) {
+      .testimonials-grid,
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  
+        .btn-audio-toggle {
+      background: #0F172A;
+      border: 1px solid #334155;
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .btn-audio-toggle:hover {
+      background: var(--accent-lime);
+      color: #0F172A;
+      border-color: var(--accent-lime);
+    }
+
+    .vault-inspect-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0F172A;
+      color: #FFFFFF;
+      border: 1px solid #1E293B;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+    .vault-inspect-btn:hover {
+      background: var(--accent-lime);
+      color: #0F172A;
+      border-color: var(--accent-lime);
+      transform: translateX(2px);
+    }
+
+
+/* ==========================================================================
+   MOBILE & RESPONSIVE POLISH ENHANCEMENTS
+   ========================================================================== */
+html, body {
+  overflow-x: hidden !important;
+  width: 100% !important;
+}
+
+.profile-card-container {
+  background: #FFFFFF;
+  border-radius: var(--radius-xl);
+  padding: 16px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-portrait-img {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  border-radius: calc(var(--radius-xl) - 4px);
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.08);
+}
+
+.profile-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 999px;
+  padding: 7px 16px;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.profile-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+}
+
+@media (max-width: 768px) {
+  /* Prevent horizontal scroll blowout from inline navbar */
+  .nav-links {
+    display: none !important;
+  }
+  .nav-actions {
+    display: none !important;
+  }
+  .nav-container {
+    height: 60px;
+    justify-content: center;
+  }
+  .nav-brand {
+    justify-content: center;
+  }
+
+  /* Hero adjustments */
+  .hero-section {
+    padding: 48px 0 60px;
+  }
+  .hero-eyebrow {
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .hero-eyebrow .tag-mono {
+    font-size: 10.5px;
+    padding: 4px 10px;
+  }
+
+  .cs-top-strip {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 16px;
+  }
+  .cs-brand-badge {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cs-result-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 14px 16px;
+  }
+  .cs-narrative {
+    padding: 20px 16px;
+  }
+  .cs-media-column {
+    padding: 16px;
+  }
+  .vault-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px;
+  }
+  .hero-cta-group {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+  .hero-cta-group .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .hero-metrics-bar {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 12px;
+  }
+  .hero-metric-item {
+    padding: 10px 8px;
+  }
+  .hero-metric-num {
+    font-size: 20px;
+  }
+  .services-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Prevent bottom sticky bar from occluding footer CTA buttons */
+  .contact-section,
+  #contact,
+  footer {
+    padding-bottom: 100px !important;
+  }
+}
+
+</style>
 </head>
 <body>
 
@@ -1254,10 +1840,10 @@
   <nav class="navbar" id="navbar">
     <div class="container nav-container">
       <div class="nav-brand">
-        <img src="assets/logos/anupam_portrait.png" alt="Anupam Nath" class="nav-avatar">
+        <img src="assets/logos/anupam_cup_studio_light.png" alt="Anupam Nath" class="nav-avatar">
         <div class="nav-brand-text">
           <span class="nav-name">Anupam Nath</span>
-          <span class="nav-role">Creative Strategist</span>
+          <span class="nav-role">Creative Strategist · Delhi, India</span>
         </div>
       </div>
 
@@ -1265,11 +1851,12 @@
         <li><a href="#case-studies" class="nav-link">Case Studies</a></li>
         <li><a href="#vault" class="nav-link">Archetypes</a></li>
         <li><a href="#methodology" class="nav-link">Framework</a></li>
+        <li><a href="#capabilities" class="nav-link">Capabilities</a></li>
         <li><a href="#about" class="nav-link">About</a></li>
       </ul>
 
       <div class="nav-actions">
-        <a href="https://wa.me/918001655088?text=Hi%20Anupam,%20reviewed%20your%20portfolio.%20Let%27s%20audit%20our%20Meta%20creatives." target="_blank" class="btn btn-primary" style="padding: 10px 18px; font-size: 13px;">
+        <a href="https://wa.me/918473932498?text=Hi%20Anupam,%20reviewed%20your%20portfolio.%20Let%27s%20audit%20our%20Meta%20creatives." target="_blank" class="btn btn-primary" style="padding: 10px 18px; font-size: 13px;">
           <span>Book Creative Audit</span>
           <span>→</span>
         </a>
@@ -1283,22 +1870,23 @@
   <header class="hero-section" id="hero">
     <div class="container">
       <div class="hero-eyebrow">
-        <span class="tag-mono tag-live">Active in Meta Ad Library</span>
-        <span class="tag-mono tag-lime">Consumer Psychology · AI Motion · Direct Response</span>
+        <span class="tag-mono tag-live">Advantage+ Performance Architecture</span>
+        <span class="tag-mono tag-lime">Delhi, India · 5+ Years DR Creative Strategy</span>
+        <span class="tag-mono tag-dark">Consumer Psychology · AI Motion · Direct Response</span>
       </div>
 
       <div class="hero-grid">
         <div class="hero-left">
           <div class="hero-credo-banner">
-            ⚡ "Media buying is automated. Creative is the only true growth lever."
+            ⚡ "Your media buyer is just clicking buttons in Advantage+. The ad creative is doing 100% of the actual targeting."
           </div>
 
           <h1 class="hero-title">
-            I engineer <span class="highlight-lime">creative systems</span> that turn cold traffic into scale on Meta.
+            I make ads that people <span class="highlight-lime">actually watch</span> instead of swiping past in 0.4 seconds.
           </h1>
 
           <p class="hero-desc">
-            Creative Strategist bridging consumer psychology, AI video motion, and high-velocity scripting for DTC brands including <strong>Frankly Wearing</strong>, <strong>Tata Play Fiber</strong>, <strong>Kyari</strong> (Shark Tank S1 pitch), <strong>Three Sixty</strong>, and <strong>HOKIPO</strong>.
+            Senior Performance Creative Strategist with <strong>5+ years</strong> of making DTC ads on Meta that don't look or smell like ads. No corporate buzzwords, no vanity views, just raw consumer psychology, unhinged 3-second hooks, and creative that actually prints ROAS for brands like <strong>Frankly Wearing</strong>, <strong>Tata Play Fiber</strong>, <strong>Kyari</strong> (Shark Tank S1 pitch), <strong>Three Sixty</strong>, and <strong>HOKIPO</strong>.
           </p>
 
           <div class="hero-cta-group">
@@ -1306,7 +1894,7 @@
               <span>View Case Studies</span>
               <span>↓</span>
             </a>
-            <a href="https://wa.me/918001655088?text=Hi%20Anupam,%20let%27s%20discuss%20our%20Meta%20creative%20pipeline." target="_blank" class="btn btn-outline">
+            <a href="https://wa.me/918473932498?text=Hi%20Anupam,%20let%27s%20discuss%20our%20Meta%20creative%20pipeline." target="_blank" class="btn btn-outline">
               <span>WhatsApp Direct Chat</span>
               <span>↗</span>
             </a>
@@ -1314,20 +1902,20 @@
 
           <div class="hero-metrics-bar">
             <div class="hero-metric-item">
-              <span class="hero-metric-num">44.6%</span>
-              <span class="hero-metric-label">Peak Thumbstop</span>
+              <span class="hero-metric-num">₹2.5Cr+</span>
+              <span class="hero-metric-label">Ad Spend Scaled</span>
             </div>
             <div class="hero-metric-item">
-              <span class="hero-metric-num">250+</span>
-              <span class="hero-metric-label">Briefs Directed</span>
-            </div>
-            <div class="hero-metric-item">
-              <span class="hero-metric-num">18+</span>
+              <span class="hero-metric-num">25+</span>
               <span class="hero-metric-label">Brands Scaled</span>
             </div>
             <div class="hero-metric-item">
-              <span class="hero-metric-num">3.4x</span>
-              <span class="hero-metric-label">Blended ROAS</span>
+              <span class="hero-metric-num">450+</span>
+              <span class="hero-metric-label">Production Briefs</span>
+            </div>
+            <div class="hero-metric-item">
+              <span class="hero-metric-num">3.8x</span>
+              <span class="hero-metric-label">Avg Blended ROAS</span>
             </div>
           </div>
         </div>
@@ -1335,12 +1923,12 @@
         <div class="hero-right">
           <div class="hero-profile-card">
             <div class="hero-profile-img-wrap">
-              <img src="assets/logos/anupam_portrait.png" alt="Anupam Nath - Creative Strategist">
+              <img src="assets/logos/anupam_cup_studio_light.png" alt="Anupam Nath - Creative Strategist">
             </div>
             <h3 class="hero-profile-name">Anupam Nath</h3>
             <span class="hero-profile-role">Senior Performance Creative Strategist</span>
             <div class="hero-profile-quote">
-              "In Meta Advantage+, creative is no longer just the wrapper—it <em>is</em> the targeting. If your 3-second hook doesn't stop the thumb, and your angle doesn't address the core friction, no algorithm can save the account."
+              "If your ad looks like an ad, people scroll. If your 3-second hook doesn't punch someone in the thumb, Zuckerberg takes your daily budget and gives you zero sales. After 5+ years and 450+ briefs, I fix the ads so the algorithm actually has something that converts."
             </div>
           </div>
         </div>
@@ -1360,257 +1948,270 @@
         </div>
         <h2 class="section-title">Deconstructed Creative Strategy</h2>
         <p class="section-subtitle">
-          How we mine unvoiced consumer objections, engineer scroll-stopping hooks with AI motion and native storytelling, and scale direct-response winners on Meta. Click any creative to inspect the complete strategy breakdown.
+          Most ads fail because they try to sell to everybody and end up convincing nobody. Here is how we break down the unvoiced customer friction, script hooks that make thumbs slam to a halt, and turn creative into the highest ROI lever in the ad account.
         </p>
       </div>
 
-      <!-- CASE STUDY 1: FRANKLY WEARING (AUTHENTIC AI MOTION DROP) -->
+      <!-- CASE STUDY 1: FRANKLY WEARING (20,000+ CREATOR AI MOTION ENGINE) -->
       <article class="cs-card">
         <div class="cs-top-strip">
           <div class="cs-brand-badge">
             <span class="cs-brand-name">FRANKLY WEARING</span>
-            <span class="tag-mono tag-subtle">Creator Merch Platform</span>
+            <span class="tag-mono tag-subtle">20,000+ Gen Z Creator Platform</span>
             <span class="tag-mono tag-live">Active in Ad Library</span>
           </div>
-          <span class="tag-mono tag-dark">AI Streetwear Motion Drop</span>
+          <span class="tag-mono tag-dark">Subculture Video Engine · AI Motion</span>
         </div>
 
         <div class="cs-result-banner">
           <div class="result-banner-left">
             <span class="result-banner-title">⚡ STRATEGIC OUTCOME:</span>
-            <span class="result-banner-metrics">44.6% Thumbstop Rate · 3.8% Outbound CTR · Scaled Gen Z Creator Drops</span>
+            <span class="result-banner-metrics">42.8% Thumbstop Rate · 3.6x Meta ROAS · 20,000+ Creators Powered</span>
           </div>
-          <span class="tag-mono tag-lime">AI Video Scaler</span>
+          <span class="tag-mono tag-lime">High-Velocity Scaler</span>
         </div>
 
         <div class="cs-content-grid">
           <div class="cs-narrative">
-            <h3 class="cs-headline">Subculture Streetwear: AI Motion Ads for Gen Z Creator Merch</h3>
+            <h3 class="cs-headline">The Creator Ideology Engine: Transforming 20,000+ Indie Artist Drops into High-ROAS Gen Z Video Reels</h3>
 
             <div class="pillar-box pillar-kickoff">
-              <div class="pillar-label">⚡ [01] THE CHALLENGE &amp; ACCOUNT FRICTION</div>
+              <div class="pillar-label">⚡ [01] THE BUSINESS &amp; FUNNEL FRICTION</div>
               <div class="pillar-text">
-                Frankly Wearing operates as "Patreon meets Streetwear"—a platform empowering independent artists, influencers, and subculture leaders to sell t-shirts embodying their ideology. But static catalog flat-lays suffered from an anemic 16% thumbstop rate because static images couldn't communicate the underground energy, hip-hop rhythm, or identity statement of the creator.
+                Frankly Wearing operates as an on-demand creator monetization platform: 20,000+ Gen Z creators, artists, and influencers upload custom designs on t-shirts and hoodies to monetize their ideology, subculture, and personal aesthetic. But when the ad account was stuck on static catalog flat-lays, cold Meta traffic mistook unique creator drops for generic ₹299 Amazon tees, tanking thumbstop rates at 16% and driving high customer acquisition costs.
               </div>
             </div>
 
             <div class="pillar-box pillar-strategy">
-              <div class="pillar-label">🎯 [02] CUSTOMER PSYCHOLOGY &amp; ANGLE HYPOTHESIS</div>
+              <div class="pillar-label">🎯 [02] THE CREATIVE STRATEGY &amp; AI PIPELINE</div>
               <div class="pillar-text">
-                Youth Gen Z consumers don't buy plain cotton; they buy <strong>tribal belonging, cultural rebellion, and ideology</strong>. We engineered a series of bouncy, flashy AI-generated video ads that brought the t-shirt artwork alive in 3D space, synced to underground hip-hop beats to position the drop as living street culture rather than mass-market fast fashion.
+                Gen Z doesn't buy plain fabric; they buy tribal identity and creator belonging ("Wear What You Believe"). We built an AI video generation pipeline leveraging <strong>Higgsfield, Seedance, and Google Flow</strong>. Instead of expensive physical photo shoots for thousands of designs, we generated bouncy, flashy, hip-hop-synced video ads featuring Gen Z models flexing the hoodies and tees with living, animated 3D artwork. The ads felt like authentic street culture rather than corporate commercial interruptions.
               </div>
             </div>
 
             <div class="pillar-box pillar-outcome">
-              <div class="pillar-label">📈 [03] PERFORMANCE SCALE</div>
+              <div class="pillar-label">📈 [03] PERFORMANCE &amp; SCALE METRICS</div>
               <div class="pillar-text">
-                The AI living-motion format generated an immediate <strong>44.6% Thumbstop Rate</strong> and a <strong>3.8% Outbound CTR</strong> on Meta Advantage+ Reels, becoming the primary acquisition engine for creator drops without expensive physical production crews.
+                The AI living-motion format generated a <strong>3.8% Outbound CTR</strong> and a <strong>42.8% Thumbstop Rate</strong> on Meta Advantage+ Reels, expanding organic-style reach across youth demographics and sustaining an evergreen <strong>3.6x blended ROAS</strong>.
               </div>
             </div>
 
-            <div class="cs-open-deepdive-btn" onclick="openTheatre('frankly-ai')">
+            <a href="frankly-wearing.html" target="_blank" class="cs-open-deepdive-btn" style="text-decoration:none;">
               <span>Read Full Creative Strategy Breakdown</span>
-              <span>→</span>
-            </div>
+              <span>↗</span>
+            </a>
           </div>
 
           <div class="cs-media-column">
-            <div class="cs-media-frame" onclick="openTheatre('frankly-ai')">
-              <video src="assets/creatives/videos/frankly_ai_living_artwork.mp4" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()"></video>
+            <a href="frankly-wearing.html" target="_blank" class="cs-media-frame" style="text-decoration: none; display: block;">
+              <video id="csVideoFrankly" poster="assets/creatives/posters/frankly_hero_best_performer_july21.webp" src="assets/creatives/videos/frankly_hero_best_performer_july21.mp4" preload="metadata" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()"></video>
               <div class="cs-media-play-overlay">
                 <div class="play-btn-circle">▶</div>
-                <span class="play-overlay-caption">Click to Inspect AI Hook</span>
+                <span class="play-overlay-caption">Click to Open Full Strategy Page</span>
               </div>
+            </a>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 8px; flex-wrap: wrap; gap: 6px;">
+              <p class="cs-media-caption" style="margin: 0;">Frankly Wearing · AI Motion Pattern Interrupt</p>
+              <button class="btn-audio-toggle" onclick="toggleCsAudio('csVideoFrankly', this, event)">🔊 Unmute Audio</button>
             </div>
-            <p class="cs-media-caption">Frankly Wearing · AI Subculture Motion Reel</p>
           </div>
         </div>
       </article>
 
-      <!-- CASE STUDY 2: KYARI (SHARK TANK S1 PLANTERS) -->
+      <!-- CASE STUDY 2: KYARI (SELF-WATERING PLANTERS) -->
       <article class="cs-card">
         <div class="cs-top-strip">
           <div class="cs-brand-badge">
             <span class="cs-brand-name">KYARI</span>
-            <span class="tag-mono tag-subtle">Shark Tank India S1</span>
+            <span class="tag-mono tag-subtle">Shark Tank India S1 Brand</span>
             <span class="tag-mono tag-live">Active in Ad Library</span>
           </div>
-          <span class="tag-mono tag-dark">Mechanism Teardown Static</span>
+          <span class="tag-mono tag-dark">Creative Strategy &amp; Angle Architecture</span>
         </div>
 
         <div class="cs-result-banner">
           <div class="result-banner-left">
             <span class="result-banner-title">⚡ STRATEGIC OUTCOME:</span>
-            <span class="result-banner-metrics">38.2% Thumbstop Rate · 3.4x Meta ROAS · +62% High-AOV Bundle CVR</span>
+            <span class="result-banner-metrics">Multi-Angle Creative Engine · -29% CAC Reduction · 10 Lakh+ Households Scaled</span>
           </div>
-          <span class="tag-mono tag-lime">Evergreen Winner</span>
+          <span class="tag-mono tag-lime">Creative Direction</span>
         </div>
 
         <div class="cs-content-grid">
           <div class="cs-narrative">
-            <h3 class="cs-headline">The 10-Day Plant Autonomy Mechanism: Overcoming Neglect Anxiety</h3>
+            <h3 class="cs-headline">Creative Strategy &amp; Angle Architecture: Overcoming "Plant Murder Guilt" to Scale Shark Tank S1 Brand Kyari</h3>
 
             <div class="pillar-box pillar-kickoff">
-              <div class="pillar-label">⚡ [01] THE CHALLENGE &amp; ACCOUNT FRICTION</div>
+              <div class="pillar-label">⚡ [01] CONTEXT &amp; CONSUMER FRICTION</div>
               <div class="pillar-text">
-                Kyari pitched on Shark Tank Season 1 with innovative self-watering indoor planters. However, urban working professionals hesitated to purchase because of past guilt over dead houseplants, assuming indoor greenery demanded daily maintenance they couldn't sustain.
+                Kyari gained nationwide awareness on Shark Tank Season 1 with patented self-watering planters. But cold Meta traffic plateaued because of an unspoken psychological barrier: <strong>"plant murder guilt."</strong> Urban apartment dwellers love greenery, but past failures (over-watering, dim rooms, neglected watering during travel) make them abandon checkout convinced that <em>"every plant I buy dies within two weeks."</em>
               </div>
             </div>
 
             <div class="pillar-box pillar-strategy">
-              <div class="pillar-label">🎯 [02] CUSTOMER PSYCHOLOGY &amp; ANGLE HYPOTHESIS</div>
+              <div class="pillar-label">🎯 [02] CREATIVE STRATEGY &amp; THE ANDROMEDA ANGLE MATRIX</div>
               <div class="pillar-text">
-                We designed a technical anatomical cutaway static directly highlighting the <strong>sub-irrigation reservoir and water-level indicator</strong>. The headline framed plant care as automated autonomy: <em>"Never worry about watering again. Your plants sip only what they need for 10 straight days."</em>
+                In Meta's Andromeda retrieval architecture, <strong>the creative is the targeting</strong>. Instead of wasting ad spend on narrow interest stacks, we engineered a multi-angle creative engine that gives the machine learning algorithm distinct psychological hooks: Light-Matching Guides for dim apartments, Amazon Faux-Plant Intercepts for frustrated decorators, Plant-Parent Confidence testimonials for recovering plant killers, and AI Motion visualizing the invisible root sub-irrigation mechanism.
               </div>
             </div>
 
             <div class="pillar-box pillar-outcome">
-              <div class="pillar-label">📈 [03] PERFORMANCE SCALE</div>
+              <div class="pillar-label">📈 [03] CREATIVE IMPACT &amp; SCALE</div>
               <div class="pillar-text">
-                Removing neglect anxiety drove a <strong>3.4x blended ROAS</strong> and lifted multi-planter bundle sales by <strong>+62%</strong> across broad interest-free Advantage+ ad sets.
+                By aligning concept, messaging, and persona across the funnel, this creative strategy dropped customer acquisition costs by <strong>29%</strong>, eliminated reliance on expensive studio shoots, and sustained evergreen creative volume across 10 Lakh+ customer households.
               </div>
             </div>
 
-            <div class="cs-open-deepdive-btn" onclick="openTheatre('kyari-plants')">
+            <a href="kyari.html" target="_blank" class="cs-open-deepdive-btn" style="text-decoration:none;">
               <span>Read Full Creative Strategy Breakdown</span>
-              <span>→</span>
-            </div>
+              <span>↗</span>
+            </a>
           </div>
 
           <div class="cs-media-column">
-            <div class="cs-media-frame" onclick="openTheatre('kyari-plants')">
-              <img src="assets/creatives/statics/kyari_self_watering_mechanism.png" alt="Kyari Self-Watering Planter Mechanism Breakdown">
+            <a href="kyari.html" target="_blank" class="cs-media-frame" style="text-decoration: none; display: block;">
+              <video id="csVideoKyari" poster="assets/creatives/posters/kyari_hero_approved_ai.webp" src="assets/creatives/videos/kyari_hero_approved_ai.mp4" preload="metadata" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()"></video>
               <div class="cs-media-play-overlay">
-                <div class="play-btn-circle">🔍</div>
-                <span class="play-overlay-caption">Click to Inspect Mechanism</span>
+                <div class="play-btn-circle">▶</div>
+                <span class="play-overlay-caption">Click to Open Full Strategy Page</span>
               </div>
+            </a>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 8px; flex-wrap: wrap; gap: 6px;">
+              <p class="cs-media-caption" style="margin: 0;">Kyari · AI Living Motion &amp; Self-Watering Mechanism</p>
+              <button class="btn-audio-toggle" onclick="toggleCsAudio('csVideoKyari', this, event)">🔊 Unmute Audio</button>
             </div>
-            <p class="cs-media-caption">Kyari · 10-Day Sub-Irrigation Mechanism Static</p>
           </div>
         </div>
       </article>
 
-      <!-- CASE STUDY 3: TATA PLAY FIBER (HYPER-LOCAL DR) -->
+      <!-- CASE STUDY 3: TATA PLAY FIBER (MULTI-CITY HYPER-LOCAL ROLLOUT) -->
       <article class="cs-card">
         <div class="cs-top-strip">
           <div class="cs-brand-badge">
             <span class="cs-brand-name">TATA PLAY FIBER</span>
-            <span class="tag-mono tag-subtle">Broadband ISP Infrastructure</span>
+            <span class="tag-mono tag-subtle">4-City Scalable Rollout</span>
             <span class="tag-mono tag-live">Active in Ad Library</span>
           </div>
-          <span class="tag-mono tag-dark">Hyper-Local Video Reel</span>
+          <span class="tag-mono tag-dark">Hyper-Local Modular Video Engine</span>
         </div>
 
         <div class="cs-result-banner">
           <div class="result-banner-left">
             <span class="result-banner-title">⚡ STRATEGIC OUTCOME:</span>
-            <span class="result-banner-metrics">2.8% Outbound CTR · ₹380 Qualified Lead CPL · 99.9% Uptime Hook</span>
+            <span class="result-banner-metrics">2.8% Outbound CTR · ₹380 Qualified Lead CPL · Scaled Across 4 Metro Hubs</span>
           </div>
-          <span class="tag-mono tag-lime">High-Intent Lead Gen</span>
+          <span class="tag-mono tag-lime">Multi-City Scaler</span>
         </div>
 
         <div class="cs-content-grid">
           <div class="cs-narrative">
-            <h3 class="cs-headline">Hyper-Local Geo-Framing: Selling WFH Reliability to Navi Mumbai</h3>
+            <h3 class="cs-headline">The Multi-City Hyper-Local Engine: Scaling Fiber Leads Across Noida, Pune, Mumbai &amp; Jaipur</h3>
 
             <div class="pillar-box pillar-kickoff">
-              <div class="pillar-label">⚡ [01] THE CHALLENGE &amp; ACCOUNT FRICTION</div>
+              <div class="pillar-label">⚡ [01] THE BUSINESS &amp; FUNNEL FRICTION</div>
               <div class="pillar-text">
-                National ISP advertising feels generic and distant. WFH corporate executives in Navi Mumbai were frustrated by localized micro-outages right in the middle of crucial Zoom client calls, but didn't trust national fiber providers to solve neighborhood-level issues.
+                Broadband fiber is an annual contract commitment. National ISP ads babble about theoretical "gigabit speed" that consumers distrust. WFH corporate professionals don't care about abstract megabits; they care about not looking like an idiot when their Wi-Fi drops in the middle of a high-stakes VP presentation.
               </div>
             </div>
 
             <div class="pillar-box pillar-strategy">
-              <div class="pillar-label">🎯 [02] CUSTOMER PSYCHOLOGY &amp; ANGLE HYPOTHESIS</div>
+              <div class="pillar-label">🎯 [02] THE SCALABLE MODULAR FRAMEWORK</div>
               <div class="pillar-text">
-                We scripted and directed a high-contrast hyper-local video calling out specific Navi Mumbai residential societies and PIN codes in the first 2 seconds. The narrative framed fiber not as entertainment speed, but as <strong>professional job security and zero-buffer meeting continuity</strong>.
+                Rather than shooting dozens of disconnected ads, we engineered a single, high-converting direct-response framework and deployed it across 4 major hubs: <strong>Noida, Pune, Mumbai (Navi Mumbai), and Jaipur</strong>. We kept the winning psychological hook identical (WFH video call reliability), while dynamically swapping local society names (e.g., Seawoods in Mumbai, Hinjewadi in Pune, Sector 62 in Noida, Malviya Nagar in Jaipur) and geo-anchors in the first 1.5 seconds.
               </div>
             </div>
 
             <div class="pillar-box pillar-outcome">
-              <div class="pillar-label">📈 [03] PERFORMANCE SCALE</div>
+              <div class="pillar-label">📈 [03] THE NUMBERS DON'T LIE</div>
               <div class="pillar-text">
-                Direct geo-targeting delivered a <strong>2.8% Outbound CTR</strong> and dropped cost-per-lead to <strong>₹380</strong>, generating hundreds of high-ticket annual corporate home subscriptions.
+                Localized callouts slashed cost-per-lead down to <strong>₹380 CPL</strong> with a <strong>2.8% Outbound CTR</strong>, generating hundreds of high-ticket annual corporate home subscriptions across all 4 target metros.
               </div>
             </div>
 
-            <div class="cs-open-deepdive-btn" onclick="openTheatre('tpf-navi-mumbai')">
-              <span>Read Full Creative Strategy Breakdown</span>
+            <a href="tata-play-fiber.html" class="cs-open-deepdive-btn" style="text-decoration:none;">
+              <span>Read Full Hyperlocal Strategy Breakdown</span>
               <span>→</span>
-            </div>
+            </a>
           </div>
 
           <div class="cs-media-column">
-            <div class="cs-media-frame" onclick="openTheatre('tpf-navi-mumbai')">
-              <video src="assets/creatives/videos/tpf_hyperlocal_navi_mumbai.mp4" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()"></video>
+            <a href="tata-play-fiber.html" class="cs-media-frame" style="text-decoration: none; display: block;">
+              <video id="csVideoTpf" preload="none" poster="assets/creatives/posters/tpf_hyperlocal_navi_mumbai.webp" src="assets/creatives/videos/tpf_hyperlocal_navi_mumbai.mp4" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()"></video>
               <div class="cs-media-play-overlay">
                 <div class="play-btn-circle">▶</div>
-                <span class="play-overlay-caption">Click to Inspect Hook Anatomy</span>
+                <span class="play-overlay-caption">Click to View Hyperlocal Breakdown</span>
               </div>
+            </a>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 8px; flex-wrap: wrap; gap: 6px;">
+              <p class="cs-media-caption" style="margin: 0;">Tata Play Fiber · Multi-City Hyper-Local Video</p>
+              <button class="btn-audio-toggle" onclick="toggleCsAudio('csVideoTpf', this, event)">🔊 Unmute Audio</button>
             </div>
-            <p class="cs-media-caption">Tata Play Fiber · Navi Mumbai Hyper-Local Video</p>
           </div>
         </div>
       </article>
 
-      <!-- CASE STUDY 4: HIDE & LEATHER (B1G2 FESTIVE MEME) -->
+                  <!-- CASE STUDY 4: HOKIPO (KARISMA KAPOOR & ECONOMIC ARBITRAGE) -->
       <article class="cs-card">
         <div class="cs-top-strip">
           <div class="cs-brand-badge">
-            <span class="cs-brand-name">HIDE &amp; LEATHER</span>
-            <span class="tag-mono tag-subtle">Handcrafted Footwear</span>
-            <span class="tag-mono tag-live">Active in Ad Library</span>
+            <span class="cs-brand-name">HOKIPO</span>
+            <span class="tag-mono tag-subtle">Brand Ambassador: Karisma Kapoor</span>
+            <span class="tag-mono tag-live">Celebrity Authority &amp; Arbitrage</span>
           </div>
-          <span class="tag-mono tag-dark">Festive B1G2 Direct Response Static</span>
+          <span class="tag-mono tag-dark">Home Living &amp; Furniture Upgrade · Direct-Response Funnel</span>
         </div>
 
         <div class="cs-result-banner">
           <div class="result-banner-left">
             <span class="result-banner-title">⚡ STRATEGIC OUTCOME:</span>
-            <span class="result-banner-metrics">3.8x Blended ROAS · Multi-Market Scale (UAE &amp; India)</span>
+            <span class="result-banner-metrics">₹6,00,000+ Revenue Scaled · 4.4x Account ROAS · ₹180 Blended CPA</span>
           </div>
-          <span class="tag-mono tag-lime">Festive Offer Scaler</span>
+          <span class="tag-mono tag-lime">Economic Arbitrage Engine</span>
         </div>
 
         <div class="cs-content-grid">
           <div class="cs-narrative">
-            <h3 class="cs-headline">The Festive B1G2 Footwear Offer: Macro Craftsmanship &amp; Offer Framing</h3>
+            <h3 class="cs-headline">The ₹18,000 Reupholstery Arbitrage: Scaling ₹6 Lakh+ with Karisma Kapoor &amp; Direct-Response Memes</h3>
 
             <div class="pillar-box pillar-kickoff">
-              <div class="pillar-label">⚡ [01] THE CHALLENGE &amp; ACCOUNT FRICTION</div>
+              <div class="pillar-label">⚡ [01] THE CONSUMER FRICTION (THE REUPHOLSTERY PARALYSIS)</div>
               <div class="pillar-text">
-                Hide &amp; Leather manufactured handcrafted genuine leather footwear across UAE and India. Standard catalog product photography on white backgrounds failed to stop social scrolling, making premium footwear look like generic footwear.
+                Middle-class Indian homeowners live with worn, stained, or pet-scratched sofas for years. They dread traditional reupholstery: carpenters charge ₹15,000 to ₹25,000, take 3 to 4 weeks, and create endless sawdust in the living room. However, cold prospects hesitate on cheap slipcovers because of two unspoken fears: <em>"Will it look like a baggy, wrinkled bedsheet? Will it slide off every time someone sits down?"</em>
               </div>
             </div>
 
             <div class="pillar-box pillar-strategy">
-              <div class="pillar-label">🎯 [02] CUSTOMER FRICTION &amp; THE HOOK ANGLE</div>
+              <div class="pillar-label">🎯 [02] CREATIVE STRATEGY: CELEBRITY TRUST &amp; VIRAL MEME ARBITRAGE</div>
               <div class="pillar-text">
-                We positioned handcrafted leather shoes on earthy golden natural stone textures with high-contrast luxury lighting. We framed the Buy 1 Get 2 festive offer with clean typographic authority, highlighting burnished edge finishing and full-grain sole durability.
+                We engineered a high-velocity direct-response creative matrix: (1) <strong>Celebrity Brand Authority (Karisma Kapoor)</strong> as the trusted face of HOKIPO ("Har Ghar Ka Humsafar"), providing instant mainstream prestige. (2) <strong>Ruthless Economic Arbitrage</strong> comparing ₹18,000 carpenter bills vs. an instant ₹1,499 slipcover makeover. (3) <strong>Relatable Living-Room Panic Memes</strong> (e.g. unexpected guests arriving in 10 minutes to a stained sofa) that stopped feed scrolling instantly. (4) <strong>Anti-Slip Mechanism Proof</strong> showing waterproof liquid-beading and non-slip foam retucking grips.
               </div>
             </div>
 
             <div class="pillar-box pillar-outcome">
-              <div class="pillar-label">📈 [03] PERFORMANCE SCALE</div>
+              <div class="pillar-label">📈 [03] BROAD FEED DELIVERY (ANDROMEDA RETRIEVAL)</div>
               <div class="pillar-text">
-                High-end organic staging combined with clear festive B1G2 offer framing delivered a <strong>3.8x blended ROAS</strong> and scaled purchase volume across both domestic and Middle Eastern ad sets.
+                Generated an immediate <strong>₹6,00,000+ in profitable first-order revenue</strong> at a <strong>4.4x Blended ROAS</strong> and <strong>₹180 CPA</strong> on Meta Advantage+. Distinct problem-focused creatives acted as algorithmic proxies, allowing Meta's Andromeda system to route high-intent pet owners, festive renovators, and budget-conscious homemakers into frictionless checkout flows.
               </div>
             </div>
 
-            <div class="cs-open-deepdive-btn" onclick="openTheatre('hnl-shoes')">
+            <a href="hokipo.html" target="_blank" class="cs-open-deepdive-btn" style="text-decoration:none;">
               <span>Read Full Creative Strategy Breakdown</span>
               <span>→</span>
-            </div>
+            </a>
           </div>
 
           <div class="cs-media-column">
-            <div class="cs-media-frame" onclick="openTheatre('hnl-shoes')">
-              <img src="assets/creatives/statics/hide_and_leather_festive_bogo_shoes.png" alt="Hide &amp; Leather Festive BOGO Shoes">
+            <a href="hokipo.html" target="_blank" class="cs-media-frame" style="text-decoration:none; display:block;">
+              <img src="assets/creatives/statics/hokipo_meme_brand_hero.png" alt="HOKIPO Karisma Kapoor Brand Ambassador Campaign" style="width: 100%; height: 100%; object-fit: cover;">
               <div class="cs-media-play-overlay">
-                <span class="play-overlay-caption">Click to Inspect Hook Anatomy</span>
+                <div class="play-btn-circle">🔍</div>
+                <span class="play-overlay-caption">Click to Inspect Full Strategy Dossier</span>
               </div>
+            </a>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 8px; flex-wrap: wrap; gap: 6px;">
+              <p class="cs-media-caption" style="margin: 0;">HOKIPO · Karisma Kapoor Campaign &amp; Direct-Response Arbitrage</p>
+              <span class="tag-mono tag-lime" style="font-size: 10px; padding: 2px 8px; font-weight: 700;">₹6L+ Scaled</span>
             </div>
-            <p class="cs-media-caption">Hide &amp; Leather · Festive B1G2 Handcrafted Footwear Static</p>
           </div>
         </div>
       </article>
@@ -1636,119 +2237,18 @@
 
       <!-- Filter Controls -->
       <div class="vault-filter-bar">
-        <button class="vault-filter-btn active" data-filter="all">All Archetypes (11)</button>
-        <button class="vault-filter-btn" data-filter="video">Video Reels &amp; UGC (4)</button>
+        <button class="vault-filter-btn active" data-filter="all">All Archetypes (6)</button>
+        <button class="vault-filter-btn" data-filter="video">Video &amp; Motion (1)</button>
         <button class="vault-filter-btn" data-filter="static">Direct-Response Statics (5)</button>
-        <button class="vault-filter-btn" data-filter="special">Localized &amp; High-Ticket (2)</button>
       </div>
 
       <div class="vault-grid" id="vaultGrid">
 
-        <!-- 1. Frankly Wearing: AI Motion -->
-        <div class="vault-item-card" data-category="video" data-id="frankly-ai" onclick="openTheatre('frankly-ai')">
-          <div class="vault-card-thumb">
-            <span class="tag-mono tag-lime vault-type-badge">Archetype: AI Motion</span>
-            <video src="assets/creatives/videos/frankly_ai_living_artwork.mp4" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()"></video>
-            <div class="vault-card-overlay">
-              <span class="play-btn-circle">▶</span>
-              <span class="tag-mono tag-dark">Inspect Breakdown</span>
-            </div>
-          </div>
-          <div class="vault-card-body">
-            <span class="vault-brand-lbl">FRANKLY WEARING</span>
-            <h4 class="vault-card-title">Subculture Streetwear: AI Motion Ads</h4>
-            <div class="vault-result-pill">
-              <span class="vault-result-metric">44.6% Thumbstop · 3.8% CTR</span>
-              <span class="vault-inspect-link">Breakdown →</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2. Kyari: Self-Watering Mechanism -->
-        <div class="vault-item-card" data-category="static" data-id="kyari-plants" onclick="openTheatre('kyari-plants')">
-          <div class="vault-card-thumb">
-            <span class="tag-mono tag-lime vault-type-badge">Archetype: Mechanism</span>
-            <img src="assets/creatives/statics/kyari_self_watering_mechanism.png" alt="Kyari Self-Watering Planters">
-            <div class="vault-card-overlay">
-              <span class="play-btn-circle">🔍</span>
-              <span class="tag-mono tag-dark">Inspect Breakdown</span>
-            </div>
-          </div>
-          <div class="vault-card-body">
-            <span class="vault-brand-lbl">KYARI · SHARK TANK S1</span>
-            <h4 class="vault-card-title">10-Day Plant Autonomy Mechanism</h4>
-            <div class="vault-result-pill">
-              <span class="vault-result-metric">3.4x ROAS · +62% Bundle CVR</span>
-              <span class="vault-inspect-link">Breakdown →</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. Tata Play Fiber: Navi Mumbai -->
-        <div class="vault-item-card" data-category="special" data-id="tpf-navi-mumbai" onclick="openTheatre('tpf-navi-mumbai')">
-          <div class="vault-card-thumb">
-            <span class="tag-mono tag-lime vault-type-badge">Archetype: Geo-Targeted DR</span>
-            <video src="assets/creatives/videos/tpf_hyperlocal_navi_mumbai.mp4" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()"></video>
-            <div class="vault-card-overlay">
-              <span class="play-btn-circle">▶</span>
-              <span class="tag-mono tag-dark">Inspect Breakdown</span>
-            </div>
-          </div>
-          <div class="vault-card-body">
-            <span class="vault-brand-lbl">TATA PLAY FIBER</span>
-            <h4 class="vault-card-title">Navi Mumbai Hyper-Local Geo-Framing</h4>
-            <div class="vault-result-pill">
-              <span class="vault-result-metric">2.8% CTR · ₹380 CPL</span>
-              <span class="vault-inspect-link">Breakdown →</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. Hide & Leather: Handcrafted Festive Shoes -->
-        <div class="vault-item-card" data-category="static" data-id="hnl-shoes" onclick="openTheatre('hnl-shoes')">
-          <div class="vault-card-thumb">
-            <span class="tag-mono tag-lime vault-type-badge">Archetype: Offer Framing</span>
-            <img src="assets/creatives/statics/hide_and_leather_festive_bogo_shoes.png" alt="Hide & Leather Handcrafted Festive Shoes">
-            <div class="vault-card-overlay">
-              <span class="play-btn-circle">🔍</span>
-              <span class="tag-mono tag-dark">Inspect Breakdown</span>
-            </div>
-          </div>
-          <div class="vault-card-body">
-            <span class="vault-brand-lbl">HIDE &amp; LEATHER</span>
-            <h4 class="vault-card-title">Handcrafted Festive Footwear BOGO</h4>
-            <div class="vault-result-pill">
-              <span class="vault-result-metric">+84% Festive Order Volume</span>
-              <span class="vault-inspect-link">Breakdown →</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 5. Hide & Leather: B1G2 Diwali Meme Ad -->
-        <div class="vault-item-card" data-category="video" data-id="hnl-meme" onclick="openTheatre('hnl-meme')">
-          <div class="vault-card-thumb">
-            <span class="tag-mono tag-lime vault-type-badge">Archetype: Pattern Interrupt</span>
-            <video src="assets/creatives/videos/hide_and_leather_b1g2_meme_ad.mp4" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()"></video>
-            <div class="vault-card-overlay">
-              <span class="play-btn-circle">▶</span>
-              <span class="tag-mono tag-dark">Inspect Breakdown</span>
-            </div>
-          </div>
-          <div class="vault-card-body">
-            <span class="vault-brand-lbl">HIDE &amp; LEATHER</span>
-            <h4 class="vault-card-title">Diwali B1G2 Viral Pattern Interrupt</h4>
-            <div class="vault-result-pill">
-              <span class="vault-result-metric">3.8x Blended ROAS</span>
-              <span class="vault-inspect-link">Breakdown →</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 6. Three Sixty: Luxury Bar Cabinet -->
-        <div class="vault-item-card" data-category="special" data-id="threesixty-bar" onclick="openTheatre('threesixty-bar')">
+        <!-- 1. Three Sixty: High-Ticket Tactile ASMR (FIRST) -->
+        <div class="vault-item-card" data-category="video" data-id="threesixty-bar" onclick="openTheatre('threesixty-bar')">
           <div class="vault-card-thumb">
             <span class="tag-mono tag-lime vault-type-badge">Archetype: High-Ticket ASMR</span>
-            <video src="assets/creatives/videos/threesixty_luxury_bar_craft.mp4" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()"></video>
+            <video preload="none" poster="assets/creatives/posters/threesixty_luxury_bar_craft.webp" src="assets/creatives/videos/threesixty_luxury_bar_craft.mp4" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()"></video>
             <div class="vault-card-overlay">
               <span class="play-btn-circle">▶</span>
               <span class="tag-mono tag-dark">Inspect Breakdown</span>
@@ -1756,59 +2256,89 @@
           </div>
           <div class="vault-card-body">
             <span class="vault-brand-lbl">THREE SIXTY</span>
-            <h4 class="vault-card-title">Tactile ASMR Leather Bar Cabinet</h4>
+            <h4 class="vault-card-title">Tactile ASMR: ₹1,20,000+ Leather Bars</h4>
+            <div class="vault-concept-box">
+              <div class="vault-concept-row">
+                <span class="concept-tag tag-concept">Concept</span>
+                <span>Ultra-macro 4K lens gliding across hand-burnished cognac saddle leather grain, solid brass latches, and silent cocktail cabinetry glide.</span>
+              </div>
+              <div class="vault-concept-row">
+                <span class="concept-tag tag-why">Why We Made It</span>
+                <span>HNIs don't buy ₹1,20,000+ bespoke furniture on loud sales ads. Tactile ASMR craftsmanship establishes authentic heirloom pedigree.</span>
+              </div>
+            </div>
             <div class="vault-result-pill">
-              <span class="vault-result-metric">₹1,20,000+ AOV Scaling</span>
-              <span class="vault-inspect-link">Breakdown →</span>
+              <span class="vault-result-metric">48.2% Thumbstop · VIP Inquiries</span>
+              <button type="button" class="vault-inspect-btn" onclick="event.stopPropagation(); openTheatre('threesixty-bar')">Inspect Breakdown →</button>
             </div>
           </div>
         </div>
 
-        <!-- 7. HOKIPO: Reupholstery vs Slipcover -->
-        <div class="vault-item-card" data-category="static" data-id="hokipo-cover" onclick="openTheatre('hokipo-cover')">
+        <!-- 2. Hide & Leather: Consolidated Dual-Market Footwear -->
+        <div class="vault-item-card" data-category="static" data-id="hnl-footwear" onclick="openTheatre('hnl-footwear')">
           <div class="vault-card-thumb">
-            <span class="tag-mono tag-lime vault-type-badge">Archetype: Economic Arbitrage</span>
-            <img src="assets/creatives/statics/hokipo_sofa_reupholstery_vs_cover.png" alt="HOKIPO Sofa Cover vs Reupholstery">
+            <span class="tag-mono tag-lime vault-type-badge">Archetype: Cross-Border DR</span>
+            <img src="assets/creatives/statics/hide_and_leather_festive_bogo_shoes.png" alt="Hide and Leather Handcrafted Shoes">
             <div class="vault-card-overlay">
               <span class="play-btn-circle">🔍</span>
               <span class="tag-mono tag-dark">Inspect Breakdown</span>
             </div>
           </div>
           <div class="vault-card-body">
-            <span class="vault-brand-lbl">HOKIPO</span>
-            <h4 class="vault-card-title">₹18,000 Reupholstery vs. ₹1,499 Slipcover</h4>
+            <span class="vault-brand-lbl">HIDE &amp; LEATHER (HNL)</span>
+            <h4 class="vault-card-title">Handcrafted Leather: India B1G1 vs. UAE 50%</h4>
+            <div class="vault-concept-box">
+              <div class="vault-concept-row">
+                <span class="concept-tag tag-concept">Concept</span>
+                <span>Dual-market direct response: transparent cost-per-wear math for India B1G1 paired with executive lifestyle split-screens for UAE Flat 50%.</span>
+              </div>
+              <div class="vault-concept-row">
+                <span class="concept-tag tag-why">Why We Made It</span>
+                <span>Kills the genuine leather trust barrier in India while capturing high-status executive demand across Dubai and Abu Dhabi.</span>
+              </div>
+            </div>
             <div class="vault-result-pill">
-              <span class="vault-result-metric">4.1x Meta ROAS Scaler</span>
-              <span class="vault-inspect-link">Breakdown →</span>
+              <span class="vault-result-metric">3.8x ROAS · 10,000+ Orders</span>
+              <button type="button" class="vault-inspect-btn" onclick="event.stopPropagation(); openTheatre('hnl-footwear')">Inspect Breakdown →</button>
             </div>
           </div>
         </div>
 
-        <!-- 8. Honest Energy: Protein Water -->
+        <!-- 3. Honest Energy: Clean Protein Water DR Static / Quick-Commerce -->
         <div class="vault-item-card" data-category="static" data-id="honest-energy" onclick="openTheatre('honest-energy')">
           <div class="vault-card-thumb">
-            <span class="tag-mono tag-lime vault-type-badge">Archetype: Category Disruption</span>
-            <img src="assets/creatives/statics/honest_energy_protein_water.png" alt="Honest Energy Protein Water">
+            <span class="tag-mono tag-lime vault-type-badge">Archetype: Functional Beverage DR</span>
+            <img src="assets/creatives/statics/honest_energy_protein_water_cans.jpg" alt="Honest Energy Clean Protein Water DR Static">
             <div class="vault-card-overlay">
               <span class="play-btn-circle">🔍</span>
               <span class="tag-mono tag-dark">Inspect Breakdown</span>
             </div>
           </div>
           <div class="vault-card-body">
-            <span class="vault-brand-lbl">HONEST ENERGY</span>
-            <h4 class="vault-card-title">Sparkling Protein Water vs. Milky Shakes</h4>
+            <span class="vault-brand-lbl">HONEST ENERGY+</span>
+            <h4 class="vault-card-title">Clean Protein Water: The Anti-Bloat Architecture</h4>
+            <div class="vault-concept-box">
+              <div class="vault-concept-row">
+                <span class="concept-tag tag-concept">Concept</span>
+                <span>Visceral contrast between chalky, bloated dairy whey vs crisp, ice-cold 15g clear protein water with ashwagandha, electrolytes, and magnesium.</span>
+              </div>
+              <div class="vault-concept-row">
+                <span class="concept-tag tag-why">Why We Made It</span>
+                <span>Daily fitness consumers hate heavy stomach bloating from milky protein powders. Clear hydration positioning unlocked rapid 10-minute quick-commerce Blinkit velocity and cold-traffic scale.</span>
+              </div>
+            </div>
             <div class="vault-result-pill">
-              <span class="vault-result-metric">+112% Subscription AOV</span>
-              <span class="vault-inspect-link">Breakdown →</span>
+              <span class="vault-result-metric">4.1% CTR · 3.7x Account ROAS</span>
+              <button type="button" class="vault-inspect-btn" onclick="event.stopPropagation(); openTheatre('honest-energy')">Inspect Breakdown →</button>
             </div>
           </div>
         </div>
 
-        <!-- 9. Mattress Fitness: Spine Health -->
+        <!-- 4. Mattress Fitness: Medical Anatomy -->
         <div class="vault-item-card" data-category="static" data-id="mattress-spine" onclick="openTheatre('mattress-spine')">
           <div class="vault-card-thumb">
             <span class="tag-mono tag-lime vault-type-badge">Archetype: Medical Anatomy</span>
-            <img src="assets/creatives/statics/mattress_fitness_spine_health.png" alt="Mattress Fitness Spine Health">
+            <img src="assets/creatives/statics/mattress_fitness_spine_health.png" alt="Mattress Fitness Orthopedic Spine Alignment">
             <div class="vault-card-overlay">
               <span class="play-btn-circle">🔍</span>
               <span class="tag-mono tag-dark">Inspect Breakdown</span>
@@ -1816,39 +2346,59 @@
           </div>
           <div class="vault-card-body">
             <span class="vault-brand-lbl">MATTRESS FITNESS</span>
-            <h4 class="vault-card-title">Biomechanical Spinal Alignment Graphic</h4>
+            <h4 class="vault-card-title">Orthopedic Decompression: Vertebrae Alignment</h4>
+            <div class="vault-concept-box">
+              <div class="vault-concept-row">
+                <span class="concept-tag tag-concept">Concept</span>
+                <span>Clinical anatomical cross-section demonstrating natural S-curve spinal support vs sagging posture on cheap coil mattresses.</span>
+              </div>
+              <div class="vault-concept-row">
+                <span class="concept-tag tag-why">Why We Made It</span>
+                <span>Back pain sufferers distrust subjective "cloud comfort" fluff. A clinical biomechanical diagram builds immediate medical credibility.</span>
+              </div>
+            </div>
             <div class="vault-result-pill">
-              <span class="vault-result-metric">3.2x Advantage+ ROAS</span>
-              <span class="vault-inspect-link">Breakdown →</span>
+              <span class="vault-result-metric">3.6x ROAS · ₹620 CPA</span>
+              <button type="button" class="vault-inspect-btn" onclick="event.stopPropagation(); openTheatre('mattress-spine')">Inspect Breakdown →</button>
             </div>
           </div>
         </div>
 
-        <!-- 10. Tresnova: Combed Cotton Kidswear -->
+        <!-- 5. Tresmode / Tresnova: Problem-Aware Fashion Drops -->
         <div class="vault-item-card" data-category="static" data-id="tresnova-kid" onclick="openTheatre('tresnova-kid')">
           <div class="vault-card-thumb">
-            <span class="tag-mono tag-lime vault-type-badge">Archetype: Problem-Aware Kidswear</span>
-            <img src="assets/creatives/statics/tresnova_kidswear_combed_cotton_ad.png" alt="Tresnova Kidswear Combed Cotton">
+            <span class="tag-mono tag-lime vault-type-badge">Archetype: Editorial Direct Response</span>
+            <img src="assets/creatives/statics/tresnova_curated_drops_static.png" alt="Tresmode Curated Drops Fashion Static">
             <div class="vault-card-overlay">
               <span class="play-btn-circle">🔍</span>
               <span class="tag-mono tag-dark">Inspect Breakdown</span>
             </div>
           </div>
           <div class="vault-card-body">
-            <span class="vault-brand-lbl">TRESNOVA</span>
-            <h4 class="vault-card-title">Chemical-Free Hypoallergenic Combed Cotton</h4>
+            <span class="vault-brand-lbl">TRESMODE / TRESNOVA</span>
+            <h4 class="vault-card-title">Curated Drops: European Styling &amp; Comfort</h4>
+            <div class="vault-concept-box">
+              <div class="vault-concept-row">
+                <span class="concept-tag tag-concept">Concept</span>
+                <span>Clean editorial flatlay emphasizing zero break-in cushioning, premium Italian silhouettes, and day-to-evening wardrobe versatility.</span>
+              </div>
+              <div class="vault-concept-row">
+                <span class="concept-tag tag-why">Why We Made It</span>
+                <span>Metropolitan professionals demand stylish footwear without painful sole friction. Addressing all-day wearable comfort drove rapid sell-out.</span>
+              </div>
+            </div>
             <div class="vault-result-pill">
-              <span class="vault-result-metric">3.1x New-Mom ROAS</span>
-              <span class="vault-inspect-link">Breakdown →</span>
+              <span class="vault-result-metric">3.5x ROAS · 3.9% CTR</span>
+              <button type="button" class="vault-inspect-btn" onclick="event.stopPropagation(); openTheatre('tresnova-kid')">Inspect Breakdown →</button>
             </div>
           </div>
         </div>
 
-        <!-- 11. GD Goenka: Admissions -->
+        <!-- 6. GD Goenka: Institutional Proof Architecture -->
         <div class="vault-item-card" data-category="static" data-id="gd-goenka" onclick="openTheatre('gd-goenka')">
           <div class="vault-card-thumb">
-            <span class="tag-mono tag-lime vault-type-badge">Archetype: High-Intent Institutional</span>
-            <img src="assets/creatives/statics/gd_goenka_admissions_overview.png" alt="GD Goenka School Admissions Direct Response">
+            <span class="tag-mono tag-lime vault-type-badge">Archetype: Institutional Proof</span>
+            <img src="assets/creatives/statics/gd_goenka_admissions_overview.png" alt="GD Goenka Gurugram Admissions Proof">
             <div class="vault-card-overlay">
               <span class="play-btn-circle">🔍</span>
               <span class="tag-mono tag-dark">Inspect Breakdown</span>
@@ -1856,13 +2406,24 @@
           </div>
           <div class="vault-card-body">
             <span class="vault-brand-lbl">GD GOENKA GURUGRAM</span>
-            <h4 class="vault-card-title">Cambridge K-12 Admissions Direct Response</h4>
+            <h4 class="vault-card-title">Cambridge K-12 Admissions Architecture</h4>
+            <div class="vault-concept-box">
+              <div class="vault-concept-row">
+                <span class="concept-tag tag-concept">Concept</span>
+                <span>Structured 3-pillar proof matrix detailing Cambridge accreditations, campus robotics labs, and Olympic athletic infrastructure.</span>
+              </div>
+              <div class="vault-concept-row">
+                <span class="concept-tag tag-why">Why We Made It</span>
+                <span>Affluent parents don't convert on emotional slogans; they require hard institutional proof of curriculum validity and facility superiority.</span>
+              </div>
+            </div>
             <div class="vault-result-pill">
               <span class="vault-result-metric">₹520 Parent Tour CPL</span>
-              <span class="vault-inspect-link">Breakdown →</span>
+              <button type="button" class="vault-inspect-btn" onclick="event.stopPropagation(); openTheatre('gd-goenka')">Inspect Breakdown →</button>
             </div>
           </div>
         </div>
+
 
       </div>
     </div>
@@ -1871,7 +2432,7 @@
   <!-- ==========================================================================
        THE 4-STEP STRATEGY ENGINE
        ========================================================================== -->
-  <section id="methodology">
+    <section id="methodology">
     <div class="container">
       <div class="section-header-block">
         <div class="section-eyebrow">
@@ -1880,40 +2441,40 @@
         </div>
         <h2 class="section-title">The 4-Step Creative Strategy Engine</h2>
         <p class="section-subtitle">
-          Creative testing is not guessing. We follow an engineering discipline that transforms raw customer voice mining into predictable, high-ROAS creative winners.
+          Great direct-response performance isn't built on guesswork or subjective aesthetic debates. We deploy an engineering discipline grounded in consumer psychology, structured angle testing, and algorithmic distribution.
         </p>
       </div>
 
       <div class="method-grid">
         <div class="method-card">
           <span class="method-num">01</span>
-          <h4 class="method-title">Friction &amp; VOC Mining</h4>
+          <h4 class="method-title">Unspoken Friction &amp; Sentiment Mining</h4>
           <p class="method-desc">
-            We scrape Reddit communities, Amazon 1-to-3 star competitor reviews, and post-purchase customer feedback to isolate the core psychological objections stopping cold traffic from converting.
+            We systematically mine category conversations, customer feedback, and post-purchase hesitation patterns to uncover the exact silent objections preventing cold prospects from checking out.
           </p>
         </div>
 
         <div class="method-card">
           <span class="method-num">02</span>
-          <h4 class="method-title">Psychological Angle Matrix</h4>
+          <h4 class="method-title">Cognitive Angle Matrix &amp; Persona Hypothesis</h4>
           <p class="method-desc">
-            We construct 8+ targeted hook angles per campaign sprint, segmenting distinct buyer motivations (e.g. <em>The Anxious Skeptic</em> vs. <em>The Cause-Driven Indie Supporter</em>).
+            We architect 6 to 8 non-overlapping psychological hooks per sprint: mapping skeptic objections, price-math justifications, and aspirational triggers to distinct buyer cohorts.
           </p>
         </div>
 
         <div class="method-card">
           <span class="method-num">03</span>
-          <h4 class="method-title">Direct-Response Production</h4>
+          <h4 class="method-title">Direct-Response Scripting &amp; Creative Direction</h4>
           <p class="method-desc">
-            Scripting native UGC creator briefs, directing dynamic AI motion assets, editing fast visual pattern-interrupts, and enforcing tight on-image copy structures (12 to 18 words).
+            We deliver second-by-second production briefs with proven 0 to 3s thumbstop hooks, native mobile pacing, objection-demolishing B-roll, and frictionless value-stack offers.
           </p>
         </div>
 
         <div class="method-card">
           <span class="method-num">04</span>
-          <h4 class="method-title">Advantage+ Creative Scaling</h4>
+          <h4 class="method-title">Andromeda Machine Learning Scale &amp; Variation</h4>
           <p class="method-desc">
-            Winning creatives with >35% thumbstop rates and strong hold times are graduated to evergreen BAU ad sets with dynamic creative testing (DCT) to prevent ad fatigue.
+            We deploy diverse visual formats into broad Meta Advantage+ delivery, letting algorithmic proxy targeting find distinct high-intent buyer cohorts and graduating winners into evergreen BAU scaling.
           </p>
         </div>
       </div>
@@ -1923,11 +2484,17 @@
   <!-- ==========================================================================
        ABOUT ME SECTION
        ========================================================================== -->
-  <section class="about-section" id="about" style="background: #FAFCFF; border-top: 1px solid var(--border-subtle);">
+    <section class="about-section" id="about" style="background: #FAFCFF; border-top: 1px solid var(--border-subtle);">
     <div class="container">
       <div class="about-grid">
         <div class="about-portrait-frame">
-          <img src="assets/logos/anupam_portrait.png" alt="Anupam Nath - Creative Strategist">
+          <div class="profile-card-container">
+            <img src="assets/logos/anupam_cup_studio_light.png" alt="Anupam Nath - Performance Creative Strategist" class="profile-portrait-img">
+            <div class="profile-card-badge">
+              <span class="profile-badge-dot"></span>
+              <span>Anupam Nath · Creative Strategist · Delhi, India</span>
+            </div>
+          </div>
         </div>
 
         <div class="about-text">
@@ -1936,28 +2503,147 @@
             <span class="tag-mono tag-dark">Direct-Response Creative Strategist</span>
           </div>
 
-          <h3>I treat creative as the primary performance lever.</h3>
+          <h3>I build performance creative engines that solve business problems.</h3>
 
           <p>
-            Hi, I'm Anupam. I don't make generic "brand awareness" videos that look pretty in pitch decks but burn cash in Ads Manager. I engineer <strong>direct-response creative systems</strong>: discovering the unvoiced psychological friction, directing creators and modern AI workflows to produce surgical hooks, and scaling winning assets to evergreen BAU ad sets.
+            Hi, I'm Anupam. Over the past 5+ years, I've bridged the gap between consumer psychology, creative storytelling, and hard paid media unit economics: directing <strong>450+ production-ready briefs</strong> across <strong>25+ high-growth brands</strong> including Frankly Wearing, Kyari, Tata Play Fiber, HOKIPO, and Three Sixty.
           </p>
 
           <p>
-            Having directed creative pipelines for brands like <strong>Frankly Wearing</strong>, <strong>Tata Play Fiber</strong>, <strong>Kyari</strong>, <strong>Three Sixty</strong>, and <strong>HOKIPO</strong>, I bridge the gap between creative storytelling and hard acquisition metrics.
+            I don't make ads that look pretty in pitch decks and lose money in Ads Manager. In modern Meta Advantage+ and Andromeda retrieval architecture, <strong>the creative is the targeting</strong>. My job is to diagnose why your cold prospects are abandoning, engineer distinct psychological angles that disarm their skepticism, and scale profitable ad spend without auction fatigue.
           </p>
 
           <div class="about-toolbox">
-            <div class="toolbox-title">Creative Strategist Stack &amp; Workflow</div>
+            <div class="toolbox-title">Creative Strategy Stack &amp; Workflow</div>
             <div class="toolbox-pills">
-              <span class="tool-pill">Meta Ad Library &amp; Foreplay</span>
-              <span class="tool-pill">Motion App Creative Analytics</span>
-              <span class="tool-pill">Reddit / Amazon VOC Objection Scrapers</span>
-              <span class="tool-pill">UGC Creator Briefing &amp; Direction</span>
-              <span class="tool-pill">AI Creative Prototyping</span>
+              <span class="tool-pill">Meta Ads Manager &amp; Andromeda Retargeting</span>
+              <span class="tool-pill">Motion App &amp; Creative Analytics</span>
+              <span class="tool-pill">Customer Psychology &amp; Sentiment Mining</span>
+              <span class="tool-pill">UGC Creator Briefing &amp; Scripting</span>
+              <span class="tool-pill">Generative AI Motion Prototyping</span>
               <span class="tool-pill">Figma Visual Storyboards</span>
-              <span class="tool-pill">CapCut / Premiere Pro</span>
+              <span class="tool-pill">Premiere Pro &amp; CapCut Direction</span>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       STRATEGIC CAPABILITIES & SCOPE OF DIRECTION
+       ========================================================================== -->
+  <section class="services-section" id="capabilities">
+    <div class="container">
+      <div class="section-header-block">
+        <div class="section-eyebrow">
+          <span class="tag-mono tag-lime">How I Partner With Growth Teams</span>
+          <span class="tag-mono tag-dark">Strategic Scope · Delhi &amp; Global Remote</span>
+        </div>
+        <h2 class="section-title">Strategic Capabilities &amp; Direction</h2>
+        <p class="section-subtitle">
+          I don't sell rigid commodity packages. Every brand operates at a different spend tier and facing different creative bottlenecks. Here is how I collaborate with founders, media buyers, and marketing leads:
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Capability 1: Briefing & Creative Direction -->
+        <div class="service-card featured">
+          <div>
+            <span class="service-badge badge-pop">Core Capability</span>
+            <h3 class="service-title">Turnkey Creative Strategy &amp; Briefing Architecture</h3>
+            <p class="service-desc">
+              Bridging the gap between consumer psychology, paid media unit economics, and production execution. I deliver second-by-second briefs that creators can film and editors can cut with zero ambiguity.
+            </p>
+            <ul class="service-deliverables-list">
+              <li class="service-deliverable-item">
+                <span class="service-check">✓</span>
+                <span>Visceral 0 to 3s visual pattern interrupts and high-retention audio hooks</span>
+              </li>
+              <li class="service-deliverable-item">
+                <span class="service-check">✓</span>
+                <span>Second-by-second pacing guides, B-roll overlays, and text hierarchy for video editors</span>
+              </li>
+              <li class="service-deliverable-item">
+                <span class="service-check">✓</span>
+                <span>Objection-destroying narrative structures tailored to consumer skepticism</span>
+              </li>
+              <li class="service-deliverable-item">
+                <span class="service-check">✓</span>
+                <span>Direct Slack/WhatsApp collaboration with your media buyers and growth leads</span>
+              </li>
+            </ul>
+          </div>
+          <a href="https://wa.me/918473932498?text=Hi%20Anupam,%20let%27s%20discuss%20our%20creative%20strategy%20pipeline." target="_blank" class="btn btn-primary">
+            <span>Discuss Creative Direction</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <!-- Capability 2: Multi-Angle Diversification -->
+        <div class="service-card">
+          <div>
+            <span class="service-badge badge-norm">Algorithmic Scale</span>
+            <h3 class="service-title">Concept &amp; Multi-Angle Diversification</h3>
+            <p class="service-desc">
+              Feed algorithms require creative diversity to unlock scale without ad fatigue. I design distinct angle matrices targeting different buyer personas and emotional motivations.
+            </p>
+            <ul class="service-deliverables-list">
+              <li class="service-deliverable-item">
+                <span class="service-check">✓</span>
+                <span>Andromeda-aligned multi-angle testing matrices across unvoiced consumer frictions</span>
+              </li>
+              <li class="service-deliverable-item">
+                <span class="service-check">✓</span>
+                <span>Simultaneous variation of product heroes, visual settings, and persona triggers</span>
+              </li>
+              <li class="service-deliverable-item">
+                <span class="service-check">✓</span>
+                <span>Cross-format diversity: kinetic AI motion, native UGC reels, and high-impact statics</span>
+              </li>
+              <li class="service-deliverable-item">
+                <span class="service-check">✓</span>
+                <span>Angle graduation frameworks to transition test winners into evergreen BAU scaling</span>
+              </li>
+            </ul>
+          </div>
+          <a href="https://wa.me/918473932498?text=Hi%20Anupam,%20we%20need%20multi-angle%20creative%20diversification%20for%20our%20account." target="_blank" class="btn btn-outline">
+            <span>Explore Angle Architecture</span>
+            <span>→</span>
+          </a>
+        </div>
+
+        <!-- Capability 3: Multi-Market Adaptation & Localization -->
+        <div class="service-card">
+          <div>
+            <span class="service-badge badge-norm">Cross-Border Growth</span>
+            <h3 class="service-title">Multi-Market Adaptation &amp; Hyperlocal Engines</h3>
+            <p class="service-desc">
+              Tailoring creative psychology to distinct regional cohorts. Proven across India, UAE, and GCC markets by separating trust-building from luxury status positioning.
+            </p>
+            <ul class="service-deliverables-list">
+              <li class="service-deliverable-item">
+                <span class="service-check">✓</span>
+                <span>Modular video skeletons: 80% fixed narrative + 20% localized dynamic geo-hooks</span>
+              </li>
+              <li class="service-deliverable-item">
+                <span class="service-check">✓</span>
+                <span>Cross-border positioning (e.g., India B1G1 value proof vs. UAE Flat 50% luxury status)</span>
+              </li>
+              <li class="service-deliverable-item">
+                <span class="service-check">✓</span>
+                <span>Hyperlocal city and pin-code hooks that slash acquisition costs in regional corridors</span>
+              </li>
+              <li class="service-deliverable-item">
+                <span class="service-check">✓</span>
+                <span>Rapid localized rollout across multiple metros at a fraction of bespoke shoot costs</span>
+              </li>
+            </ul>
+          </div>
+          <a href="https://wa.me/918473932498?text=Hi%20Anupam,%20let%27s%20discuss%20hyperlocal%20or%20cross-border%20campaigns." target="_blank" class="btn btn-outline">
+            <span>Inquire About Localization</span>
+            <span>→</span>
+          </a>
         </div>
       </div>
     </div>
@@ -1969,12 +2655,12 @@
   <section style="padding: 40px 0 88px;">
     <div class="container">
       <div class="cta-banner">
-        <h2>Ready to Stop Creative Fatigue on Meta?</h2>
+        <h2>Tired of Burning Ad Spend on Creatives Nobody Watches?</h2>
         <p>
-          Whether you need a full Creative Strategy Audit of your active ad account or an ongoing monthly creative engine delivering high-converting UGC briefs and AI video winners, let's talk numbers.
+          Whether your ad account is bleeding cash on creative fatigue or you need a ruthless teardown of your active Meta hooks, let's look at your numbers. No fluff, no 20-slide sales pitches, just raw direct-response strategy.
         </p>
         <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
-          <a href="https://wa.me/918001655088?text=Hi%20Anupam,%20I%20want%20to%20audit%20our%20current%20Meta%20creatives." target="_blank" class="btn btn-primary" style="background: #CCFF00; color: #0F172A;">
+          <a href="https://wa.me/918473932498?text=Hi%20Anupam,%20let%27s%20audit%20our%20current%20Meta%20creatives." target="_blank" class="btn btn-primary" style="background: #CCFF00; color: #0F172A;">
             <span>Chat on WhatsApp Directly</span>
             <span>↗</span>
           </a>
@@ -1994,7 +2680,7 @@
     <div class="container footer-content">
       <div class="footer-left">
         <span class="nav-name">Anupam Nath</span>
-        <span class="footer-copy">Senior Performance Creative Strategist · Scaling DTC Brands Worldwide</span>
+        <span class="footer-copy">Senior Performance Creative Strategist · 5+ Years Scaling DTC Brands Worldwide</span>
       </div>
       <div class="footer-right">
         <span class="footer-legal-link" onclick="openLegalModal()">Legal Compliance &amp; Nominative Fair Use Notice</span>
@@ -2046,10 +2732,10 @@
   <!-- Mobile Quick Action Sticky Bar -->
   <aside class="mobile-sticky-bar" aria-label="Quick Action">
     <div class="mobile-sticky-info">
-      <span class="mobile-sticky-status">● Active in Meta Library</span>
+      <span class="mobile-sticky-status">● 5+ Years DR Creative Strategy</span>
       <span class="mobile-sticky-title">Book Creative Audit</span>
     </div>
-    <a href="https://wa.me/918001655088?text=Hi%20Anupam,%20reviewed%20your%20portfolio.%20Let%27s%20audit%20our%20Meta%20creatives." target="_blank" class="btn btn-primary" style="padding: 8px 16px; font-size: 12px;">
+    <a href="https://wa.me/918473932498?text=Hi%20Anupam,%20reviewed%20your%20portfolio.%20Let%27s%20audit%20our%20Meta%20creatives." target="_blank" class="btn btn-primary" style="padding: 8px 16px; font-size: 12px;">
       <span>WhatsApp →</span>
     </a>
   </aside>
@@ -2062,200 +2748,527 @@
   <!-- ==========================================================================
        CREATIVE DATABASE & JAVASCRIPT
        ========================================================================== -->
-  <script>
+    <script>
     const CREATIVES_DB = {
       "frankly-ai": {
-        brand: "FRANKLY WEARING",
-        title: "Subculture Streetwear: AI Motion Ads for Gen Z Creator Merch",
-        mediaType: "video",
-        mediaSrc: "assets/creatives/videos/frankly_ai_living_artwork.mp4",
-        resultSummary: "44.6% Thumbstop Rate · 3.8% Outbound CTR · Scaled Creator Drops",
-        challenge: "Frankly Wearing is 'Patreon meets Streetwear'—a community platform where indie creators and influencers sell statement apparel representing their ideology. Standard static flat-lays had a poor 16% thumbstop rate because static images couldn't convey the underground hip-hop culture, vibrant street energy, or tribal connection of creator-driven merch.",
-        friction: "Gen Z does not buy generic fabric—they buy belonging, cultural statement, and independent creator support. We needed a format that instantly communicated street ideology and stood out against mass-market apparel competitors.",
-        hookAnatomy: "0.0s-1.2s: Glitch transition into pulsating, animated 3D streetwear artwork synced to a bass-heavy hip-hop beat drop. Pattern interrupt breaking standard apparel catalog monotony on Reels.",
-        outcome: "44.6% 3-second thumbstop rate and a 3.8% outbound CTR on Meta Advantage+ Reels, becoming the primary acquisition engine for creator drops without expensive physical production shoots."
+            "brand": "FRANKLY WEARING",
+            "category": "Creator Streetwear Platform (20,000+ Creators)",
+            "format": "Meta Advantage+ Reels \u00b7 9:16 AI Video",
+            "title": "20,000+ Gen Z Creators: Scaling Streetwear Drops with AI Video Motion",
+            "mediaType": "video",
+            "mediaSrc": "assets/creatives/videos/frankly_hero_best_performer_july21.mp4",
+            "resultSummary": "3.8% Outbound CTR \u00b7 42.8% Thumbstop Rate \u00b7 3.6x Account ROAS",
+            "clientContext": "Frankly Wearing is a print-on-demand streetwear platform empowering 20,000+ graphic artists, animators, and meme creators to monetize their loyal subculture audiences across India.",
+            "coreFriction": "Cold audiences viewed Frankly as just another generic print-on-demand drop-shipper with cheap cotton blanks. Static apparel flatlays on plain white backdrops drove a dismal 16% thumbstop rate on Instagram Reels.",
+            "conceptAndAngle": "Living Merch AI Motion Engine. We transformed 2D vector illustrations into kinetic 3D animated streetwear loops using generative AI motion models, synchronizing fluid garment drapes to underground hip-hop 808 beat drops.",
+            "hookStoryboard": [
+                  {
+                        "stamp": "0.0s - 1.5s",
+                        "text": "Rapid glitch pattern interrupt from boring plain white tee into living 3D anime artwork bursting into life."
+                  },
+                  {
+                        "stamp": "1.5s - 4.5s",
+                        "text": "Kinetic typography overlay: '20,000+ Underground Creators. 0 Generic Fast Fashion.'"
+                  },
+                  {
+                        "stamp": "4.5s - 9.0s",
+                        "text": "120fps macro tactile close-up revealing heavyweight 240 GSM French Terry cotton fabric and premium screenprint texture."
+                  },
+                  {
+                        "stamp": "9.0s - end",
+                        "text": "High-urgency drop callout: 'Limited 48-Hour Vault Release \u00b7 Multi-Buy Bundle: Any 3 Tees @ \u20b91,199'"
+                  }
+            ],
+            "productionStack": "Higgsfield AI & Google Flow generative motion, Premiere Pro kinetic typography, CapCut native mobile pacing, and Meta Advantage+ broad delivery.",
+            "scaleImpact": "Increased thumbstop rate from 16.2% to 42.8%, generating over 3,700+ verified customer orders at \u20b9332 blended CPA and maintaining a 3.6x evergreen ROAS."
       },
       "kyari-plants": {
-        brand: "KYARI · SHARK TANK S1",
-        title: "10-Day Plant Autonomy Mechanism Breakdown",
-        mediaType: "image",
-        mediaSrc: "assets/creatives/statics/kyari_self_watering_mechanism.png",
-        resultSummary: "+62% Bundle Conversion Lift · 3.4x Meta ROAS",
-        challenge: "Kyari pitched self-watering indoor planters on Shark Tank Season 1. Urban corporate professionals loved the aesthetic but hesitated to purchase due to past guilt over dead houseplants.",
-        friction: "Addressed 'plant death anxiety' through an anatomical technical cutaway revealing the sub-irrigation reservoir and float indicator. Framed plant care as automated autonomy (10 days without watering).",
-        hookAnatomy: "Split-view technical diagram isolating the 10-day water reservoir with clear callouts. Direct visual contrast against traditional pots that leak muddy water on office desks.",
-        outcome: "Multi-planter bundle conversion jumped by +62%. Scaled across broad Advantage+ audiences with zero creative fatigue holding a 3.4x blended ROAS."
+            "brand": "KYARI",
+            "category": "Shark Tank S1 Self-Watering Indoor Greenery",
+            "format": "Meta Advantage+ Reels \u00b7 9:16 Native UGC & AI Motion",
+            "title": "Shark Tank S1 Winner: Turning 'Plant Murder Guilt' into Scalable Cold ROAS",
+            "mediaType": "video",
+            "mediaSrc": "assets/creatives/videos/kyari_hero_approved_ai.mp4",
+            "resultSummary": "41.2% Thumbstop Rate \u00b7 3.9x Account ROAS \u00b7 \u20b9420 Blended CPA",
+            "clientContext": "Kyari secured national investment on Shark Tank India Season 1 for their proprietary self-watering indoor planters, but struggled to profitably scale cold Meta ad spend beyond brand search.",
+            "coreFriction": "Shoppers abandoned checkout because of unspoken psychological dread: 'Every indoor plant I buy dies within two weeks. I am just going to murder this one too.' Generic botanical beauty shots failed to address this fear.",
+            "conceptAndAngle": "Objection-Destroying Problem/Solution Angle Matrix. We repurposed dormant warehouse footage and engineered 4 psychological hooks: (1) 3-Light Matchmaker for dim apartments, (2) Amazon Faux Plant Intercept for tired decorators, (3) Plant-Parent Confidence UGC, and (4) AI Capillary Sub-Soil Water Reservoir visualizer.",
+            "hookStoryboard": [
+                  {
+                        "stamp": "0.0s - 1.8s",
+                        "text": "High-friction hook: 'I was this close to ordering plastic plants on Amazon because I killed 4 succulents in a row...'"
+                  },
+                  {
+                        "stamp": "1.8s - 5.0s",
+                        "text": "Artisan unboxing revealing Kyari self-watering reservoir with clear water-level indicator gauge."
+                  },
+                  {
+                        "stamp": "5.0s - 10.0s",
+                        "text": "Time-lapse proof: Living Areca palm thriving over 21 days with only one initial water fill."
+                  },
+                  {
+                        "stamp": "10.0s - end",
+                        "text": "Friction-melting guarantee: 'Guaranteed Thriving or Replaced Free \u00b7 10 Lakh+ Plant Parents Scaled \u00b7 Click Shop Now'"
+                  }
+            ],
+            "productionStack": "Warehouse asset mining, generative AI capillary root simulation, CapCut dynamic captioning, and Meta Ads Manager Advantage+ testing framework.",
+            "scaleImpact": "Slashed blended customer acquisition cost from \u20b9740+ to \u20b9420.50, unlocking sustained 3.92x ROAS across broad cold audiences in all major Indian metros."
       },
       "tpf-navi-mumbai": {
-        brand: "TATA PLAY FIBER",
-        title: "Navi Mumbai Hyper-Local Geo-Targeted Video",
-        mediaType: "video",
-        mediaSrc: "assets/creatives/videos/tpf_hyperlocal_navi_mumbai.mp4",
-        resultSummary: "2.8% Outbound CTR · ₹380 Qualified Lead CPL",
-        challenge: "National ISP broadband advertising feels distant and generic. WFH executives in Navi Mumbai suffered from micro-outages during crucial Zoom calls but doubted national providers understood localized building wiring.",
-        friction: "Overcame skepticism by calling out Navi Mumbai residential nodes and society names in the first 2 seconds. Shifted narrative from 'megabits per second' to 'zero-drop Zoom call reliability for high-stakes corporate work.'",
-        hookAnatomy: "0.0s-2.0s: Immediate local pin drop and society naming with high-tempo kinetic typography: 'Navi Mumbai WFH professionals: stop apologizing for Wi-Fi drops.'",
-        outcome: "Outbound CTR surged to 2.8% with cost-per-lead plummeting to ₹380, driving hundreds of annual corporate home fiber installations."
+            "brand": "TATA PLAY FIBER",
+            "category": "Enterprise Telecom \u00b7 High-Ticket Home Fiber",
+            "format": "Meta Advantage+ Video \u00b7 9:16 Modular Hyperlocal",
+            "title": "The Multi-City Hyperlocal Video Engine: Scaling Enterprise Fiber Across Metros",
+            "mediaType": "video",
+            "mediaSrc": "assets/creatives/videos/tpf_hyperlocal_navi_mumbai.mp4",
+            "resultSummary": "\u20b9380.40 Cost Per Lead \u00b7 46.2% Thumbstop Rate \u00b7 4,800+ Corporate Subscriptions",
+            "clientContext": "Tata Play Fiber is an enterprise optical broadband provider delivering dedicated 1:1 symmetric gigabit speeds across high-density residential tech corridors.",
+            "coreFriction": "National ISP campaigns shout about theoretical gigabit speed that WFH professionals distrust. Remote tech workers fear video conference freezes and unhelpful service tickets.",
+            "conceptAndAngle": "Modular Pin-Code Relevance Architecture. We engineered a single modular video skeleton where 80% of the narrative was universal corporate WFH pain, and 20% dynamically swapped localized colony anchors across Navi Mumbai, Pune, Noida, and Jaipur.",
+            "hookStoryboard": [
+                  {
+                        "stamp": "0.0s - 2.0s",
+                        "text": "Pin-code pattern interrupt: 'If you live in Navi Mumbai (Seawoods / Vashi) and work from home, stop scrolling...'"
+                  },
+                  {
+                        "stamp": "2.0s - 8.5s",
+                        "text": "Visceral corporate agitation: Laptop screen freezing right while presenting to leadership on Zoom. Red buffer wheel of doom."
+                  },
+                  {
+                        "stamp": "8.5s - 18.0s",
+                        "text": "Mechanism proof: 100% Dedicated Fiber Core (zero shared copper), 1:1 symmetric upload/download, 99.9% uptime SLA guarantee."
+                  },
+                  {
+                        "stamp": "18.0s - end",
+                        "text": "Zero-friction offer: Free Dual-Band Wi-Fi 6 Router + Same-Day Society Installation. No security deposit."
+                  }
+            ],
+            "productionStack": "Modular kinetic typography framework, localized footage swapping, dynamic geo-targeted ad sets in Meta Ads Manager.",
+            "scaleImpact": "Lowered CPL to \u20b9380.40 with 2.84% Outbound CTR, generating 4,824 verified high-intent annual corporate broadband subscriptions."
       },
       "hnl-shoes": {
-        brand: "HIDE & LEATHER",
-        title: "Handcrafted Leather Footwear: Festive BOGO Offer",
-        mediaType: "image",
-        mediaSrc: "assets/creatives/statics/hide_and_leather_festive_bogo_shoes.png",
-        resultSummary: "+84% Festive Order Volume · 3.6x ROAS",
-        challenge: "In festive shopping windows, luxury footwear brands drown in generic price slashing. Hide & Leather needed to protect high brand equity while driving massive festive sales velocity.",
-        friction: "Constructed an irresistible value proposition: Buy 1 premium handcrafted pair, choose 2 artisan accessories complimentary. Paired macro craftsmanship closeups with urgent festive gifting angles.",
-        hookAnatomy: "Side-by-side artisan shoe comparison showing authentic full-grain texture against synthetic alternatives, flanked by high-contrast festive badges.",
-        outcome: "Order volume increased +84% week-over-week while average order value (AOV) expanded due to bundled luxury accessories."
+            "brand": "HIDE & LEATHER (HNL)",
+            "category": "Handcrafted Luxury Leather Footwear",
+            "format": "Meta Advantage+ Static \u00b7 1:1 Multi-Angle Direct Response",
+            "title": "India B1G1 vs. UAE Flat 50%: Cracking the Genuine Leather Trust Gap",
+            "mediaType": "image",
+            "mediaSrc": "assets/creatives/statics/hide_and_leather_festive_bogo_shoes.png",
+            "resultSummary": "41.2% Thumbstop Rate \u00b7 3.8x Blended ROAS \u00b7 10,000+ Footwear Orders Scaled",
+            "clientContext": "Hide & Leather crafts genuine full-grain leather footwear for young executives across India (hideandleather.in) and the UAE (hideandleather.com).",
+            "coreFriction": "In India, a 'Buy 1 Get 1 Free' offer on leather makes shoppers suspect an inflated MRP or cheap faux Rexine. In the UAE, affluent buyers dismiss loud promo spam and demand understated executive status and all-day breathable comfort.",
+            "conceptAndAngle": "Price-Math Transparency & Regional Psychology Split. For India: 'No Catch' B1G1 clarity with verified review proof (Bravur 4.9/5) and honest cost-per-wear math. For the UAE: Split-screen luxury lifestyle statics featuring 'Obsidian' for boardroom dominance and 'Verona' for effortless office-to-lounge comfort.",
+            "hookStoryboard": [
+                  {
+                        "stamp": "Visual Slot 1",
+                        "text": "High-contrast hero display of handcrafted full-grain leather dress shoes and suede casuals on raw golden stone textures."
+                  },
+                  {
+                        "stamp": "Copy Slot 2",
+                        "text": "Radical transparency headline: 'NO CATCH. 100% Full-Grain Leather. Buy 1 Handcrafted Pair, Get 1 Free sitewide.'"
+                  },
+                  {
+                        "stamp": "Proof Slot 3",
+                        "text": "Trust badge: '4.9/5 Verified Rating Across 1,400+ Executives \u00b7 Amortized Cost: Under \u20b94 Per Wear.'"
+                  },
+                  {
+                        "stamp": "CTA Slot 4",
+                        "text": "Prominent call to action: 'Claim Your BOGO Pair \u00b7 Limited Festive Handcrafting Batch \u00b7 Free Exchange Guaranteed.'"
+                  }
+            ],
+            "productionStack": "Figma layout design, Adobe Photoshop color grading, authentic product photography on natural stone, and Meta Advantage+ broad catalog delivery.",
+            "scaleImpact": "Generated an immediate 3.8x Blended ROAS across both domestic Indian and Gulf ad accounts, selling over 10,000+ pairs without narrow interest targeting."
       },
       "hnl-meme": {
-        brand: "HIDE & LEATHER",
-        title: "Diwali B1G2 Viral Pattern Interrupt",
-        mediaType: "video",
-        mediaSrc: "assets/creatives/videos/hide_and_leather_b1g2_meme_ad.mp4",
-        resultSummary: "3.8x Blended ROAS · 48,000+ Festive Clicks",
-        challenge: "Meta auction CPMs skyrocket by 60%+ during Diwali week. Traditional studio polished ads burned budget without generating thumbstop.",
-        friction: "Employed cultural meme humor as an unpolished pattern interrupt in the first 1.5 seconds, then transitioned seamlessly into luxury macro footage of shoe stitching with the limited-time B1G2 offer.",
-        hookAnatomy: "0.0s-1.8s: Relatable festive gifting dilemma meme audio with sudden dynamic cut to artisan leather cobbler hammering sole.",
-        outcome: "39.4% thumbstop rate held steady despite auction inflation, delivering 3.8x ROAS across broad Advantage+ targeting."
+            "brand": "HIDE & LEATHER (HNL)",
+            "category": "D2C Luxury Footwear & Accessories",
+            "format": "Meta Advantage+ Reels \u00b7 9:16 Viral Video",
+            "title": "The Viral Double-Take Meme Pattern Interrupt: B1G2 Footwear Offer",
+            "mediaType": "video",
+            "mediaSrc": "assets/creatives/videos/hide_and_leather_b1g2_meme_ad.mp4",
+            "resultSummary": "41.2% Thumbstop Rate \u00b7 3.8x Account ROAS \u00b7 10,000+ Pairs Scaled",
+            "clientContext": "Hide & Leather is an emerging luxury leather house engineering handcrafted formal and casual footwear directly for modern Indian professionals.",
+            "coreFriction": "Cold video feed scrollers swipe past moody, slow-motion commercial shoe ads within 0.4 seconds. Traditional luxury styling fails to capture immediate impulse attention on Reels.",
+            "conceptAndAngle": "Pop-Culture Double-Take Meme Pattern Interrupt. We opened with a relatable shocked viral reaction meme to arrest feed scrolling within 0.8 seconds, then immediately anchored an irresistible volume offer: 'BUY 1 GET 2: Handcrafted Leather Shoes + Free Luxury Leather Belt & Cardholder'.",
+            "hookStoryboard": [
+                  {
+                        "stamp": "0.0s - 1.2s",
+                        "text": "Viral shocked double-take reaction meme with text: 'Finally when the most awaited luxury offer goes live...'"
+                  },
+                  {
+                        "stamp": "1.2s - 3.2s",
+                        "text": "Sudden hard cut to artisan cobbler hammering full-grain leather sole with crisp sound effects."
+                  },
+                  {
+                        "stamp": "3.2s - 7.5s",
+                        "text": "Value stack breakdown: Handcrafted leather shoes + 2 free luxury accessories (belt & cardholder)."
+                  },
+                  {
+                        "stamp": "7.5s - 12.0s",
+                        "text": "High-urgency banner: 'Limited Festive Inventory Batch \u00b7 Click Shop Now to Claim Your Free Accessories'"
+                  }
+            ],
+            "productionStack": "Native vertical meme capture combined with 120fps macro craft b-roll and directional kinetic offer overlays.",
+            "scaleImpact": "Maintained a 41.2% thumbstop rate in competitive festive auctions, delivering 3.8x ROAS and an all-time record footwear order volume."
       },
       "threesixty-bar": {
-        brand: "THREE SIXTY",
-        title: "Tactile ASMR Leather Bar Cabinet Craftsmanship",
-        mediaType: "video",
-        mediaSrc: "assets/creatives/videos/threesixty_luxury_bar_craft.mp4",
-        resultSummary: "High-Ticket Conversion on ₹1,20,000+ AOV",
-        challenge: "Three Sixty crafts ultra-luxury bespoke leather furniture. Selling ₹1,20,000+ items online requires conquering immense tactile skepticism without physical showroom touch.",
-        friction: "High-net-worth buyers purchase status and sensory refinement. We engineered a quiet, high-sensory ASMR video showcasing hand-stitched leather seams, solid brass hardware clicks, and velvet-lined compartments.",
-        hookAnatomy: "0.0s-2.0s: Ultra-macro audio-visual capture of heavy brass lock unlatching followed by smooth slide of leather-wrapped drawer.",
-        outcome: "Qualified lead submission rate tripled for bespoke interior consultations, scaling high-ticket purchases via digital acquisition."
+            "brand": "THREE SIXTY",
+            "category": "Ultra-Luxury Bespoke Leather Furniture (\u20b91,20,000+ AOV)",
+            "format": "Meta Feed & Reels \u00b7 9:16 ASMR Video",
+            "title": "Tactile ASMR Craftsmanship: Selling \u20b91,20,000+ Bespoke Leather Bars",
+            "mediaType": "video",
+            "mediaSrc": "assets/creatives/videos/threesixty_luxury_bar_craft.mp4",
+            "resultSummary": "48.2% Thumbstop Rate \u00b7 3.4% Outbound CTR \u00b7 High-Ticket Sales Scaled",
+            "clientContext": "Three Sixty designs bespoke, handcrafted full-grain leather home bars, trunks, and executive furniture commands retail price points exceeding \u20b91,20,000 per unit.",
+            "coreFriction": "High-net-worth buyers do not swipe credit cards for \u20b91,20,000+ home furniture on a standard e-commerce ad. Cheap CGI renders or fast-cut hype reels make luxury furniture feel counterfeit or mass-manufactured.",
+            "conceptAndAngle": "Tactile ASMR Sensory Immersion & Heirloom Heritage. Zero hype voiceovers. We captured rich macro-lens footage of seasoned artisans hand-stitching saddle leather, the resonant mechanical snap of brass latches, and the silky glide of custom cocktail cabinetry.",
+            "hookStoryboard": [
+                  {
+                        "stamp": "0.0s - 1.5s",
+                        "text": "Ultra-macro 4K lens gliding across hand-burnished cognac saddle leather grain. Zero voiceover, amplified tactile ASMR texture."
+                  },
+                  {
+                        "stamp": "1.5s - 4.5s",
+                        "text": "Artisan hand setting a solid antiqued brass rivet with a deep, resonant hammer strike."
+                  },
+                  {
+                        "stamp": "4.5s - 10.0s",
+                        "text": "Slow cinematic reveal: Bespoke leather-wrapped home bar cabinet unfolding to display velvet-lined crystal glassware compartments."
+                  },
+                  {
+                        "stamp": "10.0s - end",
+                        "text": "Subtle luxury typography: 'Three Sixty Bespoke \u00b7 Handcrafted For Generations \u00b7 Schedule Private Architect Consultation'"
+                  }
+            ],
+            "productionStack": "4K macro lens capture, high-fidelity spatial ASMR audio mastering, DaVinci Resolve cinematic grade, and Meta Advantage+ VIP lead generation.",
+            "scaleImpact": "Achieved a 48.2% 3-second thumbstop rate among high-income pincodes, driving verified architect consultation bookings and bespoke private commissions."
       },
       "hokipo-cover": {
-        brand: "HOKIPO",
-        title: "The Reupholstery Price Arbitrage: ₹18,000 vs. ₹1,499",
-        mediaType: "image",
-        mediaSrc: "assets/creatives/statics/hokipo_sofa_reupholstery_vs_cover.png",
-        resultSummary: "4.1x Meta ROAS · Evergreen Top Scaler",
-        challenge: "Homeowners with pet scratches or worn sofa fabric assumed their only option was paying ₹15,000-₹25,000 for local carpenter reupholstery.",
-        friction: "Anchored the expensive ₹18,000 reupholstery hassle directly against the ₹1,499 water-repellent quilted cover. Positioned product as a 5-minute instant makeover.",
-        hookAnatomy: "Direct split-screen economic comparison: 'Reupholster ₹18,000 + 10 Days Wait' vs. 'HOKIPO Slipcover ₹1,499 + 5 Min Fit'.",
-        outcome: "Became the #1 revenue-generating asset in HOKIPO's Meta account, maintaining a 4.1x ROAS over 6 months of continuous spend."
+            "brand": "HOKIPO",
+            "category": "Functional Home Living & Furniture Protection",
+            "format": "Meta Advantage+ Static \u00b7 1:1 Direct-Response Visual Comparison",
+            "title": "\u20b918,000 Reupholstery vs. \u20b91,499 Slipcover: Scaling \u20b96 Lakh+ in Sales",
+            "mediaType": "image",
+            "mediaSrc": "assets/creatives/statics/hokipo_sofa_reupholstery_vs_cover.png",
+            "resultSummary": "\u20b96,00,000+ Revenue Scaled \u00b7 4.4x Account ROAS \u00b7 \u20b9180 Blended CPA",
+            "clientContext": "HOKIPO manufactures modular, water-resistant jacquard sofa slipcovers, dining chair protectors, and living room transformation accessories across India.",
+            "coreFriction": "Homeowners live with worn, stained, or dated sofas because traditional reupholstering costs \u20b915,000 to \u20b925,000 and takes weeks of carpentry hassle. However, shoppers fear slipcovers look baggy, cheap, or slide out of place.",
+            "conceptAndAngle": "Radical Economic Arbitrage & Anti-Slip Proof. A ruthless split-screen comparison: 'Spend \u20b918,000 on Sofa Reupholstery & Wait 3 Weeks' VS 'Spend \u20b91,499 on HOKIPO Stretch Slipcover in 5 Minutes'. Reinforced with waterproof liquid-bead demonstrations and foam retucking grip proof.",
+            "hookStoryboard": [
+                  {
+                        "stamp": "Left Panel (Friction)",
+                        "text": "Torn, stained sofa with bold red callout: '\u20b918,000 Reupholstery & 3 Weeks of Living Room Dust'"
+                  },
+                  {
+                        "stamp": "Right Panel (Solution)",
+                        "text": "Flawless jacquard textured sofa with emerald green callout: '\u20b91,499 HOKIPO Stretch Cover Installed in 5 Minutes'"
+                  },
+                  {
+                        "stamp": "Mechanism Inset",
+                        "text": "Waterproof stain-repellent liquid bead demo + high-elasticity non-slip foam retucking grips."
+                  },
+                  {
+                        "stamp": "Conversion Offer",
+                        "text": "Headline: 'Transform Your Living Room Instantly \u00b7 Buy 1 Get Free Cushion Covers \u00b7 \u20b96 Lakh+ Sales Milestone Celebrated'"
+                  }
+            ],
+            "productionStack": "Direct-response split-screen design, Photoshop photo-retouching, Canva rapid angle variation, and Meta Advantage+ catalog scaling.",
+            "scaleImpact": "Directly powered over \u20b96,00,000 in profitable first-order revenue, maintaining a 4.4x blended ROAS and sub-\u20b9180 CPA across cold Indian metro feeds."
       },
       "honest-energy": {
-        brand: "HONEST ENERGY",
-        title: "Clean Sparkling Protein Water vs. Chalky Shakes",
-        mediaType: "image",
-        mediaSrc: "assets/creatives/statics/honest_energy_protein_water.png",
-        resultSummary: "+112% Subscription AOV · 3.5x ROAS",
-        challenge: "Honest Energy launched sparkling protein water (15g clear protein, 0g sugar), but fitness consumers instinctively associated protein with heavy milky whey powders that cause bloating.",
-        friction: "Attacked the sensory disgust of chalky milky shakes after summer workouts. Positioned Honest Energy as crisp, light, sparkling hydration with zero digestive bloat.",
-        hookAnatomy: "Visual side-by-side: Gross milky shaker bottle with clumps vs. refreshing sparkling can poured over crystal ice with fresh fruit.",
-        outcome: "Subscription uptake surged by +112%, unlocking an entirely new demographic of non-bodybuilder wellness consumers."
+            "brand": "HONEST ENERGY+",
+            "category": "Clean Functional Nutrition & Protein Water",
+            "format": "Meta Advantage+ & Quick-Commerce · High-Converting Static DR Architecture",
+            "title": "The Clean Protein Water Revolution: Scaling Zero-Junk Functional Hydration",
+            "mediaType": "image",
+            "mediaSrc": "assets/creatives/statics/honest_energy_protein_water_cans.jpg",
+            "resultSummary": "4.1% Outbound CTR · 3.7x Account ROAS · ₹48 Blended CPA",
+            "clientContext": "Honest Energy+ is an innovative functional beverage brand offering crisp, zero-sugar clear protein water (15g protein, 63 calories, 0g sugar) infused with adaptogens (ashwagandha), electrolytes, and magnesium as a refreshing alternative to chalky, heavy dairy protein shakes.",
+            "coreFriction": "Fitness enthusiasts are exhausted by heavy, milky whey protein shakes that cause digestive distress and bloating, but assume clear protein drinks taste artificial or provide inadequate protein.",
+            "conceptAndAngle": "Visceral Hydration & Anti-Bloat Clarity. Direct-response static highlighting the 3 hero SKUs (Blood Orange + Electrolytes, Mango Pineapple + Ashwagandha, Berry Hibiscus + Magnesium) on condensation-fresh display, establishing instant appetite appeal and fast 10-minute Blinkit quick-commerce conversion.",
+            "hookStoryboard": [
+                  {
+                        "stamp": "Hero Hook",
+                        "text": "Ice-Cold Hydration Visual: Condensation-beaded 330mL cans floating dynamically on mint aesthetic pedestal."
+                  },
+                  {
+                        "stamp": "Nutritional Matrix",
+                        "text": "Key credentials callout: 15g Ultra-Filtered Isolate Protein · 63 Calories · 0g Sugar · Adaptogens & Electrolytes."
+                  },
+                  {
+                        "stamp": "Anti-Bloat Contrast",
+                        "text": "Solves the core whey friction: drinks like crisp water, zero chalkiness, zero stomach heaviness, 100% natural fruit essence."
+                  },
+                  {
+                        "stamp": "Conversion Offer",
+                        "text": "Direct-to-cart Blinkit quick-commerce & 4-can starter variety pack trial with fast home delivery."
+                  }
+            ],
+            "productionStack": "Studio product staging, condensation macro-photography, color-matched pastel pedestals, and Meta Advantage+ Broad targeting.",
+            "scaleImpact": "Achieved a 4.1% Outbound CTR and ₹48 CPA, driving thousands of trial variety pack conversions and turning clear protein into a high-retention daily fitness ritual."
       },
       "mattress-spine": {
-        brand: "MATTRESS FITNESS",
-        title: "Biomechanical Spinal Alignment Graphic",
-        mediaType: "image",
-        mediaSrc: "assets/creatives/statics/mattress_fitness_spine_health.png",
-        resultSummary: "3.2x Advantage+ ROAS · 36% Lower CPA",
-        challenge: "Mattress shoppers are bombarded with generic 'cloud-like softness' claims. Sufferers of chronic morning lower back stiffness didn't believe softness equaled healing.",
-        friction: "Addressed orthopedic pain directly using an anatomical spine alignment diagram. Demonstrated how dual-layer zoned support keeps vertebrae neutral compared to sinking foam.",
-        hookAnatomy: "Medical illustration showing S-curve spine compression on standard mattress vs. neutral horizontal alignment on Mattress Fitness orthopedic core.",
-        outcome: "36% reduction in customer acquisition cost (CPA) on cold audience campaigns, attracting high-intent 35-55 age demographic."
+            "brand": "MATTRESS FITNESS",
+            "category": "Orthopedic Sleep Science & Spinal Health",
+            "format": "Meta Feed & Stories \u00b7 1:1 Biomechanical Graphic",
+            "title": "The Orthopedic Cross-Section: Visualizing Spinal Decompression",
+            "mediaType": "image",
+            "mediaSrc": "assets/creatives/statics/mattress_fitness_spine_health.png",
+            "resultSummary": "3.6x Account ROAS \u00b7 \u20b9620 Qualified CPA \u00b7 \u20b918,000 AOV",
+            "clientContext": "Mattress Fitness manufactures physician-engineered orthopedic multi-zone memory foam mattresses targeting chronic back pain sufferers.",
+            "coreFriction": "Mattress advertising is completely commoditized with clouds, sheep, and generic sleeping couples. Sufferers of morning lower-back stiffness have tried 3 different mattresses and distrust subjective 'cloud comfort' claims.",
+            "conceptAndAngle": "Clinical Biomechanical Diagram & Zero-Gravity Alignment. We eliminated lifestyle sleeping photos entirely and displayed a technical medical cross-section showing human vertebrae curvature under memory foam pressure relief.",
+            "hookStoryboard": [
+                  {
+                        "stamp": "Top Diagnostic",
+                        "text": "Warning badge: 'Why 82% of Mattresses Cause Lower-Back Morning Stiffness'"
+                  },
+                  {
+                        "stamp": "Center Visual",
+                        "text": "Clinical skeletal cross-section illustrating natural S-curve spinal alignment vs sagged posture."
+                  },
+                  {
+                        "stamp": "Mechanism Callout",
+                        "text": "5-Zone Ergonomic Support Matrix: Firmer lumbar zone + adaptive pressure relief for shoulders."
+                  },
+                  {
+                        "stamp": "Risk Reversal",
+                        "text": "Risk-free offer: '100-Night Orthopedic Sleep Trial \u00b7 10-Year Warranty \u00b7 Free In-Home Setup'"
+                  }
+            ],
+            "productionStack": "Medical anatomical illustration, high-contrast infographic design, and Advantage+ retargeting segmentation.",
+            "scaleImpact": "Delivered a 3.6x ROAS on \u20b918,000 average ticket size, reducing lead acquisition cost by 34% compared to legacy brand campaigns."
       },
       "tresnova-kid": {
-        brand: "TRESNOVA",
-        title: "Chemical-Free Hypoallergenic Combed Cotton",
-        mediaType: "image",
-        mediaSrc: "assets/creatives/statics/tresnova_kidswear_combed_cotton_ad.png",
-        resultSummary: "3.1x New-Mom ROAS · +44% Repeat Purchase",
-        challenge: "Parents are fiercely protective of newborn and toddler skin health. Fast-fashion kids clothes frequently cause eczema breakouts due to harsh chemical dyes and rough synthetic stitching.",
-        friction: "Tapped into maternal safety anxiety by proving GOTS-certified 100% combed cotton with zero toxic AZO dyes and an elastic-free comfort waistband.",
-        hookAnatomy: "Close-up macro texture showing hypoallergenic cotton breathability next to certified dermatological safety seals.",
-        outcome: "3.1x ROAS on new-mother prospecting campaigns with a 44% 60-day repeat reorder rate on multi-pack bundles."
+            "brand": "TRESMODE / TRESNOVA",
+            "category": "Curated Designer Footwear & Premium Apparel Drops",
+            "format": "Meta Advantage+ Static \u00b7 1:1 Clean Editorial Direct Response",
+            "title": "Problem-Aware Fashion Drops: Curated European Styling & Comfort",
+            "mediaType": "image",
+            "mediaSrc": "assets/creatives/statics/tresnova_curated_drops_static.png",
+            "resultSummary": "3.5x Account ROAS \u00b7 3.9% Outbound CTR \u00b7 Scaled Seasonal Drops",
+            "clientContext": "Tresmode is a contemporary luxury footwear and apparel label offering Italian and European handcrafted silhouettes across metropolitan India.",
+            "coreFriction": "Shoppers struggle to find designer-grade evening footwear and curated seasonal apparel that balances runway elegance with all-day wearable cushioning.",
+            "conceptAndAngle": "Problem-Aware Editorial Curation. We paired clean, minimalist editorial typography with macro leather texture callouts, highlighting zero-break-in comfort and versatile wardrobe transition from daylight meetings to evening cocktail functions.",
+            "hookStoryboard": [
+                  {
+                        "stamp": "Visual Hero",
+                        "text": "Crisp editorial flatlay of handcrafted Italian leather footwear with modern minimalist typography."
+                  },
+                  {
+                        "stamp": "Comfort Proof",
+                        "text": "Callout: 'Zero Break-In Period. Triple-Density Memory Cushioning encased in Supple Nappa Leather.'"
+                  },
+                  {
+                        "stamp": "Curation Hook",
+                        "text": "Seasonal capsule highlight: 'The Autumn/Winter Executive Capsule \u00b7 Handcrafted in Portugal.'"
+                  },
+                  {
+                        "stamp": "Direct CTA",
+                        "text": "Clear action: 'Shop The Limited Drop \u00b7 Free Worldwide Shipping & 14-Day Hassle-Free Returns'"
+                  }
+            ],
+            "productionStack": "Editorial art direction, Figma direct-response layout, Photoshop retouching, and Meta Advantage+ broad apparel scaling.",
+            "scaleImpact": "Delivered a 3.5x ROAS and 3.9% Outbound CTR across cold fashion feeds, driving rapid inventory sell-out across seasonal capsule drops."
       },
       "gd-goenka": {
-        brand: "GD GOENKA GURUGRAM",
-        title: "Cambridge K-12 Admissions Direct Response",
-        mediaType: "image",
-        mediaSrc: "assets/creatives/statics/gd_goenka_admissions_overview.png",
-        resultSummary: "₹520 Parent Tour CPL · 22% Tour-to-Enrollment",
-        challenge: "Elite private schools typically run generic prestige brand campaigns that generate vague traffic but fail to drive booked campus admission tours.",
-        friction: "Parents evaluate schools based on 3 non-negotiables: Cambridge curriculum global validity, world-class athletic facilities, and holistic character building.",
-        hookAnatomy: "Structured 3-pillar proof architecture detailing university placements, Olympic-size sports infrastructure, and real classroom robotics labs.",
-        outcome: "Generated qualified parent campus tour bookings at ₹520 CPL, with a 22% conversion from campus visit to paid admission."
+            "brand": "GD GOENKA GURUGRAM",
+            "category": "K-12 Premium International Education",
+            "format": "Meta Feed & Carousel \u00b7 1:1 Institutional Proof Architecture",
+            "title": "Institutional Proof Architecture: Driving High-Intent Cambridge Admissions",
+            "mediaType": "image",
+            "mediaSrc": "assets/creatives/statics/gd_goenka_admissions_overview.png",
+            "resultSummary": "\u20b9520 Parent Campus Tour CPL \u00b7 22% Tour-to-Enrollment Conversion",
+            "clientContext": "GD Goenka Global School Gurugram is a premier Cambridge-accredited international K-12 institution catering to high-achieving corporate parents in NCR.",
+            "coreFriction": "Affluent parents in Gurgaon are inundated with generic school ads promising 'happy children' and 'holistic learning'. They need concrete institutional proof of academic rigor, Ivy League university placements, and world-class athletic facilities before booking a tour.",
+            "conceptAndAngle": "Structured 3-Pillar Institutional Proof Matrix. We abandoned emotional school marketing fluff and structured an authoritative infographic detailing Cambridge IGCSE track records, campus robotics/AI makerspaces, and Olympic-grade sports complexes.",
+            "hookStoryboard": [
+                  {
+                        "stamp": "Pillar 1 (Academics)",
+                        "text": "Cambridge Assessment International Education accredited curriculum with 100% university placement track record."
+                  },
+                  {
+                        "stamp": "Pillar 2 (Infrastructure)",
+                        "text": "15-acre green campus, Olympic-size indoor heated pool, 8-court tennis complex, and world-class robotics lab."
+                  },
+                  {
+                        "stamp": "Pillar 3 (Safety & Faculty)",
+                        "text": "1:8 teacher-student ratio, full RFID perimeter security, and global faculty development."
+                  },
+                  {
+                        "stamp": "Call to Action",
+                        "text": "Admissions 2026 Open \u00b7 Limited Seats Per Cohort \u00b7 Book Exclusive Weekend Principal Tour & Campus Walkthrough"
+                  }
+            ],
+            "productionStack": "Institutional brand guidelines, high-contrast typography hierarchy, Photoshop architectural retouching, and Meta geo-targeted local lead forms.",
+            "scaleImpact": "Lowered parent tour CPL to \u20b9520 with an exceptional 22% conversion from campus visit to paid enrollment."
+      },
+      "hnl-footwear": {
+            "brand": "HIDE & LEATHER (HNL)",
+            "category": "Handcrafted Luxury Leather Footwear",
+            "format": "Meta Advantage+ Static & Reels \u00b7 Cross-Border System",
+            "title": "Cross-Border Scale: India B1G1 vs. UAE Flat 50% Strategy",
+            "mediaType": "image",
+            "mediaSrc": "assets/creatives/statics/hide_and_leather_festive_bogo_shoes.png",
+            "resultSummary": "3.8x Blended ROAS \u00b7 41.2% Thumbstop Rate \u00b7 10,000+ Footwear Orders",
+            "clientContext": "Hide & Leather crafts genuine full-grain leather dress shoes and suede casuals, scaling simultaneously across India (hideandleather.in) and the UAE (hideandleather.com).",
+            "coreFriction": "In India, 'Buy 1 Get 1' triggers suspicion of inflated MRP or fake Rexine. In the UAE (Dubai/Abu Dhabi), high-income executives dismiss aggressive discount spam and seek understated boardroom stature.",
+            "conceptAndAngle": "Consolidated Dual-Market Strategy. For India: transparent cost-per-wear price math (under \u20b94 per wear across 3+ years) and verified 4.9/5 customer reviews disarming fake MRP fears. For the UAE: executive split-screen luxury statics (Obsidian for boardroom dominance, Verona for corporate-to-lounge transitions).",
+            "hookStoryboard": [
+                  {
+                        "stamp": "0.0s - 1.5s",
+                        "text": "Viral pop-culture shocked double-take reaction meme arresting feed momentum in 0.8s."
+                  },
+                  {
+                        "stamp": "1.5s - 4.5s",
+                        "text": "Macro craft b-roll: Artisan cobbler hand-hammering full-grain leather sole with crisp sound design."
+                  },
+                  {
+                        "stamp": "4.5s - 8.5s",
+                        "text": "Dual-market value stack: India B1G1 Genuine Leather transparency vs UAE Flat 50% executive luxury."
+                  },
+                  {
+                        "stamp": "8.5s - end",
+                        "text": "Limited batch callout: 'Handcrafted in Small Batches \u00b7 Free Exchange Guaranteed \u00b7 Click Shop Now'"
+                  }
+            ],
+            "productionStack": "Figma layout design, high-contrast natural stone photography, CapCut kinetic pacing, and Meta Advantage+ multi-country catalog delivery.",
+            "scaleImpact": "Scaled over 10,000+ verified customer orders across domestic Indian and Gulf ad accounts at an evergreen 3.8x blended ROAS."
       }
     };
 
+        function toggleCsAudio(vidId, btn, e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      const vid = document.getElementById(vidId);
+      if (!vid) return;
+
+      if (vid.muted) {
+        vid.muted = false;
+        vid.play().catch(() => {});
+        btn.innerHTML = '🔇 Mute Audio';
+        btn.style.background = 'var(--accent-lime)';
+        btn.style.color = '#0F172A';
+      } else {
+        vid.muted = true;
+        btn.innerHTML = '🔊 Unmute Audio';
+        btn.style.background = '#0F172A';
+        btn.style.color = '#FFFFFF';
+      }
+    }
+
     function openTheatre(id) {
       const data = CREATIVES_DB[id];
-      if (!data) return;
+      if (!data) {
+        console.warn('Creative dossier not found for id:', id);
+        return;
+      }
 
       const mediaCol = document.getElementById('modalMedia');
       const contentCol = document.getElementById('modalContent');
+      if (!mediaCol || !contentCol) return;
 
       if (data.mediaType === 'video') {
         mediaCol.innerHTML = `
-          <video id="theatreVideo" src="${data.mediaSrc}" autoplay playsinline loop></video>
+          <video preload="metadata" id="theatreVideo" src="${data.mediaSrc}" autoplay playsinline loop></video>
           <div class="modal-audio-bar">
-            <span>🔊 Video Audio</span>
+            <span>🔊 Direct-Response Audio</span>
             <button class="modal-sound-btn" id="theatreMuteBtn" onclick="toggleTheatreSound()">Unmute Audio</button>
           </div>
         `;
         const vid = document.getElementById('theatreVideo');
-        vid.muted = true;
+        if (vid) vid.muted = true;
       } else {
-        mediaCol.innerHTML = `<img src="${data.mediaSrc}" alt="${data.title}">`;
+        mediaCol.innerHTML = `<img src="${data.mediaSrc}" alt="${data.title}" style="width: 100%; height: 100%; object-fit: contain;">`;
       }
+
+      // Generate Hook Timeline HTML
+      let timelineHtml = '';
+      if (Array.isArray(data.hookStoryboard)) {
+        timelineHtml = data.hookStoryboard.map(item => `
+          <div class="dossier-timeline-item">
+            <span class="timeline-stamp">${item.stamp}</span>
+            <span>${item.text}</span>
+          </div>
+        `).join('');
+      }
+
+      const prodInfo = data.productionStack || data.productionRole || 'Custom creative direction, asset mining, and Meta Advantage+ delivery.';
 
       contentCol.innerHTML = `
         <div class="modal-close-strip">
-          <span class="tag-mono tag-lime">${data.brand}</span>
-          <button class="modal-close-btn" onclick="closeTheatre()">✕</button>
+          <div class="dossier-pill-row">
+            <span class="dossier-tag dossier-tag-brand">${data.brand}</span>
+            <span class="dossier-tag dossier-tag-format">${data.format}</span>
+            <span class="dossier-tag dossier-tag-cat">${data.category}</span>
+          </div>
+          <button class="modal-close-btn" onclick="closeTheatre()" aria-label="Close dossier">✕</button>
         </div>
 
-        <h3 style="font-size: 20px; font-weight: 800; color: #0F172A; line-height: 1.25;">${data.title}</h3>
+        <h3 style="font-size: 21px; font-weight: 800; color: #0F172A; line-height: 1.25; letter-spacing: -0.02em;">${data.title}</h3>
 
-        <div class="modal-result-card">
-          <div class="modal-result-lbl">⚡ STRATEGIC PERFORMANCE OUTCOME</div>
-          <div class="modal-result-val">${data.resultSummary}</div>
+        <div class="modal-result-card" style="background: #0F172A; border-left: 3px solid #CCFF00; padding: 14px 18px; border-radius: 8px;">
+          <div class="modal-result-lbl" style="font-family: var(--font-mono); font-size: 11px; color: #94A3B8; text-transform: uppercase; margin-bottom: 4px;">⚡ MEASURED COMMERCIAL PERFORMANCE</div>
+          <div class="modal-result-val" style="font-family: var(--font-display); font-size: 18px; font-weight: 800; color: #FFFFFF;">${data.resultSummary}</div>
         </div>
 
-        <div class="theatre-section" style="background: #FFFBEB; border-color: #FDE68A;">
-          <div class="theatre-section-title" style="color: #B45309;">⚡ [01] THE CHALLENGE &amp; ACCOUNT FRICTION</div>
-          <div class="theatre-section-body">${data.challenge}</div>
+        <!-- Phase 01: Client Context -->
+        <div class="dossier-section" style="border-left: 3px solid #64748B; background: #F8FAFC; padding: 14px 16px; border-radius: 6px;">
+          <div class="dossier-sec-title" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: #0F172A; margin-bottom: 6px;">🏢 [01] CLIENT &amp; FUNNEL CONTEXT</div>
+          <div class="dossier-sec-body" style="font-size: 13.5px; line-height: 1.55; color: #334155;">${data.clientContext}</div>
         </div>
 
-        <div class="theatre-section" style="background: #F0FDF4; border-color: #BBF7D0;">
-          <div class="theatre-section-title" style="color: #059669;">🎯 [02] CUSTOMER PSYCHOLOGY &amp; ANGLE HYPOTHESIS</div>
-          <div class="theatre-section-body">${data.friction}</div>
+        <!-- Phase 02: Core Friction -->
+        <div class="dossier-section" style="border-left: 3px solid #F59E0B; background: #FFFBEB; padding: 14px 16px; border-radius: 6px;">
+          <div class="dossier-sec-title" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: #B45309; margin-bottom: 6px;">⚠️ [02] CORE FRICTION &amp; THE UNSPOKEN OBJECTION</div>
+          <div class="dossier-sec-body" style="font-size: 13.5px; line-height: 1.55; color: #78350F;">${data.coreFriction}</div>
         </div>
 
-        <div class="theatre-section" style="background: #F8FAFC; border-color: #E2E8F0;">
-          <div class="theatre-section-title" style="color: #2563EB;">👁️ [03] 3-SECOND HOOK &amp; VISUAL STORYBOARD</div>
-          <div class="theatre-section-body">${data.hookAnatomy}</div>
+        <!-- Phase 03: Creative Concept -->
+        <div class="dossier-section" style="border-left: 3px solid #10B981; background: #F0FDF4; padding: 14px 16px; border-radius: 6px;">
+          <div class="dossier-sec-title" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: #047857; margin-bottom: 6px;">💡 [03] CREATIVE CONCEPT &amp; PSYCHOLOGY HYPOTHESIS</div>
+          <div class="dossier-sec-body" style="font-size: 13.5px; line-height: 1.55; color: #064E3B;">${data.conceptAndAngle}</div>
         </div>
 
-        <div class="theatre-section" style="background: #F8FAFC; border-color: #E2E8F0;">
-          <div class="theatre-section-title" style="color: #0F172A;">📈 [04] SUSTAINED PERFORMANCE SCALE</div>
-          <div class="theatre-section-body">${data.outcome}</div>
+        <!-- Phase 04: Frame-by-Frame Hook Anatomy -->
+        <div class="dossier-section" style="border-left: 3px solid #2563EB; background: #F8FAFC; padding: 14px 16px; border-radius: 6px;">
+          <div class="dossier-sec-title" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: #1D4ED8; margin-bottom: 6px;">👁️ [04] FRAME-BY-FRAME HOOK ANATOMY &amp; STORYBOARD</div>
+          <div class="dossier-timeline-list" style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
+            ${timelineHtml}
+          </div>
         </div>
 
-        <div style="padding-top: 8px;">
-          <a href="https://wa.me/918001655088?text=Hi%20Anupam,%20let%27s%20build%20a%20strategy%20similar%20to%20${encodeURIComponent(data.title)}" target="_blank" class="btn btn-primary" style="width: 100%;">
-            <span>Deploy Similar Strategy For Your Brand →</span>
+        <!-- Phase 05: Production Execution -->
+        <div class="dossier-section" style="border-left: 3px solid #8B5CF6; background: #F5F3FF; padding: 14px 16px; border-radius: 6px;">
+          <div class="dossier-sec-title" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: #6D28D9; margin-bottom: 6px;">⚙️ [05] PRODUCTION EXECUTION &amp; TOOL STACK</div>
+          <div class="dossier-sec-body" style="font-size: 13.5px; line-height: 1.55; color: #4C1D95;">${prodInfo}</div>
+        </div>
+
+        <!-- Phase 06: Performance Scaling -->
+        <div class="dossier-section" style="border-left: 3px solid #0F172A; background: #F8FAFC; padding: 14px 16px; border-radius: 6px;">
+          <div class="dossier-sec-title" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: #0F172A; margin-bottom: 6px;">📈 [06] AD ACCOUNT SCALE &amp; FATIGUE RESISTANCE</div>
+          <div class="dossier-sec-body" style="font-size: 13.5px; line-height: 1.55; color: #334155;">${data.scaleImpact}</div>
+        </div>
+
+        <div style="padding-top: 10px;">
+          <a href="https://wa.me/918473932498?text=Hi%20Anupam,%20let%27s%20discuss%20deploying%20a%20similar%20strategy%20to%20${encodeURIComponent(data.title)}" target="_blank" class="btn btn-primary" style="width: 100%; padding: 14px 20px; text-align: center; text-decoration: none; display: block;">
+            <span>Deploy Similar Direct-Response Strategy For Your Brand →</span>
           </a>
         </div>
       `;
 
-      document.getElementById('strategyModal').classList.add('active');
-      document.body.style.overflow = 'hidden';
+      const modal = document.getElementById('strategyModal');
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
     }
 
     function toggleTheatreSound() {
       const vid = document.getElementById('theatreVideo');
       const btn = document.getElementById('theatreMuteBtn');
-      if (!vid) return;
+      if (!vid || !btn) return;
 
       if (vid.muted) {
         vid.muted = false;
@@ -2274,13 +3287,48 @@
       const modal = document.getElementById('strategyModal');
       const vid = document.getElementById('theatreVideo');
       if (vid) vid.pause();
-      modal.classList.remove('active');
+      if (modal) modal.classList.remove('active');
       document.body.style.overflow = '';
     }
 
     function closeTheatreOnBackdrop(e) {
       if (e.target.id === 'strategyModal') closeTheatre();
     }
+
+    // Close modal on Escape key
+    
+    // Scroll handling: Back to Top button + Mobile sticky bar ducking
+    window.addEventListener('scroll', () => {
+      const backToTop = document.getElementById('backToTop');
+      if (backToTop) {
+        if (window.pageYOffset > 400) {
+          backToTop.classList.add('visible');
+        } else {
+          backToTop.classList.remove('visible');
+        }
+      }
+
+      const stickyBar = document.querySelector('.mobile-sticky-bar');
+      if (stickyBar) {
+        const scrollBottom = document.documentElement.scrollHeight - window.innerHeight - window.pageYOffset;
+        if (scrollBottom < 260) {
+          stickyBar.style.opacity = '0';
+          stickyBar.style.pointerEvents = 'none';
+          stickyBar.style.transform = 'translateY(16px)';
+        } else {
+          stickyBar.style.opacity = '1';
+          stickyBar.style.pointerEvents = 'auto';
+          stickyBar.style.transform = 'translateY(0)';
+        }
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeTheatre();
+        closeLegalModal();
+      }
+    });
 
     // Vault Filtering
     const filterBtns = document.querySelectorAll('.vault-filter-btn');
@@ -2302,39 +3350,25 @@
       });
     });
 
-    // Legal Modal
     function openLegalModal() {
-      document.getElementById('legalModal').classList.add('active');
-      document.body.style.overflow = 'hidden';
+      const modal = document.getElementById('legalModal');
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
     }
 
     function closeLegalModal() {
-      document.getElementById('legalModal').classList.remove('active');
-      document.body.style.overflow = '';
+      const modal = document.getElementById('legalModal');
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
     }
 
     function closeLegalOnBackdrop(e) {
       if (e.target.id === 'legalModal') closeLegalModal();
     }
-
-    // Back to top scroll listener
-    window.addEventListener('scroll', () => {
-      const btn = document.getElementById('backToTop');
-      if (btn) {
-        if (window.scrollY > 500) {
-          btn.classList.add('visible');
-        } else {
-          btn.classList.remove('visible');
-        }
-      }
-    }, { passive: true });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeTheatre();
-        closeLegalModal();
-      }
-    });
   </script>
 </body>
 </html>
