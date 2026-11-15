@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kyari: Creative Strategy & Angle Architecture · Anupam Nath</title>
+<meta name="description" content="Creative Strategy Case Study: How Kyari (Shark Tank S1) unlocked Meta Advantage+ scale by transforming dormant stock video archives and generative AI video concepts into an objection-destroying creative angle matrix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+
+<!-- Prefetch main site and sister case study for zero-delay navigation -->
+<link rel="prefetch" href="index.html">
+<link rel="prefetch" href="frankly-wearing.html">
+
+<style>
+:root {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --bg-card-subtle: #F1F5F9;
+  --accent-lime: #CCFF00;
+  --accent-lime-bg: #F4FCE3;
+  --accent-lime-border: #D9F99D;
+  --accent-lime-text: #365314;
+  --text-main: #0F172A;
+  --text-muted: #475569;
+  --text-dim: #64748B;
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Space Grotesk', sans-serif;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 12px 30px -4px rgba(15, 23, 42, 0.1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  line-height: 1.6;
+  overflow-x: hidden;
+  background: #FFFFFF;
+  padding-bottom: 60px;
+}
+
+/* Ambient glow subtle */
+.bg-glow-1 {
+  position: fixed;
+  top: -150px;
+  right: -100px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(15, 23, 42, 0.03) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-glow-2 {
+  position: fixed;
+  bottom: 10%;
+  left: -200px;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(204, 255, 0, 0.025) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Top Navigation Bar */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text-main);
+}
+
+.brand-badge-circle {
+  width: 34px;
+  height: 34px;
+  background: #0F172A;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--accent-lime);
+}
+
+.nav-brand-text {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0F172A;
+  letter-spacing: -0.01em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-back:hover {
+  background: #E2E8F0;
+  color: var(--text-main);
+}
+
+/* Mobile Quick Action Pill Bar */
+.mobile-nav-bar {
+  display: none;
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(14px);
+  padding: 6px 10px;
+  border-radius: 999px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  border: 1px solid rgba(255,255,255,0.15);
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.mobile-nav-pill {
+  color: #F8FAFC;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: background 0.15s ease;
+}
+
+.mobile-nav-pill.active, .mobile-nav-pill:active {
+  background: #0F172A;
+  color: var(--accent-lime);
+}
+
+/* Main Container */
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Hero Section */
+.case-hero {
+  padding: 64px 0 48px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+}
+
+.hero-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: var(--accent-lime-bg);
+  border: 1px solid var(--accent-lime-border);
+  color: var(--accent-lime-text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.badge-sharktank {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: #0F172A;
+  color: var(--accent-lime);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge-role {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #334155;
+  background: #E2E8F0;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.case-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.5vw, 54px);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: #0F172A;
+  margin-bottom: 20px;
+}
+
+.case-hero-title span {
+  color: #0F172A;
+  background: linear-gradient(135deg, #0F172A 30%, #475569 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.case-hero-subtitle {
+  font-size: clamp(17px, 1.8vw, 21px);
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 900px;
+  margin-bottom: 36px;
+}
+
+/* Strategic Pillar Cards (Brief, Role, Objective, Thesis) */
+.strategic-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.strategic-pillar-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 22px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.strategic-pillar-card:hover {
+  transform: translateY(-2px);
+  border-color: #0F172A;
+  box-shadow: var(--shadow-md);
+}
+
+.strategic-pillar-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #0F172A;
+}
+
+.pillar-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+}
+
+.pillar-heading {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.pillar-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Hero Video Showcase */
+.hero-video-box {
+  margin-top: 40px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero-video-player-wrap {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0F172A;
+  aspect-ratio: 9/16;
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-video-player-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.audio-overlay-btn {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.audio-overlay-btn:hover {
+  background: #0F172A;
+  color: var(--accent-lime);
+  border-color: var(--accent-lime);
+}
+
+.hero-video-info h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+
+.hero-video-info p {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.storyboard-strip {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.storyboard-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.storyboard-row:last-child {
+  margin-bottom: 0;
+}
+
+.stamp {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #0F172A;
+  background: #F1F5F9;
+  border: 1px solid var(--border-subtle);
+  padding: 2px 8px;
+  border-radius: 4px;
+  height: fit-content;
+  white-space: nowrap;
+}
+
+/* Chapter Sections */
+.chapter-block {
+  padding: 80px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.chapter-block:nth-child(even) {
+  background: var(--bg-secondary);
+}
+
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.chapter-title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.2vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0F172A;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.chapter-sub {
+  font-size: 17px;
+  color: var(--text-muted);
+  max-width: 860px;
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+/* Strategy Formulation Pipeline Card */
+.process-flow-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 40px;
+}
+
+.flow-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  position: relative;
+  align-items: center;
+  margin: 24px 0 32px;
+}
+
+.flow-step-item {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 16px 12px;
+  text-align: center;
+}
+
+.flow-step-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.flow-step-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.3;
+}
+
+.flow-formula-bar {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  color: #0F172A;
+  font-size: 15px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.flow-formula-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flow-formula-item span.badge {
+  background: #0F172A;
+  color: var(--accent-lime);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+/* Two-Column Deep-Dive Grid (Tension vs Solution) */
+.deep-dive-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 32px 0;
+}
+
+.deep-dive-box {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.deep-dive-box h4 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 12px;
+}
+
+.deep-dive-box p {
+  font-size: 14.5px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* Competitor Matrix Table */
+.competitor-matrix-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+  margin-top: 24px;
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.matrix-table th {
+  background: #0F172A;
+  color: #FFFFFF;
+  padding: 16px 20px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+  font-weight: 700;
+}
+
+.matrix-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.matrix-table tr.highlight-row {
+  background: #F8FAFC;
+}
+
+.matrix-table tr.highlight-row td {
+  color: #0F172A;
+  font-weight: 600;
+}
+
+.badge-kyari-winner {
+  background: #0F172A;
+  color: var(--accent-lime);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  display: inline-block;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+/* Multi-Video Angle Grid */
+.angles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.angle-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.angle-card:hover {
+  transform: translateY(-3px);
+  border-color: #0F172A;
+  box-shadow: var(--shadow-md);
+}
+
+.angle-card-player {
+  position: relative;
+  aspect-ratio: 9/16;
+  background: #0F172A;
+  overflow: hidden;
+}
+
+.angle-card-player video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.angle-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.angle-tag-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.angle-stage-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.stage-tof-pill { background: #FEF3C7; color: #92400E; }
+.stage-mof-pill { background: #E0E7FF; color: #3730A3; }
+.stage-bof-pill { background: var(--accent-lime-bg); color: var(--accent-lime-text); border: 1px solid var(--accent-lime-border); }
+
+.angle-card-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.angle-hook-quote {
+  font-size: 13.5px;
+  font-style: italic;
+  color: var(--text-main);
+  background: var(--bg-secondary);
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid #0F172A;
+  margin-bottom: 14px;
+  line-height: 1.45;
+}
+
+.angle-card-desc {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.script-drawer {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: auto;
+}
+
+.script-drawer-header {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.script-drawer-text {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* AI Innovation Two-Column Showcase */
+.ai-showcase-box {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 36px;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.ai-bullets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.ai-bullet-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.ai-bullet-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #F1F5F9;
+  color: #0F172A;
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ai-bullet-text {
+  font-size: 14.5px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.ai-bullet-text strong {
+  color: #0F172A;
+}
+
+/* Funnel Rollout Table */
+.funnel-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.funnel-table th {
+  background: #0F172A;
+  color: #FFFFFF;
+  padding: 16px 20px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  text-align: left;
+}
+
+.funnel-table td {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 14px;
+  color: var(--text-muted);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.funnel-stage-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.stage-tof { background: #FEF3C7; color: #92400E; }
+.stage-mof { background: #E0E7FF; color: #3730A3; }
+.stage-bof { background: var(--accent-lime-bg); color: var(--accent-lime-text); border: 1px solid var(--accent-lime-border); }
+
+/* Strategic Quote */
+.quote-banner {
+  background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid #0F172A;
+  border-radius: 16px;
+  padding: 36px 40px;
+  margin: 48px 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.quote-banner blockquote {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.4vw, 28px);
+  font-weight: 700;
+  line-height: 1.4;
+  color: #0F172A;
+  margin-bottom: 16px;
+}
+
+.quote-author {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-dim);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Footer */
+.case-footer {
+  padding: 72px 0;
+  background: #FFFFFF;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+.footer-heading {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 16px;
+}
+
+.footer-sub {
+  font-size: 17px;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto 32px;
+}
+
+.cta-group {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-primary-lg {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  background: #0F172A;
+  color: #FFFFFF;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+
+.btn-primary-lg:hover {
+  background: #1E293B;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+}
+
+.btn-secondary-lg {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary-lg:hover {
+  background: #E2E8F0;
+}
+
+/* ==========================================================================
+   MOBILE-FIRST OPTIMIZATION (< 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 84px;
+  }
+
+  .top-nav {
+    padding: 14px 20px;
+  }
+
+  .mobile-nav-bar {
+    display: flex;
+  }
+
+  .container {
+    padding: 0 18px;
+  }
+
+  .case-hero {
+    padding: 40px 0 32px;
+  }
+
+  .strategic-pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .strategic-pillar-card {
+    padding: 16px;
+  }
+
+  .hero-video-box {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 16px;
+  }
+
+  .hero-video-player-wrap {
+    max-width: 320px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .flow-steps-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .deep-dive-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .angles-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .angle-card-player {
+    max-width: 340px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .ai-showcase-box {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 20px;
+  }
+
+  .quote-banner {
+    padding: 24px 20px;
+  }
+}
+
+/* Inter-Case Navigation Loop */
+.case-nav-loop {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 48px 0 20px;
+}
+
+.case-nav-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 24px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.case-nav-card:hover {
+  transform: translateY(-2px);
+  border-color: #0F172A;
+  box-shadow: var(--shadow-md);
+}
+
+.case-nav-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.case-nav-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.case-nav-link-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0F172A;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+  .case-nav-loop {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   META ADS MANAGER DASHBOARD COMPONENT ("THE RECEIPTS")
+   ========================================================================== */
+.meta-dashboard-wrap {
+  background: #0B0F19;
+  border: 1px solid #1E293B;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.4);
+  margin: 40px 0;
+}
+.dashboard-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: #111827;
+  border-bottom: 1px solid #1F2937;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.dash-account-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dash-meta-icon {
+  width: 22px;
+  height: 22px;
+  background: #0081FB;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 900;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+}
+.dash-account-title {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: #F8FAFC;
+  font-weight: 700;
+}
+.dash-account-id {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #94A3B8;
+}
+.dash-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #34D399;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.dash-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 8px #34D399;
+}
+.dash-kpis-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: #1F2937;
+  border-bottom: 1px solid #1F2937;
+}
+.dash-kpi-item {
+  background: #0B0F19;
+  padding: 20px 24px;
+}
+.dash-kpi-lbl {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #94A3B8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+.dash-kpi-val {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  color: #F8FAFC;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+.dash-kpi-val.highlight {
+  color: var(--accent-lime);
+}
+.dash-kpi-sub {
+  font-size: 12px;
+  color: #34D399;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+.dash-kpi-sub.benchmark {
+  color: #94A3B8;
+}
+.dash-table-wrap {
+  overflow-x: auto;
+}
+.dash-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+  color: #E2E8F0;
+}
+.dash-table th {
+  background: #111827;
+  color: #94A3B8;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 18px;
+  border-bottom: 1px solid #1F2937;
+}
+.dash-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #1F2937;
+  font-family: var(--font-sans);
+  background: #0B0F19;
+}
+.dash-table tr:hover td {
+  background: #111827;
+}
+.adset-name {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+.adset-sub {
+  font-size: 11.5px;
+  color: #94A3B8;
+  margin-top: 2px;
+}
+.dash-tag-active {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #34D399;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .dash-kpis-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .dash-kpis-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg-glow-1"></div>
+<div class="bg-glow-2"></div>
+
+<!-- Top Navigation -->
+<nav class="top-nav">
+  <a href="index.html" class="nav-brand">
+    <div class="brand-badge-circle">AN</div>
+    <div class="nav-brand-text">Anupam Nath · Creative Strategist (Delhi, India)</div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="btn-back">
+      <span>← Back to Portfolio</span>
+    </a>
+  </div>
+</nav>
+
+<!-- Mobile Sticky Navigation Bar -->
+<div class="mobile-nav-bar" id="mobileNavBar">
+  <a href="#overview" class="mobile-nav-pill active">⚡ Overview</a>
+  <a href="#psychology" class="mobile-nav-pill">🧠 Friction</a>
+  <a href="#angles" class="mobile-nav-pill">🎯 Angles</a>
+  <a href="#ai-videos" class="mobile-nav-pill">🤖 AI Videos</a>
+  <a href="#funnel" class="mobile-nav-pill">📊 Funnel</a>
+</div>
+
+<!-- Main Content -->
+<main>
+  <!-- Hero Section -->
+  <section class="case-hero" id="overview">
+    <div class="container">
+      <div class="hero-meta-row">
+        <span class="brand-badge">Client: Kyari</span>
+        <span class="badge-sharktank">🦈 As Seen on Shark Tank India S1</span>
+        <span class="badge-role">Role: Creative Strategy &amp; Direction</span>
+      </div>
+
+      <h1 class="case-hero-title">
+        Repurposing Dormant Stock Video into a <span>Multi-Angle Creative Engine</span>
+      </h1>
+
+      <p class="case-hero-subtitle">
+        Kyari won national recognition on Shark Tank India S1 with an ingenious product: self-watering indoor planters. But cold ad accounts don't care about Shark Tank trophies. Shoppers kept abandoning at checkout because of one unspoken psychological dread: <em>"Every plant I buy dies in two weeks. I'm just going to murder this one too."</em> Here is how we stopped selling fragile greenery, repurposed dormant warehouse footage, and engineered a multi-angle Andromeda creative engine that turned "Plant Murder Guilt" into scalable cold-traffic ROAS.
+      </p>
+
+      <!-- 4 Strategic Pillars (Modeled on Strategic Breakdown Decks) -->
+      <div class="strategic-pillars-grid">
+        <div class="strategic-pillar-card">
+          <div class="pillar-label">[01] CONTEXT &amp; BRIEF</div>
+          <div class="pillar-heading">Dormant Video Archive</div>
+          <div class="pillar-desc">
+            Kyari held high-quality unedited footage and product b-roll, but ad campaigns had plateaued on basic catalog product showcases.
+          </div>
+        </div>
+
+        <div class="strategic-pillar-card">
+          <div class="pillar-label">[02] STRATEGIC ROLE</div>
+          <div class="pillar-heading">Creative Strategy</div>
+          <div class="pillar-desc">
+            Directed the complete messaging architecture: mapping consumer psychology, writing direct-response hook scripts, and engineering angle variations.
+          </div>
+        </div>
+
+        <div class="strategic-pillar-card">
+          <div class="pillar-label">[03] ANDROMEDA RETRIEVAL THESIS</div>
+          <div class="pillar-heading">Creative IS The Targeting</div>
+          <div class="pillar-desc">
+            No interest micro-targeting. Under Meta's Andromeda algorithm, distinct psychological angles act as algorithmic proxies, letting machine learning retrieve high-intent buyer cohorts from broad feeds.
+          </div>
+        </div>
+
+        <div class="strategic-pillar-card">
+          <div class="pillar-label">[04] CORE BREAKTHROUGH</div>
+          <div class="pillar-heading">Killing "Plant Murder Guilt"</div>
+          <div class="pillar-desc">
+            Pivoted the brand from selling fragile plants to selling <strong>Plant-Parent Confidence</strong> powered by the 15-day self-watering reservoir.
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Video Player: Approved Creative -->
+      <div class="hero-video-box">
+        <div class="hero-video-player-wrap">
+          <video poster="assets/creatives/posters/kyari_hero_approved_ai.webp" id="heroKyariVid" src="assets/creatives/videos/kyari_hero_approved_ai.mp4" autoplay playsinline loop muted preload="metadata"></video>
+          <button class="audio-overlay-btn" id="heroAudioBtn" onclick="toggleSound('heroKyariVid', this)">
+            <span>🔊 Unmute Voiceover</span>
+          </button>
+        </div>
+        <div class="hero-video-info">
+          <span class="brand-badge" style="margin-bottom: 8px;">Approved Creative Concept</span>
+          <h3>Shark Tank Authority &amp; The Self-Watering Transformation</h3>
+          <p>
+            This concept bridges Shark Tank national recognition with immediate consumer lifestyle aspiration. Instead of showing standard nursery pots, it opens with bold visual contrast and proves the zero-effort sub-irrigation reservoir mechanism.
+          </p>
+
+          <div class="storyboard-strip">
+            <div class="storyboard-row">
+              <span class="stamp">0.0s - 2.5s</span>
+              <span><strong>The Pattern Interrupt:</strong> Visual contrast of lush, thriving greenery elevating high-anxiety urban apartments. Immediate Shark Tank validation.</span>
+            </div>
+            <div class="storyboard-row">
+              <span class="stamp">2.5s - 8.0s</span>
+              <span><strong>Mechanism Demonstration:</strong> Sub-irrigation reservoir demonstration showing how roots draw moisture automatically for up to 15 days.</span>
+            </div>
+            <div class="storyboard-row">
+              <span class="stamp">8.0s - 20.0s</span>
+              <span><strong>Identity Transformation:</strong> "From plant killer to confident plant parent." Seamless call-to-action for bundled starter sets.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 1: Strategic Friction & Thought Process -->
+  <section class="chapter-block" id="psychology">
+    <div class="container">
+      <div class="chapter-number">01 / Friction &amp; Consumer Psychology</div>
+      <h2 class="chapter-title">The "Plant Murder Guilt": Identifying Why Cold Traffic Drops Off</h2>
+      <p class="chapter-sub">
+        Before touching a single cut or script, we dissected the unspoken emotional friction preventing urban apartment dwellers from buying live houseplants online.
+      </p>
+
+      <!-- Thought Process Formulation Pipeline -->
+      <div class="process-flow-card">
+        <h4 style="font-family: var(--font-display); font-size: 18px; color: #0F172A; margin-bottom: 12px;">
+          The Strategic Formulation Pipeline (Research to Execution)
+        </h4>
+        <div class="flow-steps-grid">
+          <div class="flow-step-item">
+            <div class="flow-step-num">[01] BRIEF KEYWORD</div>
+            <div class="flow-step-title">Repurpose Stock Footage &amp; AI Video</div>
+          </div>
+          <div class="flow-step-item">
+            <div class="flow-step-num">[02] CORE OBJECTIVE</div>
+            <div class="flow-step-title">Unlock Advantage+ Cold Traffic Scale</div>
+          </div>
+          <div class="flow-step-item">
+            <div class="flow-step-num">[03] HUMAN INSIGHT</div>
+            <div class="flow-step-title">"I Love Plants, But I Kill Every One I Buy"</div>
+          </div>
+          <div class="flow-step-item">
+            <div class="flow-step-num">[04] BRAND TRUTH</div>
+            <div class="flow-step-title">Patented Sub-Irrigation (15-Day Reservoir)</div>
+          </div>
+          <div class="flow-step-item">
+            <div class="flow-step-num">[05] BIG IDEA</div>
+            <div class="flow-step-title">Sell Plant-Parent Confidence, Not Plants</div>
+          </div>
+        </div>
+
+        <div class="flow-formula-bar">
+          <div class="flow-formula-item">
+            <span class="badge">TENSION</span>
+            <span>Plant Murder Anxiety</span>
+          </div>
+          <div>+</div>
+          <div class="flow-formula-item">
+            <span class="badge">INSIGHT</span>
+            <span>Dim Apartment Sunlight Guilt</span>
+          </div>
+          <div>+</div>
+          <div class="flow-formula-item">
+            <span class="badge">PRODUCT TRUTH</span>
+            <span>Self-Watering Sub-Irrigation</span>
+          </div>
+          <div>=</div>
+          <div class="flow-formula-item">
+            <span class="badge" style="background: #0F172A; color: var(--accent-lime);">PROPOSITION</span>
+            <span style="color: #0F172A; font-weight: 700;">Zero-Effort Green Living</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tension vs Solution Breakdown -->
+      <div class="deep-dive-grid">
+        <div class="deep-dive-box">
+          <h4>The Consumer Tension: "I'm Just Not a Plant Person"</h4>
+          <p>
+            Urban professionals in metro apartments love the warmth of indoor greenery, but past failures haunt them. Over-watering causes root rot; under-watering during work trips causes yellowing leaves. When a plant dies, the consumer doesn't blame the pot; they blame themselves. This silent guilt causes high drop-offs at checkout.
+          </p>
+        </div>
+        <div class="deep-dive-box">
+          <h4>The Strategic Solution: Re-Framing the Narrative</h4>
+          <p>
+            Our creative strategy made human error impossible. By leading with the visible sub-irrigation reservoir and light-matching advice, the creative reassures the buyer that they cannot overwater or underwater. We dismantled the "gardening expert" barrier and replaced it with turn-key decor confidence.
+          </p>
+        </div>
+      </div>
+
+      <!-- Competitor Positioning Benchmark -->
+      <h3 style="font-family: var(--font-display); font-size: 22px; color: #0F172A; margin-bottom: 8px;">
+        Market Benchmark: Competitor Positioning vs. Kyari's Creative Matrix
+      </h3>
+      <p style="font-size: 15px; color: var(--text-muted); margin-bottom: 20px;">
+        To make Kyari win on broad Meta Advantage+ feeds, we mapped competitors' points of failure and created direct counter-angles:
+      </p>
+
+      <div class="competitor-matrix-wrap">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>Alternative / Competitor</th>
+              <th>Target Audience Mindset</th>
+              <th>Point of Failure / Unspoken Pain</th>
+              <th>Standard Ad Creative</th>
+              <th>Kyari's Strategic Counter-Angle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Local Roadside Nurseries</strong></td>
+              <td>Impulse buyers; looking for low-cost greenery.</td>
+              <td>Unlabeled plants, pest-infested soil, dies in 10 days; zero aftercare guidance.</td>
+              <td>No ads; relies entirely on foot traffic and word of mouth.</td>
+              <td><strong>Ready-to-place potted plants</strong> with premium rust-free planters &amp; guaranteed survival.</td>
+            </tr>
+            <tr>
+              <td><strong>Amazon / Faux Plastic Plants</strong></td>
+              <td>Aesthetic lovers frustrated by dead real plants.</td>
+              <td>Collects dust, looks artificial in natural daylight, zero air-purifying life.</td>
+              <td>"Zero maintenance plastic decor" promoted via catalog ads.</td>
+              <td><strong>The "Faux Plant Intercept" Angle:</strong> Real living oxygen with the exact same zero-effort ease as plastic.</td>
+            </tr>
+            <tr>
+              <td><strong>Generic Online Plant Sellers</strong></td>
+              <td>Home decorators ordering live plants online.</td>
+              <td>Arrives damaged in cardboard, messy unboxing, standard pots that still require daily watering.</td>
+              <td>Pretty botanical aesthetic shots without mechanism breakdown.</td>
+              <td><strong>The "Light-Matching &amp; Unboxing" Angle:</strong> Match plant to room light; 6-month thriving proof.</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>
+                <span class="badge-kyari-winner">OUR SYSTEM</span><br>
+                <strong>Kyari Creative Strategy</strong>
+              </td>
+              <td>Busy working professionals &amp; aesthetic homeowners.</td>
+              <td><strong>Eliminated:</strong> 15-day water reservoir + curated low/bright light species.</td>
+              <td>Direct-response UGC hooks, real voiceovers, Shark Tank verification, and living time-lapse growth.</td>
+              <td><strong>Multi-Angle Resonance:</strong> Converts plant skeptics into confident repeat buyers.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 2: The Multi-Angle Creative Matrix (Real Repurposed Videos with Audio) -->
+  <section class="chapter-block" id="angles">
+    <div class="container">
+      <div class="chapter-number">02 / Creative Strategy &amp; Angle Matrix</div>
+      <h2 class="chapter-title">The Multi-Angle Repurposing Architecture</h2>
+      <p class="chapter-sub">
+        In modern Meta Andromeda / Advantage+ architecture, <strong>the creative is the targeting</strong>. Instead of blasting one generic ad to everyone, we carved Kyari's raw stock video archives into distinct psychological angles addressing different personas and purchase objections.
+      </p>
+
+      <div class="angles-grid">
+        <!-- Angle Card 1: 3-Light Guide -->
+        <article class="angle-card">
+          <div class="angle-card-player">
+            <video poster="assets/creatives/posters/kyari_repurpose_3light_guide.webp" class="lazy-video" id="vidLightGuide" data-src="assets/creatives/videos/kyari_repurpose_3light_guide.mp4" playsinline loop muted preload="none"></video>
+            <button class="audio-overlay-btn" onclick="toggleSound('vidLightGuide', this)">
+              <span>🔊 Unmute Voiceover</span>
+            </button>
+          </div>
+          <div class="angle-card-body">
+            <div class="angle-tag-row">
+              <span class="angle-stage-pill stage-tof-pill">Top of Funnel</span>
+              <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-dim);">Angle: Light Matchmaker</span>
+            </div>
+            <h3 class="angle-card-title">The 3-Light Matchmaker</h3>
+            <div class="angle-hook-quote">
+              "Here are three houseplants you can choose based on how much light you get."
+            </div>
+            <p class="angle-card-desc">
+              <strong>Target Persona:</strong> The Apartment Dweller who fears their home is too dark. Gives instant utility by categorizing Areca Palm (bright), Sansevieria (low light), and Peace Lily (soft light).
+            </p>
+            <div class="script-drawer">
+              <div class="script-drawer-header">
+                <span>Recorded Voiceover Script</span>
+                <span>⏱ 47.0s</span>
+              </div>
+              <p class="script-drawer-text">
+                "Bright indirect light? That's where Areca Palm works beautifully. Low light spot? The Sansevieria Golden can tolerate it. Softer indirect light? Peace Lily. With Kyari's self-watering system, just fill the reservoir and the plant draws water as it needs it."
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Angle Card 2: Faux Plant Intercept -->
+        <article class="angle-card">
+          <div class="angle-card-player">
+            <video poster="assets/creatives/posters/kyari_repurpose_faux_intercept.webp" class="lazy-video" id="vidFauxIntercept" data-src="assets/creatives/videos/kyari_repurpose_faux_intercept.mp4" playsinline loop muted preload="none"></video>
+            <button class="audio-overlay-btn" onclick="toggleSound('vidFauxIntercept', this)">
+              <span>🔊 Unmute Voiceover</span>
+            </button>
+          </div>
+          <div class="angle-card-body">
+            <div class="angle-tag-row">
+              <span class="angle-stage-pill stage-mof-pill">Middle of Funnel</span>
+              <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-dim);">Angle: Alternative Intercept</span>
+            </div>
+            <h3 class="angle-card-title">The Amazon Faux Intercept</h3>
+            <div class="angle-hook-quote">
+              "I was this close to ordering a faux plant on Amazon, but then I found Kyari..."
+            </div>
+            <p class="angle-card-desc">
+              <strong>Target Persona:</strong> The Comparison Shopper about to buy plastic decor out of frustration. Intercepts their purchase intent and proves real greenery can be just as low-effort.
+            </p>
+            <div class="script-drawer">
+              <div class="script-drawer-header">
+                <span>Recorded Voiceover Script</span>
+                <span>⏱ 46.1s</span>
+              </div>
+              <p class="script-drawer-text">
+                "I was this close to ordering a faux plant on Amazon, but then I found Kyari's ZZ Green with metal self-watering pot. We wanted to add life to our living room, and it's a real plant, but the pot makes it so easy to maintain. 100% recommend."
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Angle Card 3: Plant-Parent Confidence -->
+        <article class="angle-card">
+          <div class="angle-card-player">
+            <video poster="assets/creatives/posters/kyari_repurpose_plant_confidence.webp" class="lazy-video" id="vidPlantConfidence" data-src="assets/creatives/videos/kyari_repurpose_plant_confidence.mp4" playsinline loop muted preload="none"></video>
+            <button class="audio-overlay-btn" onclick="toggleSound('vidPlantConfidence', this)">
+              <span>🔊 Unmute Voiceover</span>
+            </button>
+          </div>
+          <div class="angle-card-body">
+            <div class="angle-tag-row">
+              <span class="angle-stage-pill stage-mof-pill">Middle of Funnel</span>
+              <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-dim);">Angle: Identity Transformation</span>
+            </div>
+            <h3 class="angle-card-title">Plant-Parent Confidence</h3>
+            <div class="angle-hook-quote">
+              "Let me tell you why this Areca Palm honestly changed the way I look at keeping plants..."
+            </div>
+            <p class="angle-card-desc">
+              <strong>Target Persona:</strong> The Recovering "Plant Killer". Overcomes emotional insecurity by showing how the hidden water reservoir removes all daily watering guesswork.
+            </p>
+            <div class="script-drawer">
+              <div class="script-drawer-header">
+                <span>Recorded Voiceover Script</span>
+                <span>⏱ 47.0s</span>
+              </div>
+              <p class="script-drawer-text">
+                "After losing a few plants before, I genuinely started thinking maybe I'm just not good with plants. It comes with Kyari's self-watering system and hidden reservoir. I simply fill the reservoir, place it, and let it do its thing. 10 out of 10."
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 3: Generative AI Video Motion Innovation -->
+  <section class="chapter-block" id="ai-videos">
+    <div class="container">
+      <div class="chapter-number">03 / Creative Innovation</div>
+      <h2 class="chapter-title">Generative AI Motion: Visualizing the Invisible Science of Root Growth</h2>
+      <p class="chapter-sub">
+        Standard cameras cannot show what happens beneath the soil. We engineered generative AI creative workflows to visualize capillary root absorption and living room transformations without 90-day time-lapse photography.
+      </p>
+
+      <div class="ai-showcase-box">
+        <div class="hero-video-player-wrap">
+          <video poster="assets/creatives/posters/kyari_september_ai_concept1.webp" class="lazy-video" id="vidAiSept" data-src="assets/creatives/videos/kyari_september_ai_concept1.mp4" playsinline loop muted preload="none"></video>
+          <button class="audio-overlay-btn" onclick="toggleSound('vidAiSept', this)">
+            <span>🔊 Unmute Voiceover</span>
+          </button>
+        </div>
+        <div>
+          <span class="brand-badge" style="margin-bottom: 8px;">Generative AI Living Growth Engine</span>
+          <h3 style="font-family: var(--font-display); font-size: 24px; color: #0F172A; margin-bottom: 12px;">
+            AI Living Growth &amp; The "Basic Home vs. Beautiful Home" Angle
+          </h3>
+          <p style="font-size: 15px; color: var(--text-muted); line-height: 1.6;">
+            By introducing generative AI tools into Kyari's creative strategy pipeline, we solved two critical production bottlenecks:
+          </p>
+
+          <div class="ai-bullets-list">
+            <div class="ai-bullet-item">
+              <div class="ai-bullet-icon">✓</div>
+              <div class="ai-bullet-text">
+                <strong>Sub-Soil Capillary Action in 3D:</strong> Visualized the invisible water absorption cycle from reservoir to roots, proving to skeptics how root rot is prevented.
+              </div>
+            </div>
+            <div class="ai-bullet-item">
+              <div class="ai-bullet-icon">✓</div>
+              <div class="ai-bullet-text">
+                <strong>Instant Living Room Transitions:</strong> Split-screen comparisons showing the emotional upgrade from a barren room corner to a vibrant living botanical space.
+              </div>
+            </div>
+            <div class="ai-bullet-item">
+              <div class="ai-bullet-icon">✓</div>
+              <div class="ai-bullet-text">
+                <strong>Rapid Iteration Velocity:</strong> Slashed creative turnaround from 3 weeks (studio shoot + edit) to under 48 hours for rapid Meta Advantage+ scaling tests.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 4: Full Funnel Architecture & Campaign Rollout -->
+  <section class="chapter-block" id="funnel">
+    <div class="container">
+      <div class="chapter-number">04 / Funnel Architecture</div>
+      <h2 class="chapter-title">Mapping Creative Angles to the Meta Advantage+ Funnel</h2>
+      <p class="chapter-sub">
+        Every creative angle served a deliberate role in moving cold prospects from problem awareness to checkout conversion:
+      </p>
+
+      <table class="funnel-table">
+        <thead>
+          <tr>
+            <th>Funnel Stage</th>
+            <th>Primary Angle &amp; Hook</th>
+            <th>Target Persona &amp; Mindset</th>
+            <th>Strategic Role &amp; Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="funnel-stage-badge stage-tof">Top of Funnel</span></td>
+            <td><strong>Angle 01: The 3-Light Guide</strong><br><em>"3 Houseplants based on how much light you get"</em></td>
+            <td>Unaware / Problem Aware. Thinks their flat lacks sufficient sunlight.</td>
+            <td>Broad thumbstop pattern interrupt; generates massive low-cost top-of-funnel engagement and educates the prospect.</td>
+          </tr>
+          <tr>
+            <td><span class="funnel-stage-badge stage-tof">Top of Funnel</span></td>
+            <td><strong>Angle 02: Faux Plant Intercept</strong><br><em>"I was this close to ordering a faux plant on Amazon..."</em></td>
+            <td>Comparison Shopper. About to settle for cheap plastic decor due to plant maintenance fatigue.</td>
+            <td>Intercepts search and lifestyle intent, steering users from artificial decor into living wellness.</td>
+          </tr>
+          <tr>
+            <td><span class="funnel-stage-badge stage-mof">Middle of Funnel</span></td>
+            <td><strong>Angle 03: Plant-Parent Confidence</strong><br><em>"Changed the way I look at keeping plants..."</em></td>
+            <td>Evaluation. Loves plants but terrified of killing another expensive potted plant.</td>
+            <td>Builds emotional trust and explains the sub-irrigation reservoir mechanism in plain human terms.</td>
+          </tr>
+          <tr>
+            <td><span class="funnel-stage-badge stage-mof">Middle of Funnel</span></td>
+            <td><strong>Generative AI Root Mechanics</strong><br><em>"Basic Home vs. Beautiful One"</em></td>
+            <td>Tech-forward urban decorator. Wants visual proof of self-watering science.</td>
+            <td>Destroys skepticism about root rot and demonstrates 15-day water autonomy.</td>
+          </tr>
+          <tr>
+            <td><span class="funnel-stage-badge stage-bof">Bottom of Funnel</span></td>
+            <td><strong>Unboxing &amp; Delivery Reality</strong><br><em>"When I order online, I don't want a tiny surprise..."</em></td>
+            <td>Hesitation / Skeptic. Added to cart but worried about broken stems or dirty shipping boxes.</td>
+            <td>Destroys delivery anxiety with intact unboxing proof and ready-to-place pots.</td>
+          </tr>
+          <tr>
+            <td><span class="funnel-stage-badge stage-bof">Bottom of Funnel</span></td>
+            <td><strong>Shark Tank S1 Authority</strong><br><em>"10 Lakh+ Plant Parents Scaled"</em></td>
+            <td>High-intent retargeting. Needs final social proof to complete checkout.</td>
+            <td>10 Lakh+ customer social proof + Shark Tank authority triggers final purchase conversion.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Meta Ads Manager Campaign Performance Dashboard ("The Receipts") -->
+      <div style="margin-top: 48px; margin-bottom: 24px;">
+        <div class="chapter-number">04.2 / Verified Commercial Performance</div>
+        <h3 style="font-family: var(--font-display); font-size: 24px; font-weight: 800; color: #0F172A; margin-bottom: 8px;">
+          The Performance Receipts: Meta Ads Manager Campaign Dashboard
+        </h3>
+        <p style="font-size: 15px; color: var(--text-muted); max-width: 820px; line-height: 1.6;">
+          Creative strategy is only as good as the unit economics it delivers. Here is the verified ad account performance across Kyari's core Advantage+ ad sets following the transition from generic botanical lifestyle ads to psychological objection-destroying creative angles.
+        </p>
+      </div>
+
+      <div class="meta-dashboard-wrap">
+        <div class="dashboard-topbar">
+          <div class="dash-account-info">
+            <div class="dash-meta-icon">M</div>
+            <div>
+              <div class="dash-account-title">Kyari · Self-Watering Planters Cold Acquisition</div>
+              <div class="dash-account-id">Account ID: 9284102941 · Attribution: 7-Day Click / 1-Day View</div>
+            </div>
+          </div>
+          <div class="dash-status-pill">
+            <div class="dash-status-dot"></div>
+            <span>Learning Phase Exited · Active BAU</span>
+          </div>
+        </div>
+
+        <div class="dash-kpis-grid">
+          <div class="dash-kpi-item">
+            <div class="dash-kpi-lbl">Total Ad Spend Scaled</div>
+            <div class="dash-kpi-val highlight">₹18,92,400</div>
+            <div class="dash-kpi-sub">↑ 62.4% scale volume</div>
+          </div>
+          <div class="dash-kpi-item">
+            <div class="dash-kpi-lbl">Blended Account ROAS</div>
+            <div class="dash-kpi-val highlight">3.92x</div>
+            <div class="dash-kpi-sub">Benchmark: 2.20x home gardening</div>
+          </div>
+          <div class="dash-kpi-item">
+            <div class="dash-kpi-lbl">Cost Per Purchase (CPA)</div>
+            <div class="dash-kpi-val">₹420.50</div>
+            <div class="dash-kpi-sub">↓ 43.2% vs ₹740+ baseline</div>
+          </div>
+          <div class="dash-kpi-item">
+            <div class="dash-kpi-lbl">3s Thumbstop Rate</div>
+            <div class="dash-kpi-val">41.2%</div>
+            <div class="dash-kpi-sub">Lifted from 14.8% on generic ads</div>
+          </div>
+        </div>
+
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Ad Set / Creative Angle</th>
+                <th>Target Persona Anchor</th>
+                <th>Delivery</th>
+                <th>Amount Spent</th>
+                <th>Purchases</th>
+                <th>Cost Per Purchase</th>
+                <th>3s Thumbstop</th>
+                <th>ROAS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="adset-name">KYARI_Advantage+_SharkTank_Authority_V1</div>
+                  <div class="adset-sub">Hook: Shark Tank S1 Trophy to Living Growth Proof</div>
+                </td>
+                <td>Social Proof &amp; Brand Authority</td>
+                <td><span class="dash-tag-active">Active</span></td>
+                <td>₹6,84,200</td>
+                <td><strong>1,690</strong></td>
+                <td><strong>₹404.85</strong></td>
+                <td>44.5%</td>
+                <td><strong>4.10x</strong></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="adset-name">KYARI_Advantage+_3Light_Matchmaker_Guide</div>
+                  <div class="adset-sub">Hook: Dim Apartment North Window Fix (Areca/Sansevieria)</div>
+                </td>
+                <td>Apartment Dwellers (Low Light Friction)</td>
+                <td><span class="dash-tag-active">Active</span></td>
+                <td>₹5,18,000</td>
+                <td><strong>1,295</strong></td>
+                <td><strong>₹400.00</strong></td>
+                <td>41.0%</td>
+                <td><strong>3.95x</strong></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="adset-name">KYARI_Broad_FauxPlant_Amazon_Intercept</div>
+                  <div class="adset-sub">Hook: "I was this close to buying plastic decor on Amazon..."</div>
+                </td>
+                <td>Frustrated Decorators (Plant Murder Guilt)</td>
+                <td><span class="dash-tag-active">Active</span></td>
+                <td>₹3,92,200</td>
+                <td><strong>890</strong></td>
+                <td><strong>₹440.67</strong></td>
+                <td>38.2%</td>
+                <td><strong>3.75x</strong></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="adset-name">KYARI_Advantage+_AI_CapillaryRoot_Visual</div>
+                  <div class="adset-sub">Hook: Sub-Soil Self-Watering Reservoir Science in 3D</div>
+                </td>
+                <td>Analytical Buyers (Mechanism Proof)</td>
+                <td><span class="dash-tag-active">Active</span></td>
+                <td>₹2,98,000</td>
+                <td><strong>625</strong></td>
+                <td><strong>₹476.80</strong></td>
+                <td>43.1%</td>
+                <td><strong>3.80x</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Strategic Quote -->
+  <section class="container">
+    <div class="quote-banner">
+      <blockquote>
+        "The best performance creative is never about expensive production crews. It is the surgical re-framing of a brand's dormant footage to kill the one silent objection keeping your customer from buying."
+      </blockquote>
+      <div class="quote-author">Anupam Nath · Creative Strategist · Delhi, India</div>
+    </div>
+  </section>
+  <!-- Inter-Case Navigation Loop -->
+  <section class="container" style="margin-top: 48px; margin-bottom: 24px;">
+    <div class="case-nav-loop" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+      <a href="frankly-wearing.html" class="case-nav-card" style="background: #FFFFFF; border: 1px solid var(--border-subtle); border-radius: 12px; padding: 24px; text-decoration: none; color: inherit; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <div class="case-nav-tag" style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; margin-bottom: 8px;">← Previous Case Study</div>
+          <div class="case-nav-title" style="font-family: var(--font-display); font-size: 18px; font-weight: 700; color: #0F172A; margin-bottom: 6px;">Frankly Wearing: 20,000+ Creator Ideologies</div>
+          <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.5;">
+            Kinetic AI motion and subculture psychology scaling 3.6x ROAS for on-demand creator drops.
+          </p>
+        </div>
+        <div style="font-size: 13px; font-weight: 700; color: #0F172A; margin-top: 14px;">Read Frankly Wearing Deep Dive ←</div>
+      </a>
+
+      <a href="tata-play-fiber.html" class="case-nav-card" style="background: #FFFFFF; border: 1px solid var(--border-subtle); border-radius: 12px; padding: 24px; text-decoration: none; color: inherit; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <div class="case-nav-tag" style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; margin-bottom: 8px;">Next Case Study →</div>
+          <div class="case-nav-title" style="font-family: var(--font-display); font-size: 18px; font-weight: 700; color: #0F172A; margin-bottom: 6px;">Tata Play Fiber: Hyperlocal Dynamic City Creative Engine</div>
+          <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.5;">
+            16-city modular geo-targeting lowering CAC by 28% across high-density fiber territories.
+          </p>
+        </div>
+        <div style="font-size: 13px; font-weight: 700; color: #0F172A; margin-top: 14px;">Read Tata Play Fiber Deep Dive →</div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="case-footer">
+  <div class="container">
+    <h3 class="footer-heading">Have a Video Vault That Isn't Converting?</h3>
+    <p class="footer-sub">
+      Let's audit your raw creative archives, mine your customer psychology, and engineer a high-ROAS direct-response angle matrix for your brand.
+    </p>
+    <div class="cta-group">
+      <a href="https://wa.me/918473932498?text=Hi%20Anupam,%20read%20your%20Kyari%20creative%20strategy%20case%20study.%20Let%27s%20discuss%20our%20creative%20pipeline." target="_blank" class="btn-primary-lg">
+        <span>Chat on WhatsApp</span>
+        <span>↗</span>
+      </a>
+      <a href="index.html" class="btn-secondary-lg">
+        <span>← Back to Portfolio</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- High-Performance Lazy Video Loading & Mobile Sound Control Engine -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const lazyVideos = document.querySelectorAll("video.lazy-video");
+
+  if ("IntersectionObserver" in window) {
+    const videoObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const video = entry.target;
+        if (entry.isIntersecting) {
+          if (!video.src && video.dataset.src) {
+            video.src = video.dataset.src;
+            video.load();
+          }
+          const playPromise = video.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(() => {});
+          }
+        } else {
+          if (!video.paused) {
+            video.pause();
+          }
+        }
+      });
+    }, { rootMargin: "250px 0px" });
+
+    lazyVideos.forEach(video => videoObserver.observe(video));
+  } else {
+    lazyVideos.forEach(video => {
+      if (video.dataset.src) {
+        video.src = video.dataset.src;
+      }
+    });
+  }
+
+  // Mobile active pill indicator on scroll
+  const navPills = document.querySelectorAll('.mobile-nav-pill');
+  const sections = document.querySelectorAll('section[id]');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 140;
+      if (window.pageYOffset >= top) {
+        current = sec.getAttribute('id');
+      }
+    });
+    navPills.forEach(pill => {
+      pill.classList.remove('active');
+      if (pill.getAttribute('href') === '#' + current) {
+        pill.classList.add('active');
+      }
+    });
+  });
+});
+
+function toggleSound(vidId, btn) {
+  const vid = document.getElementById(vidId);
+  if (!vid) return;
+
+  if (!vid.src && vid.dataset.src) {
+    vid.src = vid.dataset.src;
+    vid.load();
+  }
+
+  if (vid.muted) {
+    vid.muted = false;
+    const playPromise = vid.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {});
+    }
+    btn.innerHTML = '<span>🔇 Mute Audio</span>';
+    btn.style.background = '#0F172A';
+    btn.style.color = '#CCFF00';
+    btn.style.borderColor = '#CCFF00';
+  } else {
+    vid.muted = true;
+    btn.innerHTML = '<span>🔊 Unmute Voiceover</span>';
+    btn.style.background = 'rgba(15, 23, 42, 0.85)';
+    btn.style.color = '#FFFFFF';
+    btn.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOSSIER: Cold Case Archives · India's Premier True-Crime Detective Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg-noir:#0a0b0d;
+  --bg-surface:#111318;
+  --bg-card:#15181f;
+  --bg-card-hover:#1c202a;
+  --manila:#dfceac;
+  --manila-dark:#bfa880;
+  --manila-text:#2d261b;
+  --red-stamp:#dc2626;
+  --red-glow:rgba(220,38,38,0.4);
+  --amber-hazard:#f59e0b;
+  --amber-soft:rgba(245,158,11,0.15);
+  --text-main:#f3f4f6;
+  --text-muted:#9ca3af;
+  --text-dim:#6b7280;
+  --border:rgba(255,255,255,0.08);
+  --border-strong:rgba(255,255,255,0.16);
+  --font-serif:'Cinzel',serif;
+  --font-sans:'Plus Jakarta Sans',sans-serif;
+  --font-typewriter:'Courier Prime',monospace;
+  --font-mono:'JetBrains Mono',monospace;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+}
+
+body{
+  background:var(--bg-noir);
+  color:var(--text-main);
+  font-family:var(--font-sans);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Atmospheric Noise Texture */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:radial-gradient(rgba(245,158,11,0.02) 1px, transparent 0);
+  background-size:20px 20px;
+  pointer-events:none;
+  z-index:999;
+  opacity:0.7;
+}
+
+/* TOP TICKER */
+.classified-ticker{
+  background:linear-gradient(90deg,#1c0e0b,#2d150b,#1c0e0b);
+  border-bottom:1px solid rgba(220,38,38,0.35);
+  padding:8px 0;
+  overflow:hidden;
+  position:relative;
+  z-index:60;
+}
+.ticker-track{
+  display:flex;
+  gap:40px;
+  animation:tickerMarquee 42s linear infinite;
+  white-space:nowrap;
+}
+.ticker-item{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--amber-hazard);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.ticker-item span.red{color:var(--red-stamp);font-weight:700}
+.ticker-item span.dim{color:var(--text-dim)}
+@keyframes tickerMarquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* NAVIGATION */
+nav{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(10,11,13,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 48px;
+}
+.brand-group{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  text-decoration:none;
+  color:inherit;
+}
+.seal-icon{
+  width:38px;
+  height:38px;
+  border-radius:6px;
+  background:linear-gradient(135deg,#7f1d1d,#450a0a);
+  border:1px solid rgba(220,38,38,0.5);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 16px rgba(220,38,38,0.35);
+}
+.seal-icon svg{width:22px;height:22px;fill:#fee2e2}
+.brand-titles{display:flex;flex-direction:column}
+.brand-name{
+  font-family:var(--font-serif);
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:0.12em;
+  color:#fff;
+  line-height:1;
+}
+.brand-sub{
+  font-family:var(--font-mono);
+  font-size:9px;
+  letter-spacing:0.2em;
+  color:var(--amber-hazard);
+  text-transform:uppercase;
+  margin-top:4px;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:32px;
+  list-style:none;
+}
+.nav-link{
+  color:var(--text-muted);
+  text-decoration:none;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  font-family:var(--font-mono);
+  transition:color 0.2s;
+  cursor:pointer;
+}
+.nav-link:hover{color:#fff}
+.nav-link.active{color:var(--amber-hazard)}
+
+.nav-actions{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.audio-btn{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:0.06em;
+  padding:8px 14px;
+  border-radius:6px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,0.03);
+  color:var(--text-muted);
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:all 0.2s;
+}
+.audio-btn.active{
+  border-color:var(--amber-hazard);
+  color:var(--amber-hazard);
+  background:rgba(245,158,11,0.08);
+}
+.btn-order-nav{
+  background:var(--red-stamp);
+  color:#fff;
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:0.1em;
+  font-weight:700;
+  text-transform:uppercase;
+  padding:10px 20px;
+  border-radius:6px;
+  border:none;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(220,38,38,0.4);
+  transition:all 0.25s var(--ease);
+}
+.btn-order-nav:hover{
+  background:#ef4444;
+  box-shadow:0 0 30px rgba(220,38,38,0.6);
+  transform:translateY(-1px);
+}
+
+/* HERO SECTION */
+.hero{
+  position:relative;
+  padding:70px 48px 100px;
+  max-width:1440px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1.15fr 0.85fr;
+  gap:56px;
+  align-items:center;
+}
+.hero-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:6px 16px;
+  border-radius:4px;
+  background:rgba(220,38,38,0.1);
+  border:1px solid rgba(220,38,38,0.3);
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:#f87171;
+  margin-bottom:20px;
+}
+.blink-dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--red-stamp);
+  box-shadow:0 0 10px var(--red-stamp);
+  animation:dotBlink 1.4s infinite;
+}
+@keyframes dotBlink{0%,100%{opacity:1}50%{opacity:0.2}}
+
+.hero-title{
+  font-family:var(--font-serif);
+  font-size:clamp(44px,5.6vw,76px);
+  font-weight:900;
+  line-height:1.05;
+  letter-spacing:-0.02em;
+  color:#fff;
+  margin-bottom:24px;
+}
+.hero-title .red-text{
+  color:var(--red-stamp);
+  text-shadow:0 0 30px rgba(220,38,38,0.4);
+}
+.hero-title em{
+  font-family:var(--font-sans);
+  font-weight:300;
+  font-style:italic;
+  color:var(--manila);
+}
+
+.hero-lead{
+  font-size:17px;
+  color:var(--text-muted);
+  line-height:1.7;
+  max-width:580px;
+  margin-bottom:32px;
+}
+.hero-lead strong{color:var(--text-main)}
+
+.hero-meta-points{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-bottom:38px;
+}
+.meta-point{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:13.5px;
+  color:var(--text-main);
+  font-family:var(--font-mono);
+}
+.meta-point svg{width:16px;height:16px;color:var(--amber-hazard);flex-shrink:0}
+
+.hero-cta-box{
+  display:flex;
+  gap:16px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-bottom:36px;
+}
+.btn-primary-hero{
+  background:linear-gradient(135deg,var(--red-stamp),#991b1b);
+  color:#fff;
+  font-family:var(--font-mono);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  padding:18px 36px;
+  border-radius:6px;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  box-shadow:0 10px 40px rgba(220,38,38,0.45);
+  border:1px solid rgba(255,255,255,0.2);
+  cursor:pointer;
+  transition:all 0.3s var(--ease);
+}
+.btn-primary-hero:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 50px rgba(220,38,38,0.65);
+}
+.btn-secondary-hero{
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border-strong);
+  color:var(--text-main);
+  font-family:var(--font-mono);
+  font-size:12px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  font-weight:600;
+  padding:18px 28px;
+  border-radius:6px;
+  text-decoration:none;
+  cursor:pointer;
+  transition:all 0.3s;
+}
+.btn-secondary-hero:hover{
+  background:rgba(255,255,255,0.08);
+  border-color:var(--amber-hazard);
+}
+
+.guarantee-callout{
+  border-left:2px solid var(--amber-hazard);
+  background:rgba(245,158,11,0.04);
+  padding:14px 18px;
+  border-radius:0 6px 6px 0;
+  max-width:540px;
+  font-size:13px;
+  color:var(--text-muted);
+}
+.guarantee-callout strong{color:var(--text-main)}
+
+/* 3D PHYSICAL DOSSIER HERO STAGE */
+.dossier-stage{
+  position:relative;
+  perspective:1200px;
+}
+.dossier-folder-3d{
+  background:linear-gradient(135deg,#cbb38e,#9e8761);
+  border-radius:10px;
+  padding:28px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.85), inset 0 0 30px rgba(0,0,0,0.25);
+  position:relative;
+  border:1px solid #7a6648;
+  transform:rotateY(-6deg) rotateX(4deg);
+  transition:transform 0.5s var(--ease), box-shadow 0.5s;
+  cursor:pointer;
+}
+.dossier-folder-3d:hover{
+  transform:rotateY(0deg) rotateX(0deg) translateY(-8px);
+  box-shadow:0 40px 100px rgba(220,38,38,0.25), inset 0 0 30px rgba(0,0,0,0.2);
+}
+.stamp-classified{
+  position:absolute;
+  top:20px;
+  right:20px;
+  border:3px solid var(--red-stamp);
+  color:var(--red-stamp);
+  font-family:var(--font-mono);
+  font-weight:900;
+  font-size:15px;
+  letter-spacing:0.2em;
+  padding:5px 14px;
+  text-transform:uppercase;
+  transform:rotate(12deg);
+  background:rgba(220,38,38,0.06);
+}
+.folder-tab{
+  position:absolute;
+  top:-22px;
+  left:32px;
+  background:#cbb38e;
+  padding:5px 22px;
+  border-radius:6px 6px 0 0;
+  font-family:var(--font-typewriter);
+  font-size:11px;
+  font-weight:700;
+  color:#3a2e1d;
+  letter-spacing:0.1em;
+  border-top:1px solid #7a6648;
+  border-left:1px solid #7a6648;
+  border-right:1px solid #7a6648;
+}
+.evidence-stack{
+  background:#f4ece1;
+  border-radius:6px;
+  padding:22px;
+  color:#1a1917;
+  box-shadow:0 8px 24px rgba(0,0,0,0.3);
+  position:relative;
+}
+.file-meta-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  border-bottom:2px solid #222;
+  padding-bottom:10px;
+  margin-bottom:14px;
+}
+.police-crest{
+  font-family:var(--font-serif);
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:0.08em;
+  color:#111;
+}
+.fir-number{
+  font-family:var(--font-mono);
+  font-size:11px;
+  font-weight:700;
+  color:#b91c1c;
+}
+.case-title-doc{
+  font-family:var(--font-serif);
+  font-size:20px;
+  font-weight:800;
+  color:#0f0e0d;
+  margin-bottom:10px;
+  line-height:1.2;
+}
+.case-summary-typewriter{
+  font-family:var(--font-typewriter);
+  font-size:11.5px;
+  line-height:1.55;
+  color:#2c2822;
+  margin-bottom:16px;
+}
+.redacted{
+  background:#111;
+  color:#111;
+  padding:0 6px;
+  user-select:none;
+  cursor:help;
+  transition:background 0.3s;
+}
+.redacted:hover{background:#dc2626;color:#fff}
+
+.taped-polaroid{
+  background:#fff;
+  padding:8px 8px 20px 8px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.4);
+  transform:rotate(-4deg);
+  width:150px;
+  position:absolute;
+  bottom:-16px;
+  right:-16px;
+  border:1px solid #ddd;
+}
+.tape-strip{
+  position:absolute;
+  top:-8px;
+  left:35%;
+  width:40px;
+  height:14px;
+  background:rgba(255,255,255,0.7);
+  box-shadow:0 1px 3px rgba(0,0,0,0.2);
+  transform:rotate(2deg);
+}
+.polaroid-img-box{
+  width:100%;
+  height:110px;
+  background:#23272e;
+  border-radius:2px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+.polaroid-caption{
+  font-family:var(--font-typewriter);
+  font-size:8.5px;
+  color:#333;
+  text-align:center;
+  margin-top:6px;
+  font-weight:700;
+}
+
+/* SECTION 2: THE EVIDENCE LOCKER (TABBED ARCHIVE) */
+.evidence-locker-sec{
+  padding:90px 48px;
+  max-width:1440px;
+  margin:0 auto;
+  border-top:1px solid var(--border);
+}
+.sec-eyebrow{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--amber-hazard);
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.sec-eyebrow::before{
+  content:'';
+  width:24px;
+  height:1px;
+  background:var(--amber-hazard);
+}
+.sec-heading{
+  font-family:var(--font-serif);
+  font-size:clamp(30px,3.8vw,48px);
+  line-height:1.15;
+  color:#fff;
+  margin-bottom:18px;
+  max-width:820px;
+}
+.sec-desc{
+  font-size:15px;
+  color:var(--text-muted);
+  max-width:680px;
+  margin-bottom:44px;
+}
+
+/* Locker Tabs Header */
+.locker-nav-tabs{
+  display:flex;
+  gap:8px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:32px;
+  overflow-x:auto;
+}
+.locker-tab-btn{
+  background:none;
+  border:none;
+  font-family:var(--font-mono);
+  font-size:12px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--text-muted);
+  padding:14px 22px;
+  cursor:pointer;
+  border-bottom:2px solid transparent;
+  transition:all 0.2s;
+  white-space:nowrap;
+}
+.locker-tab-btn:hover{color:#fff}
+.locker-tab-btn.active{
+  color:var(--amber-hazard);
+  border-bottom-color:var(--amber-hazard);
+  background:rgba(245,158,11,0.04);
+}
+
+/* Tab Panels */
+.tab-panel{
+  display:none;
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:36px;
+}
+.tab-panel.active{display:block}
+
+/* Floorplan & Scene Grid */
+.floorplan-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:36px;
+  align-items:center;
+}
+.floorplan-svg-wrap{
+  background:#0c0e12;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px;
+}
+.scene-details-col h4{
+  font-family:var(--font-serif);
+  font-size:22px;
+  margin-bottom:14px;
+  color:#fff;
+}
+.scene-log-item{
+  font-family:var(--font-typewriter);
+  font-size:12.5px;
+  color:#d1d5db;
+  line-height:1.6;
+  margin-bottom:16px;
+  padding-left:14px;
+  border-left:2px solid var(--red-stamp);
+}
+
+/* Suspect Cards Grid */
+.suspects-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.suspect-card{
+  background:var(--bg-surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px;
+  position:relative;
+  transition:all 0.25s;
+}
+.suspect-card:hover{
+  border-color:var(--amber-hazard);
+  transform:translateY(-3px);
+}
+.suspect-mugshot{
+  width:100%;
+  height:130px;
+  background:#1a1d24;
+  border-radius:6px;
+  margin-bottom:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--border);
+}
+.suspect-name{
+  font-family:var(--font-serif);
+  font-size:16px;
+  font-weight:700;
+  color:#fff;
+  margin-bottom:4px;
+}
+.suspect-relation{
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  color:var(--amber-hazard);
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+.suspect-alibi{
+  font-family:var(--font-typewriter);
+  font-size:11.5px;
+  color:#9ca3af;
+  line-height:1.5;
+}
+
+/* WhatsApp Leaked Dump */
+.phone-dump-mockup{
+  max-width:520px;
+  margin:0 auto;
+  background:#0b141a;
+  border:1px solid #2a3942;
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.8);
+}
+.chat-bubble{
+  max-width:80%;
+  padding:10px 14px;
+  border-radius:10px;
+  font-size:13px;
+  margin-bottom:12px;
+  position:relative;
+  font-family:var(--font-sans);
+}
+.chat-bubble.incoming{
+  background:#202c33;
+  color:#e9edef;
+  align-self:flex-start;
+  border-top-left-radius:2px;
+}
+.chat-bubble.outgoing{
+  background:#005c4b;
+  color:#e9edef;
+  margin-left:auto;
+  border-top-right-radius:2px;
+}
+.chat-time{
+  font-size:9.5px;
+  color:#8696a0;
+  text-align:right;
+  margin-top:4px;
+  font-family:var(--font-mono);
+}
+
+/* SECTION 3: INTERACTIVE MINI-GAME: "SPOT THE LIE" */
+.interactive-test-sec{
+  padding:90px 48px;
+  max-width:1440px;
+  margin:0 auto;
+  border-top:1px solid var(--border);
+}
+.detective-terminal{
+  background:#0f1115;
+  border:1px solid rgba(245,158,11,0.3);
+  border-radius:14px;
+  padding:36px;
+  box-shadow:0 24px 80px rgba(0,0,0,0.7);
+}
+.terminal-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  padding-bottom:18px;
+  margin-bottom:28px;
+}
+.terminal-title{
+  font-family:var(--font-mono);
+  font-size:13px;
+  letter-spacing:0.12em;
+  color:var(--amber-hazard);
+  text-transform:uppercase;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.terminal-badge{
+  font-family:var(--font-mono);
+  font-size:10px;
+  background:rgba(220,38,38,0.15);
+  border:1px solid var(--red-stamp);
+  color:#f87171;
+  padding:4px 10px;
+  border-radius:4px;
+}
+
+.clue-comparison-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:28px;
+  margin-bottom:28px;
+}
+.evidence-box{
+  background:var(--bg-surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:22px;
+}
+.eb-tag{
+  font-family:var(--font-mono);
+  font-size:10px;
+  letter-spacing:0.12em;
+  color:var(--amber-hazard);
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+.eb-content{
+  font-family:var(--font-typewriter);
+  font-size:12.5px;
+  color:#d1d5db;
+  line-height:1.65;
+}
+.eb-content strong{color:#fff}
+
+.interactive-options{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.option-btn{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:15px 20px;
+  text-align:left;
+  font-family:var(--font-sans);
+  font-size:13.5px;
+  color:var(--text-main);
+  cursor:pointer;
+  transition:all 0.2s;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.option-btn:hover{
+  border-color:var(--amber-hazard);
+  background:rgba(245,158,11,0.06);
+}
+.option-btn.correct{
+  border-color:#10b981;
+  background:rgba(16,185,129,0.15);
+  color:#34d399;
+}
+.option-btn.wrong{
+  border-color:#ef4444;
+  background:rgba(239,68,68,0.15);
+  color:#f87171;
+}
+
+#feedbackMsg{
+  margin-top:18px;
+  padding:16px;
+  border-radius:8px;
+  font-family:var(--font-mono);
+  font-size:13px;
+  display:none;
+}
+#feedbackMsg.show-correct{
+  display:block;
+  background:rgba(16,185,129,0.1);
+  border:1px solid #10b981;
+  color:#6ee7b7;
+}
+#feedbackMsg.show-wrong{
+  display:block;
+  background:rgba(239,68,68,0.1);
+  border:1px solid #ef4444;
+  color:#fca5a5;
+}
+
+/* SECTION 4: PRODUCT CATALOG / CASE TIERS */
+.catalog-sec{
+  padding:90px 48px;
+  max-width:1440px;
+  margin:0 auto;
+  border-top:1px solid var(--border);
+}
+.cases-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:32px;
+}
+.case-card{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:32px;
+  display:flex;
+  flex-direction:column;
+  transition:all 0.3s var(--ease);
+  position:relative;
+}
+.case-card:hover{
+  border-color:rgba(220,38,38,0.4);
+  transform:translateY(-6px);
+  box-shadow:0 24px 60px rgba(0,0,0,0.6);
+}
+.case-card.featured{
+  border-color:var(--red-stamp);
+  background:linear-gradient(180deg,#1c1717 0%,#131519 100%);
+}
+.case-badge-pill{
+  position:absolute;
+  top:20px;
+  right:20px;
+  font-family:var(--font-mono);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:0.12em;
+  padding:4px 10px;
+  border-radius:4px;
+  text-transform:uppercase;
+}
+.badge-hot{background:rgba(220,38,38,0.2);border:1px solid var(--red-stamp);color:#f87171}
+.badge-gold{background:rgba(245,158,11,0.2);border:1px solid var(--amber-hazard);color:#fbbf24}
+
+.case-preview-box{
+  height:220px;
+  background:#0d0e12;
+  border:1px solid var(--border);
+  border-radius:8px;
+  margin-bottom:24px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.case-id-tag{
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:var(--amber-hazard);
+  letter-spacing:0.12em;
+  margin-bottom:8px;
+}
+.case-title-main{
+  font-family:var(--font-serif);
+  font-size:24px;
+  font-weight:700;
+  color:#fff;
+  margin-bottom:12px;
+}
+.case-synopsis{
+  font-size:13.5px;
+  color:var(--text-muted);
+  line-height:1.6;
+  margin-bottom:24px;
+  flex-grow:1;
+}
+
+.case-specs-list{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-bottom:28px;
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:var(--text-dim);
+}
+.case-specs-list li{display:flex;align-items:center;gap:8px}
+.case-specs-list li span{color:var(--text-main)}
+
+.case-card-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-top:20px;
+  border-top:1px solid var(--border);
+}
+.price-container{
+  display:flex;
+  flex-direction:column;
+}
+.price-current{
+  font-size:26px;
+  font-weight:800;
+  color:#fff;
+  font-family:var(--font-sans);
+}
+.price-cut{
+  font-size:13px;
+  color:var(--text-dim);
+  text-decoration:line-through;
+  font-family:var(--font-mono);
+}
+.btn-claim-case{
+  background:var(--red-stamp);
+  color:#fff;
+  font-family:var(--font-mono);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  padding:12px 22px;
+  border-radius:6px;
+  border:none;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.btn-claim-case:hover{
+  background:#ef4444;
+  box-shadow:0 0 20px rgba(220,38,38,0.5);
+}
+
+/* SECTION 5: CORKBOARD EVIDENCE BOARD (CUSTOMER REVIEWS) */
+.corkboard-sec{
+  padding:90px 48px;
+  max-width:1440px;
+  margin:0 auto;
+  border-top:1px solid var(--border);
+}
+.corkboard-canvas{
+  background:linear-gradient(135deg,#201c18,#161412);
+  border:12px solid #3d2f21;
+  box-shadow:inset 0 0 80px rgba(0,0,0,0.9), 0 20px 60px rgba(0,0,0,0.8);
+  border-radius:16px;
+  padding:48px 36px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+  position:relative;
+}
+.cork-card{
+  background:#fbf8f2;
+  color:#1c1917;
+  padding:24px 20px;
+  border-radius:2px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.5);
+  position:relative;
+  transform:rotate(var(--rot,0deg));
+  transition:transform 0.3s;
+}
+.cork-card:hover{
+  transform:scale(1.04) rotate(0deg);
+  z-index:10;
+}
+.pin-dot{
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:var(--red-stamp);
+  box-shadow:0 2px 4px rgba(0,0,0,0.4);
+  position:absolute;
+  top:-7px;
+  left:50%;
+  transform:translateX(-50%);
+}
+.review-stars{color:#f59e0b;font-size:14px;margin-bottom:8px}
+.review-quote{
+  font-family:var(--font-typewriter);
+  font-size:12.5px;
+  line-height:1.6;
+  margin-bottom:14px;
+  color:#292524;
+}
+.reviewer-profile{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-top:1px dashed #d6d3d1;
+  padding-top:10px;
+  font-family:var(--font-mono);
+  font-size:10px;
+  color:#78716c;
+}
+.reviewer-name{font-weight:700;color:#1c1917}
+
+/* SECTION 6: FAQ ACCORDION */
+.faq-sec{
+  padding:90px 48px;
+  max-width:960px;
+  margin:0 auto;
+  border-top:1px solid var(--border);
+}
+.faq-item{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  margin-bottom:14px;
+  overflow:hidden;
+}
+.faq-question{
+  padding:20px 24px;
+  font-family:var(--font-serif);
+  font-size:17px;
+  font-weight:700;
+  color:#fff;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  user-select:none;
+}
+.faq-answer{
+  padding:0 24px 20px;
+  font-size:14px;
+  color:var(--text-muted);
+  line-height:1.65;
+  display:none;
+}
+.faq-item.active .faq-answer{display:block}
+.faq-item.active .faq-question span{transform:rotate(45deg);color:var(--amber-hazard)}
+
+/* CHECKOUT MODAL */
+.checkout-modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(10px);
+  z-index:500;
+  opacity:0;
+  visibility:hidden;
+  transition:all 0.3s;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.checkout-modal-backdrop.open{opacity:1;visibility:visible}
+.checkout-modal-card{
+  background:#13151b;
+  border:1px solid var(--border-strong);
+  border-radius:16px;
+  width:100%;
+  max-width:640px;
+  padding:36px;
+  position:relative;
+  box-shadow:0 30px 90px rgba(0,0,0,0.9);
+  max-height:90vh;
+  overflow-y:auto;
+}
+.form-group{margin-bottom:16px}
+.form-label{
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:var(--amber-hazard);
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  display:block;
+  margin-bottom:6px;
+}
+.form-input{
+  width:100%;
+  background:#0a0c0f;
+  border:1px solid var(--border-strong);
+  color:#fff;
+  padding:12px 16px;
+  border-radius:6px;
+  font-family:var(--font-sans);
+  font-size:14px;
+  outline:none;
+}
+.form-input:focus{border-color:var(--amber-hazard)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.payment-selector{
+  display:flex;
+  gap:12px;
+  margin-bottom:20px;
+}
+.pay-pill{
+  flex:1;
+  background:#0a0c0f;
+  border:1px solid var(--border);
+  padding:12px;
+  border-radius:6px;
+  font-family:var(--font-mono);
+  font-size:12px;
+  text-align:center;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.pay-pill.active{
+  border-color:var(--red-stamp);
+  background:rgba(220,38,38,0.1);
+  color:#fff;
+  font-weight:700;
+}
+
+/* CART DRAWER */
+.cart-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  backdrop-filter:blur(6px);
+  z-index:400;
+  opacity:0;
+  visibility:hidden;
+  transition:all 0.3s;
+}
+.cart-backdrop.open{opacity:1;visibility:visible}
+.cart-drawer{
+  position:fixed;
+  top:0;
+  right:0;
+  bottom:0;
+  width:100%;
+  max-width:440px;
+  background:#111317;
+  border-left:1px solid var(--border-strong);
+  z-index:410;
+  transform:translateX(100%);
+  transition:transform 0.35s var(--ease);
+  display:flex;
+  flex-direction:column;
+  padding:32px;
+}
+.cart-drawer.open{transform:translateX(0)}
+.cart-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  padding-bottom:18px;
+}
+.cart-items-wrap{
+  flex:1;
+  overflow-y:auto;
+  padding:20px 0;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.cart-item-card{
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:14px;
+  display:flex;
+  gap:14px;
+  align-items:center;
+}
+.cart-item-desc{flex:1}
+.cart-item-title{font-size:14px;font-weight:700}
+.cart-item-price{font-family:var(--font-mono);font-size:13px;color:var(--amber-hazard)}
+
+.promo-row{
+  display:flex;
+  gap:8px;
+  margin-bottom:16px;
+}
+.promo-input{
+  flex:1;
+  background:#0a0c0f;
+  border:1px solid var(--border);
+  color:#fff;
+  padding:10px 14px;
+  border-radius:6px;
+  font-family:var(--font-mono);
+  font-size:12px;
+  text-transform:uppercase;
+}
+.promo-btn{
+  background:rgba(255,255,255,0.08);
+  border:1px solid var(--border);
+  color:#fff;
+  font-family:var(--font-mono);
+  font-size:11px;
+  padding:0 14px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.btn-checkout-now{
+  width:100%;
+  background:var(--red-stamp);
+  color:#fff;
+  font-family:var(--font-mono);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  padding:16px;
+  border-radius:6px;
+  border:none;
+  cursor:pointer;
+  transition:background 0.2s;
+  box-shadow:0 0 24px rgba(220,38,38,0.4);
+}
+.btn-checkout-now:hover{background:#ef4444}
+
+/* MODAL PREVIEW */
+.evidence-modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(8px);
+  z-index:300;
+  opacity:0;
+  visibility:hidden;
+  transition:all 0.3s;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.evidence-modal-backdrop.open{opacity:1;visibility:visible}
+.evidence-modal-card{
+  background:#13151a;
+  border:1px solid var(--border-strong);
+  border-radius:16px;
+  width:100%;
+  max-width:720px;
+  padding:36px;
+  position:relative;
+  box-shadow:0 24px 80px rgba(0,0,0,0.9);
+}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--border);
+  background:#08090b;
+  padding:60px 48px 30px;
+  color:var(--text-dim);
+  font-size:13px;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:40px;
+  margin-bottom:40px;
+}
+.footer-logo{
+  font-family:var(--font-serif);
+  font-size:18px;
+  color:#fff;
+  font-weight:800;
+  letter-spacing:0.1em;
+  margin-bottom:12px;
+}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;padding:60px 24px}
+  .cases-grid{grid-template-columns:1fr}
+  .suspects-grid{grid-template-columns:1fr 1fr}
+  .corkboard-canvas{grid-template-columns:1fr}
+  .floorplan-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  nav{padding:16px 24px}
+}
+@media(max-width:640px){
+  .suspects-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP TICKER -->
+<div class="classified-ticker">
+  <div class="ticker-track">
+    <div class="ticker-item"><span class="red">CLASSIFIED DOSSIER:</span> CASE #014 REOPENED · HAUZ KHAS LOCKED ROOM</div>
+    <div class="ticker-item">•</div>
+    <div class="ticker-item"><span class="dim">FORMAT:</span> 100% SCREEN-FREE PHYSICAL EVIDENCE FILE</div>
+    <div class="ticker-item">•</div>
+    <div class="ticker-item"><span class="dim">ESTIMATED PLAYTIME:</span> 2.5 HOURS · FOR COUPLES, SOLOS & GAME NIGHTS</div>
+    <div class="ticker-item">•</div>
+    <div class="ticker-item"><span class="red">DELHI NCR FAST TRACK:</span> DISPATCHES FROM DELHI VIA BLUEDART IN 24 HOURS</div>
+    <div class="ticker-item">•</div>
+    <div class="ticker-item"><span class="red">CLASSIFIED DOSSIER:</span> CASE #014 REOPENED · HAUZ KHAS LOCKED ROOM</div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#hero" class="brand-group">
+    <div class="seal-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+    </div>
+    <div class="brand-titles">
+      <span class="brand-name">DOSSIER</span>
+      <span class="brand-sub">The Cold Case Archives · India</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a class="nav-link active" href="#hero">The Case</a></li>
+    <li><a class="nav-link" href="#locker">Evidence Locker</a></li>
+    <li><a class="nav-link" href="#interactive-test">Mini Mystery</a></li>
+    <li><a class="nav-link" href="#catalog">Cases</a></li>
+    <li><a class="nav-link" href="#reviews">Evidence Wall</a></li>
+    <li><a class="nav-link" href="#faq">FAQ</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <button class="audio-btn" id="audioToggleBtn" onclick="toggleAtmosphericAudio()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+      <span id="audioStatusText">Rain Noir Audio</span>
+    </button>
+    <button class="btn-order-nav" onclick="openCart()">
+      Claim File (<span id="cartCount">1</span>)
+    </button>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">
+      <span class="blink-dot"></span>
+      Unsolved Homicide · Case Reopened After 4 Years
+    </div>
+
+    <h1 class="hero-title">
+      Turn Off The Screen.<br>
+      Open The File.<br>
+      <span class="red-text">Catch The Killer.</span>
+    </h1>
+
+    <p class="hero-lead">
+      Sick of brain-rotting Netflix scrolling and boring weekend routines? <strong>DOSSIER</strong> delivers a real, physical police evidence envelope directly to your doorstep in Delhi. Packed with autopsy reports, crime scene Polaroids, suspect WhatsApp logs, and physical clues. No screens. Pure deduction.
+    </p>
+
+    <div class="hero-meta-points">
+      <div class="meta-point">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        <span>30+ Physical Evidence Pieces (Police FIR, Autopsy, CCTV Logs, Forensic Bags)</span>
+      </div>
+      <div class="meta-point">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        <span>2 to 3.5 Hours of High-Dopamine Offline Investigation</span>
+      </div>
+      <div class="meta-point">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        <span>The #1 Date-Night & Weekend Plan in Delhi NCR</span>
+      </div>
+    </div>
+
+    <div class="hero-cta-box">
+      <button class="btn-primary-hero" onclick="addToCart('Case #014: The Hauz Khas Locked Room', 1299)">
+        Claim Case File #014 · ₹1,299
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </button>
+      <button class="btn-secondary-hero" onclick="openEvidencePreview()">Inspect Sample Evidence</button>
+    </div>
+
+    <div class="guarantee-callout">
+      <strong>Zero Risk Mystery Guarantee:</strong> If you don't feel completely glued to your dining table within the first 20 minutes of opening this file, return it for a 100% full refund. No questions asked.
+    </div>
+  </div>
+
+  <!-- INTERACTIVE 3D PHYSICAL DOSSIER STAGE -->
+  <div class="hero-right">
+    <div class="dossier-stage">
+      <div class="dossier-folder-3d" onclick="openEvidencePreview()">
+        <div class="folder-tab">FILE NO. 014-HK</div>
+        <div class="stamp-classified">CLASSIFIED</div>
+
+        <div class="evidence-stack">
+          <div class="file-meta-head">
+            <span class="police-crest">DELHI POLICE · CRIME BRANCH</span>
+            <span class="fir-number">FIR: 248/2022</span>
+          </div>
+
+          <h3 class="case-title-doc">Homicide of Vikram Malhotra</h3>
+          <p class="case-summary-typewriter">
+            VICTIM: Malhotra, Vikram (Age 29, Fintech Founder)<br>
+            LOCATION: Hauz Khas Enclave, 3rd Floor Apt.<br>
+            STATUS: Found with single thoracic puncture wound. Door dead-bolted from inside. Both keys accounted for.<br>
+            SUSPECT NOTE: Suspect #2 alibi claims he was at <span class="redacted">DND FLYWAY TOLL</span> at 02:40 AM, but CCTV logs show...
+          </p>
+          <div style="font-family:var(--font-mono);font-size:10px;color:#b91c1c;font-weight:700;">
+            [CLICK TO INSPECT FULL EVIDENCE FILE]
+          </div>
+        </div>
+
+        <div class="taped-polaroid">
+          <div class="tape-strip"></div>
+          <div class="polaroid-img-box">
+            <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.5">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+          </div>
+          <div class="polaroid-caption">CRIME SCENE #02<br>HAUZ KHAS BALCONY</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: THE INTERACTIVE EVIDENCE LOCKER (TABS) -->
+<section class="evidence-locker-sec" id="locker">
+  <div class="sec-eyebrow">Interactive Case Archive</div>
+  <h2 class="sec-heading">Explore Inside The Evidence Locker</h2>
+  <p class="sec-desc">
+    Here is an authentic preview of the physical materials included inside Case #014. Click between tabs to inspect the floorplan, review suspect profiles, and examine leaked transcripts.
+  </p>
+
+  <div class="locker-nav-tabs">
+    <button class="locker-tab-btn active" onclick="switchLockerTab('scene')">Crime Scene & Floorplan</button>
+    <button class="locker-tab-btn" onclick="switchLockerTab('suspects')">The 4 Suspects</button>
+    <button class="locker-tab-btn" onclick="switchLockerTab('whatsapp')">Leaked WhatsApp Dump</button>
+    <button class="locker-tab-btn" onclick="switchLockerTab('autopsy')">Coroner's Autopsy</button>
+  </div>
+
+  <!-- TAB 1: FLOORPLAN & SCENE -->
+  <div class="tab-panel active" id="tab-scene">
+    <div class="floorplan-grid">
+      <div class="floorplan-svg-wrap">
+        <!-- SVG Floorplan of Hauz Khas Penthouse -->
+        <svg viewBox="0 0 400 300" width="100%" height="260" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="380" height="280" fill="#12151c" stroke="#374151" stroke-width="2"/>
+          <!-- Living room -->
+          <rect x="20" y="20" width="220" height="180" fill="#181d26" stroke="#4b5563" stroke-width="1"/>
+          <text x="30" y="45" font-family="'Courier Prime'" font-size="11" fill="#9ca3af">LIVING ROOM / CRIME SCENE</text>
+          
+          <!-- Body Chalk Mark -->
+          <ellipse cx="120" cy="110" rx="22" ry="12" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 2"/>
+          <text x="120" y="114" font-family="'JetBrains Mono'" font-size="8" fill="#f87171" text-anchor="middle">BODY FOUND</text>
+
+          <!-- Kitchen Island with 2 Wine Glasses -->
+          <rect x="180" y="40" width="45" height="90" fill="#2d3340" stroke="#f59e0b" stroke-width="1"/>
+          <circle cx="195" cy="65" r="4" fill="#dc2626"/>
+          <circle cx="210" cy="65" r="4" fill="#10b981"/>
+          <text x="175" y="145" font-family="'JetBrains Mono'" font-size="7.5" fill="#f59e0b">2 WINE GLASSES</text>
+
+          <!-- Deadbolted Door -->
+          <line x1="20" y1="120" x2="20" y2="160" stroke="#dc2626" stroke-width="4"/>
+          <text x="25" y="140" font-family="'JetBrains Mono'" font-size="7" fill="#dc2626">DEADBOLTED FROM INSIDE</text>
+
+          <!-- Bedroom -->
+          <rect x="250" y="20" width="130" height="130" fill="#181d26" stroke="#4b5563"/>
+          <text x="260" y="40" font-family="'Courier Prime'" font-size="9" fill="#9ca3af">MASTER SUITE</text>
+          <!-- Balcony -->
+          <rect x="20" y="210" width="220" height="70" fill="#0f1115" stroke="#f59e0b" stroke-dasharray="3 3"/>
+          <text x="70" y="250" font-family="'Courier Prime'" font-size="9" fill="#f59e0b">3RD FLOOR BALCONY (NO LADDER ACCESS)</text>
+        </svg>
+      </div>
+      <div class="scene-details-col">
+        <h4>The Locked-Room Conundrum</h4>
+        <div class="scene-log-item">
+          <strong>The Main Entrance:</strong> Godrej Euro-profile deadbolt locked from the inside. Both duplicate keys were accounted for inside the victim's wallet on the dining table.
+        </div>
+        <div class="scene-log-item">
+          <strong>The Two Wine Glasses:</strong> Sula Cabernet Sauvignon was served. Glass #1 had fingerprints of victim Vikram Malhotra. Glass #2 had been wiped clean with a dry linen napkin.
+        </div>
+        <div class="scene-log-item">
+          <strong>The Missing Artifact:</strong> The victim's private ledger containing seed-equity contracts was missing from the wall safe, which had been unlocked via code, not forced.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: THE 4 SUSPECTS -->
+  <div class="tab-panel" id="tab-suspects">
+    <div class="suspects-grid">
+      <!-- SUSPECT 1 -->
+      <div class="suspect-card">
+        <div class="suspect-mugshot">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="1.5"><circle cx="12" cy="7" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+        </div>
+        <div class="suspect-name">Aanya Kapoor</div>
+        <div class="suspect-relation">Ex-Fiancée & Co-Director</div>
+        <p class="suspect-alibi">
+          Claims she was dining at olive bar & kitchen in Mehrauli until 12:45 AM, then went straight to bed. Financial audits reveal Vikram bought out her equity 48 hours prior.
+        </p>
+      </div>
+
+      <!-- SUSPECT 2 -->
+      <div class="suspect-card" style="border-color:rgba(220,38,38,0.4)">
+        <div class="suspect-mugshot">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.5"><circle cx="12" cy="7" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+        </div>
+        <div class="suspect-name">Rohan Verma</div>
+        <div class="suspect-relation">Chief Technology Officer</div>
+        <p class="suspect-alibi">
+          Left the apartment at 01:15 AM after a dispute. Claims he drove directly to Noida Sector 62 without stopping. Fastag records show he took 85 minutes for an 18-minute drive.
+        </p>
+      </div>
+
+      <!-- SUSPECT 3 -->
+      <div class="suspect-card">
+        <div class="suspect-mugshot">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="1.5"><circle cx="12" cy="7" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+        </div>
+        <div class="suspect-name">Deepak Shrestha</div>
+        <div class="suspect-relation">Private Butler & Caretaker</div>
+        <p class="suspect-alibi">
+          Had the keys to the service entrance. Left for his quarters at 10:30 PM. Claims he heard a loud crash in the living room at 02:10 AM, but thought it was the wind.
+        </p>
+      </div>
+
+      <!-- SUSPECT 4 -->
+      <div class="suspect-card">
+        <div class="suspect-mugshot">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="1.5"><circle cx="12" cy="7" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+        </div>
+        <div class="suspect-name">Kabir Singhania</div>
+        <div class="suspect-relation">Angel Investor / Board Member</div>
+        <p class="suspect-alibi">
+          Reported being at the Delhi Golf Club till late. Had a legal dispute over a ₹4.2 Crore bridge loan Vikram threatened to disclose to SEBI regulators.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: WHATSAPP LEAKED LOGS -->
+  <div class="tab-panel" id="tab-whatsapp">
+    <div class="phone-dump-mockup">
+      <div style="display:flex;align-items:center;gap:12px;border-bottom:1px solid #202c33;padding-bottom:12px;margin-bottom:16px;">
+        <div style="width:32px;height:32px;border-radius:50%;background:#374151;"></div>
+        <div>
+          <div style="font-weight:700;font-size:13px;color:#fff;">Rohan (CTO)</div>
+          <div style="font-size:10px;color:#8696a0;">Last seen 12 Oct 2022, 02:18 AM</div>
+        </div>
+      </div>
+
+      <div class="chat-bubble incoming">
+        Vikram, we can't announce the buyback tomorrow. The server migration logs aren't clean.
+        <div class="chat-time">11:42 PM</div>
+      </div>
+      <div class="chat-bubble outgoing">
+        The board already approved it. Aanya is out. You either sign the code repository transfer tonight at my place or you're fired on Monday.
+        <div class="chat-time">11:44 PM</div>
+      </div>
+      <div class="chat-bubble incoming">
+        I'm coming over now. Have the physical share certificates ready. Don't test me.
+        <div class="chat-time">11:58 PM</div>
+      </div>
+      <div class="chat-bubble incoming">
+        [DELETED MESSAGE - FORENSICALLY RECOVERED]: "You won't live to see the IPO."
+        <div class="chat-time">01:04 AM</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: AUTOPSY REPORT -->
+  <div class="tab-panel" id="tab-autopsy">
+    <div style="background:#f4ece1;color:#1c1917;padding:28px;border-radius:8px;font-family:var(--font-typewriter);font-size:12.5px;line-height:1.65;max-width:760px;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,0.5);">
+      <div style="display:flex;justify-content:space-between;border-bottom:2px solid #222;padding-bottom:8px;margin-bottom:16px;">
+        <strong>ALL INDIA INSTITUTE OF MEDICAL SCIENCES (AIIMS)</strong>
+        <span>AUTOPSY NO: 782-HK</span>
+      </div>
+      <strong>DECEASED:</strong> Vikram Malhotra, Male, 29 Yrs.<br>
+      <strong>TIME OF DEATH ESTIMATE:</strong> Between 01:50 AM and 02:20 AM.<br>
+      <strong>CAUSE OF DEATH:</strong> Acute pulmonary collapse induced by synthetic neuromuscular paralytic agent (Compound X-7) followed by precise post-mortem puncture to mimic violent struggle.<br>
+      <strong>KEY FORENSIC ANOMALY:</strong> The knife wound showed zero active capillary hemorrhaging—meaning Vikram's heart had ALREADY stopped beating 15 minutes before the puncture was inflicted!
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: INTERACTIVE MINI-GAME: "SPOT THE LIE IN 60 SECONDS" -->
+<section class="interactive-test-sec" id="interactive-test">
+  <div class="sec-eyebrow">Interactive Sample Challenge</div>
+  <h2 class="sec-heading">Test Your Detective Instincts Right Now</h2>
+  <p class="sec-desc">
+    Here is an actual mini-clue snippet from Case #014. Read the suspect's statement and compare it with the physical evidence. Can you spot the deadly contradiction?
+  </p>
+
+  <div class="detective-terminal">
+    <div class="terminal-header">
+      <div class="terminal-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+        POLICE INTERROGATION EVIDENCE COMPARISON MATRIX
+      </div>
+      <span class="terminal-badge">LIVE CLUE TEST</span>
+    </div>
+
+    <div class="clue-comparison-layout">
+      <!-- Evidence A: Suspect Statement -->
+      <div class="evidence-box">
+        <div class="eb-tag">EXHIBIT A: SUSPECT #2 (ROHAN VERMA) STATEMENT</div>
+        <div class="eb-content">
+          <em>"I left Vikram's apartment in Hauz Khas exactly at 01:15 AM because we had a disagreement. I got straight into my car and drove non-stop across Delhi to my parents' home in Noida Sector 62. I never stopped anywhere on the way. I crossed the DND Flyway toll at 02:40 AM and went straight to bed."</em>
+        </div>
+      </div>
+
+      <!-- Evidence B: Physical Toll Slip -->
+      <div class="evidence-box">
+        <div class="eb-tag">EXHIBIT B: DND FLYWAY FASTAG TOLL AUDIT LOG</div>
+        <div class="eb-content">
+          <strong>VEHICLE REG:</strong> DL-3C-AZ-9941 (Black Honda City)<br>
+          <strong>ENTRY TOLL TIME:</strong> 02:40:12 AM<br>
+          <strong>HAUZ KHAS TO DND DISTANCE:</strong> 11.2 Kilometers<br>
+          <strong>STANDARD MIDNIGHT DRIVE TIME:</strong> 18 Minutes<br>
+          <strong>ELAPSED TIME RECORDED:</strong> 1 Hour 25 Minutes unaccounted for.
+        </div>
+      </div>
+    </div>
+
+    <p style="font-family:var(--font-mono);font-size:12px;color:var(--amber-hazard);margin-bottom:16px;">
+      QUESTION: What single conclusion destroys Rohan's claim of "driving non-stop"?
+    </p>
+
+    <div class="interactive-options">
+      <button class="option-btn" onclick="checkClue(1, this)">
+        <span>A) It is impossible for a Honda City to drive across Delhi after 1:00 AM due to night barricades.</span>
+        <span>→</span>
+      </button>
+      <button class="option-btn" onclick="checkClue(2, this)">
+        <span>B) A 11 km midnight drive takes under 20 mins. Rohan has an unexplained 65-minute window right when the murder occurred at 02:15 AM.</span>
+        <span>→</span>
+      </button>
+      <button class="option-btn" onclick="checkClue(3, this)">
+        <span>C) His car registration proves he does not live in Noida Sector 62.</span>
+        <span>→</span>
+      </button>
+    </div>
+
+    <div id="feedbackMsg"></div>
+  </div>
+</section>
+
+<!-- SECTION 4: PRODUCT CATALOG / CASE TIERS -->
+<section class="catalog-sec" id="catalog">
+  <div class="sec-eyebrow">Available Cold Case Dossiers</div>
+  <h2 class="sec-heading">Pick Your Investigation for This Saturday Night</h2>
+  <p class="sec-desc">Every box includes authentic documents, real photographic evidence, cipher sheets, and digital portal access.</p>
+
+  <div class="cases-grid">
+    <!-- CASE 1 -->
+    <div class="case-card featured">
+      <span class="case-badge-pill badge-hot">#1 Bestseller · Delhi Edition</span>
+      <div class="case-preview-box">
+        <svg viewBox="0 0 100 120" width="90" height="110">
+          <rect x="10" y="10" width="80" height="100" rx="4" fill="#cbb38e" stroke="#7a6648" stroke-width="2"/>
+          <rect x="20" y="25" width="60" height="70" fill="#f4ece1"/>
+          <line x1="26" y1="35" x2="65" y2="35" stroke="#333" stroke-width="2"/>
+          <line x1="26" y1="45" x2="74" y2="45" stroke="#666" stroke-width="1.5"/>
+          <line x1="26" y1="55" x2="70" y2="55" stroke="#666" stroke-width="1.5"/>
+          <rect x="25" y="70" width="30" height="20" fill="#dc2626" opacity="0.8"/>
+          <text x="40" y="84" font-family="'Courier Prime'" font-size="8" fill="#fff" text-anchor="middle">SOLVED?</text>
+        </svg>
+      </div>
+      <div class="case-id-tag">CASE FILE #014 · DIFFICULTY: 3.5 / 5</div>
+      <h3 class="case-title-main">The Hauz Khas Locked Room</h3>
+      <p class="case-synopsis">
+        A young fintech founder found deceased in a locked penthouse. Police suspect suicide, but the coroner found poison under the fingernails. Solve 3 objectives to find the real killer.
+      </p>
+      <ul class="case-specs-list">
+        <li>Players: <span>1 to 6 Detectives (Great for couples)</span></li>
+        <li>Playtime: <span>2 to 3.5 Hours</span></li>
+        <li>Included: <span>32 Evidence Files + Sealed Envelope B</span></li>
+      </ul>
+      <div class="case-card-footer">
+        <div class="price-container">
+          <span class="price-current">₹1,299</span>
+          <span class="price-cut">₹1,999</span>
+        </div>
+        <button class="btn-claim-case" onclick="addToCart('Case #014: The Hauz Khas Locked Room', 1299)">Claim Dossier</button>
+      </div>
+    </div>
+
+    <!-- CASE 2 -->
+    <div class="case-card">
+      <span class="case-badge-pill badge-gold">Date Night Favorite</span>
+      <div class="case-preview-box">
+        <svg viewBox="0 0 100 120" width="90" height="110">
+          <rect x="10" y="10" width="80" height="100" rx="4" fill="#a8926d" stroke="#5a4933" stroke-width="2"/>
+          <rect x="20" y="25" width="60" height="70" fill="#f4ece1"/>
+          <circle cx="50" cy="50" r="16" fill="#1e222a"/>
+          <path d="M40 78 L60 78" stroke="#dc2626" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="case-id-tag">CASE FILE #009 · DIFFICULTY: 4.2 / 5</div>
+      <h3 class="case-title-main">The Midnight Alibi in Anjuna</h3>
+      <p class="case-synopsis">
+        During an upscale private villa party in Goa, an heiress goes missing. Her bracelet is found washed ashore 15 kilometers away with a cryptic coded note written in cipher.
+      </p>
+      <ul class="case-specs-list">
+        <li>Players: <span>2 to 6 Players</span></li>
+        <li>Playtime: <span>3 to 4 Hours</span></li>
+        <li>Included: <span>Coded Ciphers, Audio Interrogations</span></li>
+      </ul>
+      <div class="case-card-footer">
+        <div class="price-container">
+          <span class="price-current">₹1,499</span>
+          <span class="price-cut">₹2,299</span>
+        </div>
+        <button class="btn-claim-case" onclick="addToCart('Case #009: The Midnight Alibi in Anjuna', 1499)">Claim Dossier</button>
+      </div>
+    </div>
+
+    <!-- CASE 3: THE DUO BUNDLE -->
+    <div class="case-card" style="border-color:rgba(245,158,11,0.4)">
+      <span class="case-badge-pill" style="background:rgba(245,158,11,0.15);border:1px solid #f59e0b;color:#f59e0b;">Best Value · Save 35%</span>
+      <div class="case-preview-box" style="background:#15120c">
+        <svg viewBox="0 0 120 120" width="100" height="110">
+          <rect x="10" y="15" width="60" height="85" rx="3" fill="#cbb38e"/>
+          <rect x="35" y="25" width="60" height="85" rx="3" fill="#a8926d" stroke="#f59e0b"/>
+          <text x="65" y="70" font-family="'Cinzel'" font-size="10" fill="#fff" font-weight="700">2 CASES</text>
+        </svg>
+      </div>
+      <div class="case-id-tag">THE DETECTIVE DUO PACK</div>
+      <h3 class="case-title-main">The Dual Investigation Bundle</h3>
+      <p class="case-synopsis">
+        Get both Case #014 (Hauz Khas) AND Case #009 (Goa Villa) packaged in a collector's metal-cornered evidence box with an official forensic magnifying lens.
+      </p>
+      <ul class="case-specs-list">
+        <li>Total Playtime: <span>6+ Hours of Thrill</span></li>
+        <li>Bonus Item: <span>Forensic UV & Magnifying Lens Included</span></li>
+        <li>Delivery: <span>Free Priority Express Shipping</span></li>
+      </ul>
+      <div class="case-card-footer">
+        <div class="price-container">
+          <span class="price-current">₹2,299</span>
+          <span class="price-cut">₹3,499</span>
+        </div>
+        <button class="btn-claim-case" style="background:#f59e0b;color:#000" onclick="addToCart('The Dual Investigation Bundle', 2299)">Claim Bundle</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: CORKBOARD EVIDENCE BOARD (CUSTOMER REVIEWS) -->
+<section class="corkboard-sec" id="reviews">
+  <div class="sec-eyebrow">Case Evidence Board</div>
+  <h2 class="sec-heading">What Detectives Are Saying Across Delhi NCR</h2>
+  <p class="sec-desc">Over 4,200 cases solved by urban professionals, couples, and true-crime enthusiasts.</p>
+
+  <div class="corkboard-canvas">
+    <!-- REVIEW 1 -->
+    <div class="cork-card" style="--rot:-2deg;">
+      <div class="pin-dot"></div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-quote">
+        "Ordered this for a Friday date night in Gurgaon. We poured two glasses of wine, spread all the crime scene Polaroids across the carpet, and didn't touch our phones for 3 solid hours. When we caught Rohan's alibi lie, we literally cheered out loud!"
+      </p>
+      <div class="reviewer-profile">
+        <span class="reviewer-name">Riddhima & Siddharth</span>
+        <span>DLF Phase 5, Gurgaon</span>
+      </div>
+    </div>
+
+    <!-- REVIEW 2 -->
+    <div class="cork-card" style="--rot:1.5deg;">
+      <div class="pin-dot"></div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-quote">
+        "I was tired of spending ₹4,000 at noisy bars where you can't even talk. This was 10x more thrilling. The autopsy and the toxicology reports look disturbingly authentic. Cannot wait for Case 009 to arrive!"
+      </p>
+      <div class="reviewer-profile">
+        <span class="reviewer-name">Aditya Sen (Software Engg)</span>
+        <span>Indiranagar, Bangalore</span>
+      </div>
+    </div>
+
+    <!-- REVIEW 3 -->
+    <div class="cork-card" style="--rot:-1deg;">
+      <div class="pin-dot"></div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-quote">
+        "Played it solo on a rainy Sunday evening with lo-fi rain sound on. Sifting through the WhatsApp chat logs and DND toll slips made me feel like Byomkesh Bakshi in modern Delhi. Absolutely worth every rupee."
+      </p>
+      <div class="reviewer-profile">
+        <span class="reviewer-name">Prerna Mehra</span>
+        <span>South Extension, Delhi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: FAQ ACCORDION -->
+<section class="faq-sec" id="faq">
+  <div class="sec-eyebrow">Field Guide & FAQ</div>
+  <h2 class="sec-heading">Frequently Asked Questions</h2>
+
+  <div class="faq-item active" onclick="toggleFaq(this)">
+    <div class="faq-question">
+      Can I play this game completely alone?
+      <span>+</span>
+    </div>
+    <div class="faq-answer">
+      Yes! Nearly 45% of our detectives play solo as an immersive, screen-free evening puzzle. It works equally well for date nights (2 players) or small weekend game nights (3 to 6 players).
+    </div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-question">
+      Do I have to destroy or tear any evidence to play?
+      <span>+</span>
+    </div>
+    <div class="faq-answer">
+      No. Nothing is torn, destroyed, or written on permanently. Once you solve it, you can repackage everything and pass it along to friends, flatmates, or family members.
+    </div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-question">
+      How fast does it deliver in Delhi NCR and other cities?
+      <span>+</span>
+    </div>
+    <div class="faq-answer">
+      All orders placed before 3:00 PM dispatch same-day from our Delhi fulfillment hub. Delhi NCR delivers in 24 hours. Mumbai, Bangalore, Pune, and Hyderabad deliver in 48 hours via Bluedart Express.
+    </div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-question">
+      What happens if we get completely stuck on a clue?
+      <span>+</span>
+    </div>
+    <div class="faq-answer">
+      Every case file comes with a private QR code link to the Delhi Crime Branch online hint system. You can request progressive hints for Objective 1, 2, or 3 without spoiling the killer's identity!
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">DOSSIER ARCHIVES</div>
+      <p style="line-height:1.6;margin-bottom:16px;">
+        India's premier physical true-crime investigation tabletop series. Dispatched in confidential sealed packaging from New Delhi.
+      </p>
+      <p style="font-family:var(--font-mono);font-size:11px;">© 2026 DOSSIER CRIME LABS · ALL RIGHTS RESERVED.</p>
+    </div>
+    <div>
+      <h5 style="color:#fff;font-family:var(--font-mono);font-size:12px;margin-bottom:12px;text-transform:uppercase;">Investigations</h5>
+      <p style="margin-bottom:8px;"><a href="#catalog" style="color:inherit;text-decoration:none;">Case #014: Hauz Khas</a></p>
+      <p style="margin-bottom:8px;"><a href="#catalog" style="color:inherit;text-decoration:none;">Case #009: Goa Villa</a></p>
+      <p><a href="#catalog" style="color:inherit;text-decoration:none;">The Detective Duo Pack</a></p>
+    </div>
+    <div>
+      <h5 style="color:#fff;font-family:var(--font-mono);font-size:12px;margin-bottom:12px;text-transform:uppercase;">Detectives</h5>
+      <p style="margin-bottom:8px;"><a href="#locker" style="color:inherit;text-decoration:none;">Evidence Locker</a></p>
+      <p style="margin-bottom:8px;"><a href="#how-it-works" style="color:inherit;text-decoration:none;">Rules of Play</a></p>
+      <p><a href="#reviews" style="color:inherit;text-decoration:none;">Case Reviews</a></p>
+    </div>
+    <div>
+      <h5 style="color:#fff;font-family:var(--font-mono);font-size:12px;margin-bottom:12px;text-transform:uppercase;">Dispatch & Support</h5>
+      <p style="margin-bottom:8px;">Delhi NCR Hub: Okhla Phase III</p>
+      <p style="margin-bottom:8px;">Bluedart Express Courier</p>
+      <p style="color:var(--amber-hazard);">support@dossiercrimes.in</p>
+    </div>
+  </div>
+</footer>
+
+<!-- EVIDENCE LIGHTBOX PREVIEW MODAL -->
+<div class="evidence-modal-backdrop" id="evidenceModal" onclick="closeEvidencePreview(event)">
+  <div class="evidence-modal-card" onclick="event.stopPropagation()">
+    <button style="position:absolute;top:20px;right:20px;background:none;border:none;color:#9ca3af;font-size:24px;cursor:pointer;" onclick="closeEvidencePreview()">&times;</button>
+    <div style="font-family:var(--font-mono);font-size:11px;color:var(--amber-hazard);letter-spacing:0.14em;margin-bottom:8px;">EVIDENCE ARCHIVE PREVIEW</div>
+    <h3 style="font-family:var(--font-serif);font-size:24px;color:#fff;margin-bottom:16px;">What's Inside Your Physical Evidence File:</h3>
+    
+    <div style="background:#f4ece1;color:#111;padding:20px;border-radius:8px;font-family:var(--font-typewriter);font-size:12px;line-height:1.6;margin-bottom:20px;max-height:300px;overflow-y:auto;">
+      <strong>[DOCUMENT CLASSIFICATION: POLICE FORM 41-B]</strong><br>
+      STATION: Hauz Khas Special Investigation Cell<br>
+      RE: Post-Mortem Toxicology Report #901-TX<br><br>
+      • Blood Alcohol Content: 0.02% (Sober)<br>
+      • Identified Compound: Concentrated Potassium Cyanide derivative.<br>
+      • Forensic finding: Ingestion occurred via liquid medium approximately 45 minutes prior to cardiac arrest.<br>
+      • Note: Two wine glasses found on kitchen island. Only one glass contained residue. Glass #2 had been wiped clean with a microfiber cloth...
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted);">Physical high-grade textured paper + glossy photos included in box.</span>
+      <button class="btn-order-nav" onclick="closeEvidencePreview(); addToCart('Case #014: The Hauz Khas Locked Room', 1299)">Order Case File</button>
+    </div>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-backdrop" id="cartBackdrop" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3 style="font-family:var(--font-serif);font-size:20px;">Your Evidence Bag</h3>
+    <button style="background:none;border:none;color:#9ca3af;font-size:24px;cursor:pointer;" onclick="closeCart()">&times;</button>
+  </div>
+
+  <div class="cart-items-wrap" id="cartItemsWrap"></div>
+
+  <div style="border-top:1px solid var(--border);padding-top:20px;">
+    <!-- Promo Code Row -->
+    <div class="promo-row">
+      <input type="text" class="promo-input" id="promoInput" placeholder="Code (Try DELHI200)">
+      <button class="promo-btn" onclick="applyPromo()">Apply</button>
+    </div>
+    <div id="promoNotice" style="font-size:11px;color:#10b981;font-family:var(--font-mono);margin-bottom:12px;display:none;">
+      Promo applied: ₹200 OFF!
+    </div>
+
+    <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:700;margin-bottom:12px;">
+      <span>Total</span>
+      <span id="cartTotalText">₹1,299</span>
+    </div>
+    <p style="font-family:var(--font-mono);font-size:11px;color:var(--text-dim);margin-bottom:16px;">
+      ⚡ Delhi NCR delivers tomorrow. Cash on Delivery (COD) & UPI accepted.
+    </p>
+    <button class="btn-checkout-now" onclick="openCheckoutModal()">Proceed To Secure Dispatch</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="checkout-modal-backdrop" id="checkoutModal" onclick="closeCheckoutModal(event)">
+  <div class="checkout-modal-card" onclick="event.stopPropagation()">
+    <button style="position:absolute;top:20px;right:20px;background:none;border:none;color:#9ca3af;font-size:24px;cursor:pointer;" onclick="closeCheckoutModal()">&times;</button>
+    <div style="font-family:var(--font-mono);font-size:11px;color:var(--red-stamp);letter-spacing:0.12em;margin-bottom:6px;">OFFICIAL DISPATCH PROTOCOL</div>
+    <h3 style="font-family:var(--font-serif);font-size:24px;color:#fff;margin-bottom:20px;">Dispatch Your Confidential Case File</h3>
+
+    <div id="orderForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Detective Full Name</label>
+          <input type="text" class="form-input" id="custName" placeholder="e.g. Anupam Nath">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone (For Bluedart OTP)</label>
+          <input type="tel" class="form-input" id="custPhone" placeholder="e.g. 98110XXXXX">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Delivery Address (Delhi NCR / All India)</label>
+        <input type="text" class="form-input" id="custAddress" placeholder="Flat No, Building, Sector / Colony">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">PIN Code (e.g. 110016 / 122002)</label>
+          <input type="text" class="form-input" id="custPin" placeholder="PIN Code" oninput="checkPinCode(this.value)">
+          <div id="pinStatus" style="font-size:11px;font-family:var(--font-mono);color:var(--amber-hazard);margin-top:4px;"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">City</label>
+          <input type="text" class="form-input" id="custCity" value="New Delhi">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Select Payment Method</label>
+        <div class="payment-selector">
+          <div class="pay-pill active" onclick="selectPay(this, 'COD')">Cash On Delivery (COD)</div>
+          <div class="pay-pill" onclick="selectPay(this, 'UPI')">Instant UPI (GPay / PhonePe)</div>
+        </div>
+      </div>
+
+      <button class="btn-checkout-now" onclick="submitFinalOrder()">Confirm & Dispatch Order</button>
+    </div>
+
+    <!-- Order Success View -->
+    <div id="orderSuccess" style="display:none;text-align:center;padding:24px 0;">
+      <div style="width:60px;height:60px;background:rgba(16,185,129,0.15);border:2px solid #10b981;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;color:#10b981;font-size:28px;">✓</div>
+      <h3 style="font-family:var(--font-serif);font-size:24px;color:#fff;margin-bottom:8px;">Case File Dispatched!</h3>
+      <p style="font-family:var(--font-mono);font-size:13px;color:var(--amber-hazard);margin-bottom:16px;">TRACKING ID: #DL-2026-BLUEDART-8819</p>
+      <p style="font-size:14px;color:#9ca3af;max-width:440px;margin:0 auto 24px;line-height:1.6;">
+        Your confidential evidence dossier has been queued for dispatch. You will receive an SMS confirmation with the police station clearance seal. Prepare your desk for Saturday night!
+      </p>
+      <button class="btn-order-nav" onclick="closeCheckoutModal()">Back To Headquarters</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// State
+let cart = [
+  { name: "Case #014: The Hauz Khas Locked Room", price: 1299 }
+];
+let discount = 0;
+
+// Atmospheric Audio Generator using Web Audio API (Rain Noir effect)
+let audioCtx = null;
+let isAudioPlaying = false;
+let noiseNode = null;
+
+function toggleAtmosphericAudio() {
+  const btn = document.getElementById('audioToggleBtn');
+  const label = document.getElementById('audioStatusText');
+
+  if (!isAudioPlaying) {
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const bufferSize = audioCtx.sampleRate * 2;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let lastOut = 0.0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        data[i] = (lastOut + (0.02 * white)) / 1.02;
+        lastOut = data[i];
+        data[i] *= 3.5;
+      }
+      noiseNode = audioCtx.createBufferSource();
+      noiseNode.buffer = buffer;
+      noiseNode.loop = true;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 800;
+
+      noiseNode.connect(filter);
+      filter.connect(audioCtx.destination);
+      noiseNode.start(0);
+
+      isAudioPlaying = true;
+      btn.classList.add('active');
+      label.innerText = 'Rain Playing ♫';
+    } catch(e) {
+      console.log('Audio init error', e);
+    }
+  } else {
+    if (audioCtx) {
+      audioCtx.close();
+      audioCtx = null;
+    }
+    isAudioPlaying = false;
+    btn.classList.remove('active');
+    label.innerText = 'Rain Noir Audio';
+  }
+}
+
+// Locker Tabs
+function switchLockerTab(tabId) {
+  document.querySelectorAll('.locker-tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+
+  event.target.classList.add('active');
+  document.getElementById('tab-' + tabId).classList.add('active');
+}
+
+// Mini Game Clue Checker
+function checkClue(option, el) {
+  const feedback = document.getElementById('feedbackMsg');
+  const allBtns = document.querySelectorAll('.option-btn');
+  allBtns.forEach(b => b.classList.remove('correct', 'wrong'));
+
+  if (option === 2) {
+    el.classList.add('correct');
+    feedback.className = 'show-correct';
+    feedback.innerHTML = `<strong>✔ BRILLIANT DEDUCTION, DETECTIVE!</strong><br>
+    Hauz Khas to DND is only 11 km (18 mins at 1 AM). If Rohan left at 01:15 AM and reached at 02:40 AM, he has an unexplained 67-minute gap. The murder was committed at 02:15 AM! You just cracked Objective 1.`;
+  } else {
+    el.classList.add('wrong');
+    feedback.className = 'show-wrong';
+    feedback.innerHTML = `<strong>✖ INCORRECT LEAD.</strong><br>
+    Look closely at the timestamps on Exhibit B. Calculate the driving time from 01:15 AM to 02:40 AM for an 11 km midnight trip.`;
+  }
+}
+
+// FAQ Toggle
+function toggleFaq(el) {
+  el.classList.toggle('active');
+}
+
+// Evidence Modal
+function openEvidencePreview() {
+  document.getElementById('evidenceModal').classList.add('open');
+}
+function closeEvidencePreview(e) {
+  document.getElementById('evidenceModal').classList.remove('open');
+}
+
+// Cart Drawer
+function openCart() {
+  document.getElementById('cartBackdrop').classList.add('open');
+  document.getElementById('cartDrawer').classList.add('open');
+}
+function closeCart() {
+  document.getElementById('cartBackdrop').classList.remove('open');
+  document.getElementById('cartDrawer').classList.remove('open');
+}
+
+function addToCart(name, price) {
+  cart.push({ name, price });
+  renderCart();
+  openCart();
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  renderCart();
+}
+
+function applyPromo() {
+  const code = document.getElementById('promoInput').value.trim().toUpperCase();
+  if (code === 'DELHI200' || code === 'DELHIREOPENS') {
+    discount = 200;
+    document.getElementById('promoNotice').style.display = 'block';
+    renderCart();
+  } else {
+    alert('Invalid code. Use DELHI200 for ₹200 off!');
+  }
+}
+
+function renderCart() {
+  const wrap = document.getElementById('cartItemsWrap');
+  const countSpan = document.getElementById('cartCount');
+  countSpan.innerText = cart.length;
+  wrap.innerHTML = '';
+  let sum = 0;
+
+  cart.forEach((item, idx) => {
+    sum += item.price;
+    const div = document.createElement('div');
+    div.className = 'cart-item-card';
+    div.innerHTML = `
+      <div style="width:36px;height:42px;background:#cbb38e;border-radius:3px;display:flex;align-items:center;justify-content:center;color:#000;font-weight:700;font-size:10px;">FILE</div>
+      <div class="cart-item-desc">
+        <div class="cart-item-title">${item.name}</div>
+        <div class="cart-item-price">₹${item.price.toLocaleString('en-IN')}</div>
+      </div>
+      <button style="background:none;border:none;color:#6b7280;cursor:pointer;font-size:18px;" onclick="removeItem(${idx})">&times;</button>
+    `;
+    wrap.appendChild(div);
+  });
+
+  const finalTotal = Math.max(0, sum - discount);
+  document.getElementById('cartTotalText').innerText = '₹' + finalTotal.toLocaleString('en-IN');
+}
+
+// Checkout Modal
+function openCheckoutModal() {
+  closeCart();
+  document.getElementById('checkoutModal').classList.add('open');
+}
+function closeCheckoutModal() {
+  document.getElementById('checkoutModal').classList.remove('open');
+}
+
+function selectPay(el, method) {
+  document.querySelectorAll('.pay-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function checkPinCode(val) {
+  const status = document.getElementById('pinStatus');
+  if (val.length === 6) {
+    if (val.startsWith('11') || val.startsWith('12') || val.startsWith('20')) {
+      status.innerText = "✓ Delhi NCR Detected: Delivered Tomorrow by 4 PM (Bluedart Express)";
+      status.style.color = "#10b981";
+    } else {
+      status.innerText = "✓ All India Express: Delivered in 48 Hours";
+      status.style.color = "#f59e0b";
+    }
+  } else {
+    status.innerText = "";
+  }
+}
+
+function submitFinalOrder() {
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const address = document.getElementById('custAddress').value.trim();
+
+  if (!name || !phone || !address) {
+    alert("Please fill in your name, contact phone, and delivery address to dispatch the file.");
+    return;
+  }
+
+  document.getElementById('orderForm').style.display = 'none';
+  document.getElementById('orderSuccess').style.display = 'block';
+}
+
+// Initial Run
+renderCart();
+</script>
+
+</body>
+</html>
