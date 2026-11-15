@@ -1425,6 +1425,186 @@
       .nav-links { display: none; }
       .hero-metrics-bar { grid-template-columns: 1fr 1fr; }
     }
+
+    /* ==========================================================================
+       INTERACTIVE 3D SPATIAL STORYTELLING & PERSPECTIVE TILT ENGINE
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-3d-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.82;
+    }
+
+    .hero-section .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 3D Perspective Card Core */
+    .tilt-card-3d {
+      position: relative;
+      transform-style: preserve-3d;
+      perspective: 1200px;
+      will-change: transform, box-shadow;
+      transition: transform 0.12s cubic-bezier(0.2, 0, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* Smooth transition reset on mouse leave */
+    .tilt-card-3d.tilt-resetting {
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease !important;
+    }
+
+    /* Neutralize static hover transform on vault cards so 3D engine controls physics */
+    .tilt-card-3d.vault-item-card:hover {
+      transform: none;
+    }
+
+    /* Specular Light Glare */
+    .card-glare-overlay {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 12;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(circle 420px at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.08) 45%, transparent 80%);
+      mix-blend-mode: overlay;
+    }
+
+    .tilt-card-3d:hover .card-glare-overlay {
+      opacity: 1;
+    }
+
+    /* Spatial Dimensional Layering (translateZ) */
+    .tilt-card-3d .cs-top-strip,
+    .tilt-card-3d .vault-item-meta {
+      transform-style: preserve-3d;
+    }
+
+    .tilt-card-3d .cs-brand-badge,
+    .tilt-card-3d .vault-type-badge,
+    .tilt-card-3d .tag-mono {
+      transform: translateZ(28px);
+      transition: transform 0.2s ease;
+    }
+
+    .tilt-card-3d .cs-result-banner,
+    .tilt-card-3d .vault-result-pill,
+    .tilt-card-3d .hero-credo-banner {
+      transform: translateZ(36px);
+      transition: transform 0.2s ease;
+    }
+
+    .tilt-card-3d .cs-media-frame,
+    .tilt-card-3d .vault-card-thumb {
+      transform: translateZ(24px);
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+      box-shadow: 0 18px 40px -10px rgba(15, 23, 42, 0.22);
+    }
+
+    .tilt-card-3d .pillar-box,
+    .tilt-card-3d .vault-concept-box,
+    .tilt-card-3d .cs-narrative {
+      transform: translateZ(16px);
+      transition: transform 0.2s ease;
+    }
+
+    .tilt-card-3d .hero-profile-img-wrap {
+      transform: translateZ(38px);
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+      box-shadow: 0 16px 32px -6px rgba(16, 185, 129, 0.3);
+    }
+
+    .tilt-card-3d .hero-profile-quote {
+      transform: translateZ(24px);
+      transition: transform 0.2s ease;
+    }
+
+    .tilt-card-3d .btn,
+    .tilt-card-3d .btn-primary,
+    .tilt-card-3d .btn-secondary,
+    .tilt-card-3d .btn-inspect {
+      transform: translateZ(36px);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* Ambient Dynamic Glowing Backlights behind Case Study Media */
+    .cs-media-frame {
+      position: relative;
+    }
+
+    .cs-media-frame::before {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.22), rgba(59, 130, 246, 0.14), transparent 72%);
+      border-radius: calc(var(--radius-lg) + 10px);
+      z-index: -1;
+      opacity: 0.65;
+      filter: blur(18px);
+      transition: opacity 0.35s ease, filter 0.35s ease, transform 0.35s ease;
+      transform: translateZ(-10px);
+    }
+
+    .cs-card:hover .cs-media-frame::before {
+      opacity: 1;
+      filter: blur(24px);
+      transform: translateZ(-10px) scale(1.05);
+    }
+
+    /* Ambient glow for vault cards */
+    .vault-item-card {
+      position: relative;
+    }
+
+    .vault-item-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(59, 130, 246, 0.05) 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .vault-item-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Mobile / Touch Responsive Guard */
+    @media (hover: none) or (max-width: 991px) {
+      .tilt-card-3d {
+        transform: none !important;
+        perspective: none !important;
+      }
+      .card-glare-overlay {
+        display: none !important;
+      }
+      .tilt-card-3d .cs-brand-badge,
+      .tilt-card-3d .vault-type-badge,
+      .tilt-card-3d .tag-mono,
+      .tilt-card-3d .cs-result-banner,
+      .tilt-card-3d .vault-result-pill,
+      .tilt-card-3d .cs-media-frame,
+      .tilt-card-3d .vault-card-thumb,
+      .tilt-card-3d .hero-profile-img-wrap,
+      .tilt-card-3d .hero-profile-quote,
+      .tilt-card-3d .btn {
+        transform: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1462,6 +1642,7 @@
        HERO SECTION
        ========================================================================== -->
   <header class="hero-section" id="hero">
+    <canvas id="hero3DCanvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
     <div class="container">
       <div class="hero-eyebrow">
         <span class="tag-mono tag-live">Active in Meta Ad Library</span>
@@ -1515,7 +1696,8 @@
         </div>
 
         <div class="hero-right">
-          <div class="hero-profile-card">
+          <div class="hero-profile-card tilt-card-3d">
+            <div class="card-glare-overlay"></div>
             <div class="hero-profile-img-wrap">
               <img src="assets/logos/anupam_portrait.png" alt="Anupam Nath - Creative Strategist">
             </div>
@@ -1547,7 +1729,8 @@
       </div>
 
       <!-- CASE STUDY 1: FRANKLY WEARING (20,000+ CREATOR AI MOTION ENGINE) -->
-      <article class="cs-card">
+      <article class="cs-card tilt-card-3d">
+        <div class="card-glare-overlay"></div>
         <div class="cs-top-strip">
           <div class="cs-brand-badge">
             <span class="cs-brand-name">FRANKLY WEARING</span>
@@ -1610,7 +1793,8 @@
       </article>
 
       <!-- CASE STUDY 2: KYARI (SHARK TANK S1 PLANTERS) -->
-      <article class="cs-card">
+      <article class="cs-card tilt-card-3d">
+        <div class="card-glare-overlay"></div>
         <div class="cs-top-strip">
           <div class="cs-brand-badge">
             <span class="cs-brand-name">KYARI</span>
@@ -1673,7 +1857,8 @@
       </article>
 
       <!-- CASE STUDY 3: TATA PLAY FIBER (MULTI-CITY HYPER-LOCAL ROLLOUT) -->
-      <article class="cs-card">
+      <article class="cs-card tilt-card-3d">
+        <div class="card-glare-overlay"></div>
         <div class="cs-top-strip">
           <div class="cs-brand-badge">
             <span class="cs-brand-name">TATA PLAY FIBER</span>
@@ -1736,7 +1921,8 @@
       </article>
 
       <!-- CASE STUDY 4: HIDE & LEATHER (B1G2 FESTIVE MEME) -->
-      <article class="cs-card">
+      <article class="cs-card tilt-card-3d">
+        <div class="card-glare-overlay"></div>
         <div class="cs-top-strip">
           <div class="cs-brand-badge">
             <span class="cs-brand-name">HIDE &amp; LEATHER</span>
@@ -1828,7 +2014,7 @@
       <div class="vault-grid" id="vaultGrid">
 
         <!-- 1. Frankly Wearing: AI Motion -->
-        <div class="vault-item-card" data-category="video" data-id="frankly-ai" onclick="openTheatre('frankly-ai')">
+        <div class="vault-item-card tilt-card-3d" data-category="video" data-id="frankly-ai" onclick="openTheatre('frankly-ai')">
           <div class="vault-card-thumb">
             <span class="tag-mono tag-lime vault-type-badge">Archetype: AI Motion</span>
             <video src="assets/creatives/videos/frankly_ai_living_artwork.mp4" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()"></video>
@@ -1858,7 +2044,7 @@
         </div>
 
         <!-- 2. Kyari: Self-Watering Mechanism -->
-        <div class="vault-item-card" data-category="static" data-id="kyari-plants" onclick="openTheatre('kyari-plants')">
+        <div class="vault-item-card tilt-card-3d" data-category="static" data-id="kyari-plants" onclick="openTheatre('kyari-plants')">
           <div class="vault-card-thumb">
             <span class="tag-mono tag-lime vault-type-badge">Archetype: Mechanism</span>
             <img src="assets/creatives/statics/kyari_self_watering_mechanism.png" alt="Kyari Self-Watering Planters">
@@ -1888,7 +2074,7 @@
         </div>
 
         <!-- 3. Tata Play Fiber: Navi Mumbai -->
-        <div class="vault-item-card" data-category="special" data-id="tpf-navi-mumbai" onclick="openTheatre('tpf-navi-mumbai')">
+        <div class="vault-item-card tilt-card-3d" data-category="special" data-id="tpf-navi-mumbai" onclick="openTheatre('tpf-navi-mumbai')">
           <div class="vault-card-thumb">
             <span class="tag-mono tag-lime vault-type-badge">Archetype: Geo-Targeted DR</span>
             <video src="assets/creatives/videos/tpf_hyperlocal_navi_mumbai.mp4" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()"></video>
@@ -1918,7 +2104,7 @@
         </div>
 
         <!-- 4. Hide & Leather: Handcrafted Festive Shoes -->
-        <div class="vault-item-card" data-category="static" data-id="hnl-shoes" onclick="openTheatre('hnl-shoes')">
+        <div class="vault-item-card tilt-card-3d" data-category="static" data-id="hnl-shoes" onclick="openTheatre('hnl-shoes')">
           <div class="vault-card-thumb">
             <span class="tag-mono tag-lime vault-type-badge">Archetype: Offer Framing</span>
             <img src="assets/creatives/statics/hide_and_leather_festive_bogo_shoes.png" alt="Hide & Leather Handcrafted Festive Shoes">
@@ -1948,7 +2134,7 @@
         </div>
 
         <!-- 5. Hide & Leather: B1G2 Diwali Meme Ad -->
-        <div class="vault-item-card" data-category="video" data-id="hnl-meme" onclick="openTheatre('hnl-meme')">
+        <div class="vault-item-card tilt-card-3d" data-category="video" data-id="hnl-meme" onclick="openTheatre('hnl-meme')">
           <div class="vault-card-thumb">
             <span class="tag-mono tag-lime vault-type-badge">Archetype: Pattern Interrupt</span>
             <video src="assets/creatives/videos/hide_and_leather_b1g2_meme_ad.mp4" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()"></video>
@@ -1978,7 +2164,7 @@
         </div>
 
         <!-- 6. Three Sixty: Luxury Bar Cabinet -->
-        <div class="vault-item-card" data-category="special" data-id="threesixty-bar" onclick="openTheatre('threesixty-bar')">
+        <div class="vault-item-card tilt-card-3d" data-category="special" data-id="threesixty-bar" onclick="openTheatre('threesixty-bar')">
           <div class="vault-card-thumb">
             <span class="tag-mono tag-lime vault-type-badge">Archetype: High-Ticket ASMR</span>
             <video src="assets/creatives/videos/threesixty_luxury_bar_craft.mp4" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()"></video>
@@ -2008,7 +2194,7 @@
         </div>
 
         <!-- 7. HOKIPO: Reupholstery vs Slipcover -->
-        <div class="vault-item-card" data-category="static" data-id="hokipo-cover" onclick="openTheatre('hokipo-cover')">
+        <div class="vault-item-card tilt-card-3d" data-category="static" data-id="hokipo-cover" onclick="openTheatre('hokipo-cover')">
           <div class="vault-card-thumb">
             <span class="tag-mono tag-lime vault-type-badge">Archetype: Economic Arbitrage</span>
             <img src="assets/creatives/statics/hokipo_sofa_reupholstery_vs_cover.png" alt="HOKIPO Sofa Cover vs Reupholstery">
@@ -2038,7 +2224,7 @@
         </div>
 
         <!-- 8. Honest Energy: Protein Water Video Reel -->
-        <div class="vault-item-card" data-category="video" data-id="honest-energy" onclick="openTheatre('honest-energy')">
+        <div class="vault-item-card tilt-card-3d" data-category="video" data-id="honest-energy" onclick="openTheatre('honest-energy')">
           <div class="vault-card-thumb">
             <span class="tag-mono tag-lime vault-type-badge">Archetype: Category Disruption Reel</span>
             <video src="assets/creatives/videos/honest_energy_reels_ad.mp4" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()"></video>
@@ -2068,7 +2254,7 @@
         </div>
 
         <!-- 9. Mattress Fitness: Spine Health -->
-        <div class="vault-item-card" data-category="static" data-id="mattress-spine" onclick="openTheatre('mattress-spine')">
+        <div class="vault-item-card tilt-card-3d" data-category="static" data-id="mattress-spine" onclick="openTheatre('mattress-spine')">
           <div class="vault-card-thumb">
             <span class="tag-mono tag-lime vault-type-badge">Archetype: Medical Anatomy</span>
             <img src="assets/creatives/statics/mattress_fitness_spine_health.png" alt="Mattress Fitness Spine Health">
@@ -2098,7 +2284,7 @@
         </div>
 
         <!-- 10. Tresnova: Combed Cotton Kidswear -->
-        <div class="vault-item-card" data-category="static" data-id="tresnova-kid" onclick="openTheatre('tresnova-kid')">
+        <div class="vault-item-card tilt-card-3d" data-category="static" data-id="tresnova-kid" onclick="openTheatre('tresnova-kid')">
           <div class="vault-card-thumb">
             <span class="tag-mono tag-lime vault-type-badge">Archetype: Problem-Aware Kidswear</span>
             <img src="assets/creatives/statics/tresnova_kidswear_combed_cotton_ad.png" alt="Tresnova Kidswear Combed Cotton">
@@ -2128,7 +2314,7 @@
         </div>
 
         <!-- 11. GD Goenka: Admissions -->
-        <div class="vault-item-card" data-category="static" data-id="gd-goenka" onclick="openTheatre('gd-goenka')">
+        <div class="vault-item-card tilt-card-3d" data-category="static" data-id="gd-goenka" onclick="openTheatre('gd-goenka')">
           <div class="vault-card-thumb">
             <span class="tag-mono tag-lime vault-type-badge">Archetype: High-Intent Institutional</span>
             <img src="assets/creatives/statics/gd_goenka_admissions_overview.png" alt="GD Goenka School Admissions Direct Response">
@@ -2769,6 +2955,333 @@
         closeLegalModal();
       }
     });
+
+    /* ==========================================================================
+       INTERACTIVE 3D HERO CANVAS & PERSPECTIVE TILT SCRIPT
+       ========================================================================== */
+    (function init3DHeroAndTilt() {
+      // --- 1. Interactive 3D Canvas in Hero ---
+      const canvas = document.getElementById('hero3DCanvas');
+      const hero = document.getElementById('hero');
+      if (!canvas || !hero) return;
+
+      const ctx = canvas.getContext('2d');
+      let width = 0, height = 0, cx = 0, cy = 0;
+      let dpr = 1;
+      let animId = null;
+      let isVisible = true;
+      let mouseX = 0, mouseY = 0;
+      let targetRotX = 0, targetRotY = 0;
+      let curRotX = 0, curRotY = 0;
+
+      // Check reduced motion preference
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 3D Nodes Constellation
+      const NODE_COUNT = 48;
+      const nodes = [];
+      const fov = 650;
+
+      // Tactical 3D floating markers
+      const tacticalTokens = [
+        { text: '⚡ 3-SEC HOOK', x: 260, y: -120, z: -80, vx: 0.15, vy: -0.1 },
+        { text: '44.6% THUMBSTOP', x: -300, y: 140, z: 60, vx: -0.12, vy: 0.12 },
+        { text: 'ADVANTAGE+ SCALE', x: 320, y: 160, z: -40, vx: 0.1, vy: 0.14 },
+        { text: 'AI LIVING ART', x: -280, y: -160, z: 90, vx: -0.14, vy: -0.08 },
+        { text: 'CONSUMER PSYCHOLOGY', x: 20, y: -240, z: -20, vx: 0.08, vy: 0.1 }
+      ];
+
+      function initNodes() {
+        nodes.length = 0;
+        const spreadX = Math.max(width * 0.85, 800);
+        const spreadY = Math.max(height * 0.85, 500);
+        for (let i = 0; i < NODE_COUNT; i++) {
+          nodes.push({
+            x: (Math.random() - 0.5) * spreadX,
+            y: (Math.random() - 0.5) * spreadY,
+            z: (Math.random() - 0.5) * 450,
+            baseX: 0,
+            baseY: 0,
+            baseZ: 0,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+            vz: (Math.random() - 0.5) * 0.35,
+            radius: 2 + Math.random() * 2.5,
+            color: Math.random() > 0.4 ? 'rgba(16, 185, 129,' : 'rgba(14, 165, 233,'
+          });
+          nodes[i].baseX = nodes[i].x;
+          nodes[i].baseY = nodes[i].y;
+          nodes[i].baseZ = nodes[i].z;
+        }
+      }
+
+      function resize() {
+        const rect = hero.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        cx = width / 2;
+        cy = height / 2;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.scale(dpr, dpr);
+        if (nodes.length === 0) initNodes();
+      }
+
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+
+      // Mouse tracking over hero
+      hero.addEventListener('mousemove', (e) => {
+        const rect = hero.getBoundingClientRect();
+        mouseX = e.clientX - rect.left - cx;
+        mouseY = e.clientY - rect.top - cy;
+        targetRotY = (mouseX / cx) * 0.32;
+        targetRotX = -(mouseY / cy) * 0.28;
+      }, { passive: true });
+
+      hero.addEventListener('mouseleave', () => {
+        targetRotX = 0;
+        targetRotY = 0;
+      }, { passive: true });
+
+      // 3D Orbital wireframe geometry (central creative strategy gyro)
+      let gyroAngle = 0;
+
+      function render() {
+        if (!isVisible) return;
+
+        ctx.clearRect(0, 0, width, height);
+
+        // Smooth camera damping
+        curRotX += (targetRotX - curRotX) * 0.05;
+        curRotY += (targetRotY - curRotY) * 0.05;
+
+        const cosY = Math.cos(curRotY);
+        const sinY = Math.sin(curRotY);
+        const cosX = Math.cos(curRotX);
+        const sinX = Math.sin(curRotX);
+
+        if (!prefersReducedMotion) {
+          gyroAngle += 0.006;
+        }
+
+        // Draw 3D Rotating Gyro Rings in background (Center-Right bias)
+        const gyroCenterX = cx * 0.45;
+        const gyroCenterY = 0;
+        const ringRadii = [140, 200, 270];
+
+        ringRadii.forEach((r, idx) => {
+          ctx.beginPath();
+          const segments = 48;
+          const tiltOffset = idx * (Math.PI / 3) + gyroAngle * (idx % 2 === 0 ? 1 : -0.7);
+          let firstPoint = true;
+
+          for (let s = 0; s <= segments; s++) {
+            const theta = (s / segments) * Math.PI * 2;
+            let rx = Math.cos(theta) * r;
+            let ry = Math.sin(theta) * r * Math.sin(tiltOffset);
+            let rz = Math.sin(theta) * r * Math.cos(tiltOffset);
+
+            // Apply camera rotations
+            let x1 = (rx + gyroCenterX) * cosY + rz * sinY;
+            let z1 = -(rx + gyroCenterX) * sinY + rz * cosY;
+            let y2 = (ry + gyroCenterY) * cosX - z1 * sinX;
+            let z2 = (ry + gyroCenterY) * sinX + z1 * cosX;
+
+            const scale = fov / (fov + z2 + 350);
+            const px = x1 * scale + cx;
+            const py = y2 * scale + cy;
+
+            if (firstPoint) {
+              ctx.moveTo(px, py);
+              firstPoint = false;
+            } else {
+              ctx.lineTo(px, py);
+            }
+          }
+          ctx.strokeStyle = idx === 0 ? 'rgba(16, 185, 129, 0.14)' : idx === 1 ? 'rgba(14, 165, 233, 0.10)' : 'rgba(99, 102, 241, 0.07)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        });
+
+        // Projected nodes list
+        const projected = [];
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          if (!prefersReducedMotion) {
+            n.x += n.vx;
+            n.y += n.vy;
+            n.z += n.vz;
+
+            // Soft elastic bounds
+            const boundX = width * 0.55;
+            const boundY = height * 0.55;
+            if (n.x > boundX || n.x < -boundX) n.vx *= -1;
+            if (n.y > boundY || n.y < -boundY) n.vy *= -1;
+            if (n.z > 220 || n.z < -220) n.vz *= -1;
+          }
+
+          // 3D Rotation
+          const x1 = n.x * cosY + n.z * sinY;
+          const z1 = -n.x * sinY + n.z * cosY;
+          const y2 = n.y * cosX - z1 * sinX;
+          const z2 = n.y * sinX + z1 * cosX;
+
+          const scale = fov / (fov + z2 + 350);
+          const px = x1 * scale + cx;
+          const py = y2 * scale + cy;
+
+          projected.push({
+            px, py, z2, scale,
+            radius: n.radius * scale,
+            color: n.color
+          });
+        }
+
+        // Draw connections between nearby projected nodes
+        const maxDist = 120;
+        ctx.lineWidth = 0.75;
+        for (let i = 0; i < projected.length; i++) {
+          for (let j = i + 1; j < projected.length; j++) {
+            const p1 = projected[i];
+            const p2 = projected[j];
+            const dx = p1.px - p2.px;
+            const dy = p1.py - p2.py;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < maxDist) {
+              const alpha = (1 - dist / maxDist) * 0.18 * Math.min(p1.scale, p2.scale);
+              ctx.strokeStyle = `rgba(16, 185, 129, ${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.moveTo(p1.px, p1.py);
+              ctx.lineTo(p2.px, p2.py);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Draw nodes
+        for (let i = 0; i < projected.length; i++) {
+          const p = projected[i];
+          const alpha = Math.max(0.12, Math.min(0.65, (p.scale - 0.4) * 0.9));
+          ctx.fillStyle = `${p.color} ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(p.px, p.py, Math.max(1.2, p.radius), 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Draw Floating Tactical Markers in 3D Perspective
+        tacticalTokens.forEach((token) => {
+          if (!prefersReducedMotion) {
+            token.x += token.vx;
+            token.y += token.vy;
+            if (token.x > 400 || token.x < -400) token.vx *= -1;
+            if (token.y > 250 || token.y < -250) token.vy *= -1;
+          }
+
+          const x1 = token.x * cosY + token.z * sinY;
+          const z1 = -token.x * sinY + token.z * cosY;
+          const y2 = token.y * cosX - z1 * sinX;
+          const z2 = token.y * sinX + z1 * cosX;
+
+          const scale = fov / (fov + z2 + 350);
+          const px = x1 * scale + cx;
+          const py = y2 * scale + cy;
+
+          const alpha = Math.max(0.15, Math.min(0.55, (scale - 0.5) * 0.8));
+          ctx.save();
+          ctx.font = `600 ${Math.max(9, Math.round(10.5 * scale))}px var(--font-mono, monospace)`;
+          ctx.fillStyle = `rgba(16, 185, 129, ${alpha.toFixed(2)})`;
+          ctx.fillText(token.text, px, py);
+          ctx.restore();
+        });
+
+        if (!prefersReducedMotion) {
+          animId = requestAnimationFrame(render);
+        }
+      }
+
+      // Intersection Observer to stop render loop when hero is off-screen
+      const heroObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          isVisible = entry.isIntersecting;
+          if (isVisible && !animId && !prefersReducedMotion) {
+            animId = requestAnimationFrame(render);
+          } else if (!isVisible && animId) {
+            cancelAnimationFrame(animId);
+            animId = null;
+          }
+        });
+      }, { threshold: 0.05 });
+      heroObserver.observe(hero);
+
+      // Start render
+      render();
+
+      // --- 2. Physics-Based 3D Card Tilt with Specular Glare ---
+      const tiltCards = document.querySelectorAll('.tilt-card-3d');
+      const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+      if (!isTouch && window.innerWidth >= 992) {
+        tiltCards.forEach(card => {
+          // Ensure specular glare overlay exists
+          let glare = card.querySelector('.card-glare-overlay');
+          if (!glare) {
+            glare = document.createElement('div');
+            glare.className = 'card-glare-overlay';
+            card.prepend(glare);
+          }
+
+          let isHovered = false;
+          const maxRot = card.classList.contains('cs-card') ? 7 : 10;
+
+          card.addEventListener('mouseenter', () => {
+            isHovered = true;
+            card.classList.remove('tilt-resetting');
+          });
+
+          card.addEventListener('mousemove', (e) => {
+            if (!isHovered) return;
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const normalX = (x / rect.width) * 2 - 1; // -1 to 1
+            const normalY = (y / rect.height) * 2 - 1; // -1 to 1
+
+            const rotX = -normalY * maxRot;
+            const rotY = normalX * maxRot;
+
+            const glareX = (x / rect.width) * 100;
+            const glareY = (y / rect.height) * 100;
+
+            const shadowX = -rotY * 1.5;
+            const shadowY = rotX * 1.5 + 16;
+
+            card.style.setProperty('--glare-x', `${glareX.toFixed(1)}%`);
+            card.style.setProperty('--glare-y', `${glareY.toFixed(1)}%`);
+            card.style.transform = `perspective(1200px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015) translateY(-4px)`;
+            card.style.boxShadow = `${shadowX.toFixed(1)}px ${shadowY.toFixed(1)}px 36px -10px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(16, 185, 129, 0.16)`;
+          });
+
+          card.addEventListener('mouseleave', () => {
+            isHovered = false;
+            card.classList.add('tilt-resetting');
+            card.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1) translateY(0px)';
+            card.style.boxShadow = '';
+            setTimeout(() => {
+              if (!isHovered) {
+                card.classList.remove('tilt-resetting');
+                card.style.transform = '';
+              }
+            }, 550);
+          });
+        });
+      }
+    })();
   </script>
 </body>
 </html>
