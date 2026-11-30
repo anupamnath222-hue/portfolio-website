@@ -267,14 +267,14 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 16px;
       list-style: none;
       margin: 0;
       padding: 0;
     }
 
     .nav-link {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--text-muted);
       white-space: nowrap;
@@ -1532,9 +1532,14 @@
 
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 24px;
       margin-top: 40px;
+    }
+    @media (max-width: 900px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .service-card {
@@ -1831,6 +1836,308 @@ html, body {
   }
 }
 
+
+/* ==========================================================================
+   AI AGENT SYSTEMS & AUTOMATION LAB SECTION
+   ========================================================================== */
+.ai-systems-section {
+  padding: 88px 0;
+  background: #080D1A;
+  color: #F8FAFC;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ai-systems-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(204, 255, 0, 0.05) 0%, rgba(8, 13, 26, 0) 70%);
+  pointer-events: none;
+}
+
+.ai-systems-section .section-title {
+  color: #FFFFFF;
+}
+
+.ai-systems-section .section-subtitle {
+  color: #94A3B8;
+}
+
+.ai-credo-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(204, 255, 0, 0.25);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  margin-bottom: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.ai-credo-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #F1F5F9;
+  flex: 1;
+  min-width: 280px;
+}
+
+.ai-credo-text strong {
+  color: var(--accent-lime);
+}
+
+.ai-credo-stat {
+  display: flex;
+  gap: 24px;
+}
+
+.ai-stat-pill {
+  text-align: right;
+}
+
+.ai-stat-num {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--accent-lime);
+  display: block;
+}
+
+.ai-stat-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #94A3B8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ai-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  margin-bottom: 48px;
+}
+
+.ai-card {
+  background: #0F172A;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.ai-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(204, 255, 0, 0.4);
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.5);
+}
+
+.ai-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ai-card-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent-lime);
+  background: rgba(204, 255, 0, 0.1);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(204, 255, 0, 0.2);
+}
+
+.ai-card-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.ai-card-desc {
+  font-size: 14.5px;
+  color: #94A3B8;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.ai-pipeline-box {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+
+.ai-pipeline-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #64748B;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.ai-pipeline-flow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.ai-flow-step {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: #E2E8F0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ai-flow-arrow {
+  color: var(--accent-lime);
+  font-weight: 700;
+}
+
+.ai-card-impact {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 16px;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ai-impact-label {
+  font-size: 13px;
+  color: #E2E8F0;
+  font-weight: 600;
+}
+
+.ai-impact-metric {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-lime);
+  background: rgba(204, 255, 0, 0.12);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.ai-prototype-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.ai-btn-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.ai-btn-lime {
+  background: var(--accent-lime);
+  color: #0F172A;
+}
+
+.ai-btn-lime:hover {
+  background: #D9FF33;
+  transform: translateY(-1px);
+}
+
+.ai-btn-dark {
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.ai-btn-dark:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+}
+
+.ai-hub-footer {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-xl);
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.ai-hub-info h4 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 6px;
+}
+
+.ai-hub-info p {
+  font-size: 14px;
+  color: #94A3B8;
+  margin: 0;
+}
+
+.ai-hub-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .ai-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .ai-credo-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ai-credo-stat {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .ai-stat-pill {
+    text-align: left;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1844,15 +2151,16 @@ html, body {
         <img src="assets/logos/anupam_cup_studio_light.png" alt="Anupam Nath" class="nav-avatar">
         <div class="nav-brand-text">
           <span class="nav-name">Anupam Nath</span>
-          <span class="nav-role">Creative Strategist · Delhi, India</span>
+          <span class="nav-role">AI Systems &amp; Creative Strategy · Delhi</span>
         </div>
       </div>
 
       <ul class="nav-links">
         <li><a href="#case-studies" class="nav-link">Case Studies</a></li>
+        <li><a href="#ai-systems" class="nav-link">AI &amp; Automation</a></li>
         <li><a href="#vault" class="nav-link">Archetypes</a></li>
         <li><a href="#methodology" class="nav-link">Framework</a></li>
-        <li><a href="#capabilities" class="nav-link">Capabilities</a></li>
+        <li><a href="apps-tools.html" class="nav-link">Tools &amp; Apps</a></li>
         <li><a href="#about" class="nav-link">About</a></li>
       </ul>
 
@@ -1871,23 +2179,23 @@ html, body {
   <header class="hero-section" id="hero">
     <div class="container">
       <div class="hero-eyebrow">
-        <span class="tag-mono tag-live">Advantage+ Performance Architecture</span>
-        <span class="tag-mono tag-lime">Delhi, India · 5+ Years DR Creative Strategy</span>
-        <span class="tag-mono tag-dark">Consumer Psychology · AI Motion · Direct Response</span>
+        <span class="tag-mono tag-live">AI-Augmented Creative Architecture</span>
+        <span class="tag-mono tag-lime">Delhi, India · Creative Strategist &amp; AI Systems Architect</span>
+        <span class="tag-mono tag-dark">Consumer Psychology · Multi-Agent Workflows · Direct Response</span>
       </div>
 
       <div class="hero-grid">
         <div class="hero-left">
           <div class="hero-credo-banner">
-            ⚡ "Your media buyer is just clicking buttons in Advantage+. The ad creative is doing 100% of the actual targeting."
+            ⚡ "In the era of AI agents, creative execution is cheap. Strategic diagnosis, deep psychological hooks, and automated growth workflows are what scale 8-figure businesses."
           </div>
 
           <h1 class="hero-title">
-            I make ads that people <span class="highlight-lime">actually watch</span> instead of swiping past in 0.4 seconds.
+            I engineer direct-response creative and <span class="highlight-lime">autonomous AI workflows</span> that solve core business bottlenecks.
           </h1>
 
           <p class="hero-desc">
-            Senior Performance Creative Strategist with <strong>5+ years</strong> of making DTC ads on Meta that don't look or smell like ads. No corporate buzzwords, no vanity views, just raw consumer psychology, unhinged 3-second hooks, and creative that actually prints ROAS for brands like <strong>Frankly Wearing</strong>, <strong>Tata Play Fiber</strong>, <strong>Kyari</strong> (Shark Tank S1 pitch), <strong>Three Sixty</strong>, and <strong>HOKIPO</strong>.
+            Senior Performance Creative Strategist &amp; AI Systems Architect with <strong>5+ years</strong> bridging consumer psychology with custom AI agent pipelines. Directed <strong>450+ production-ready briefs</strong> scaling <strong>₹2.5Cr+ in profitable ad spend</strong> across <strong>25+ high-growth brands</strong> (Frankly Wearing, Tata Play Fiber, Kyari Shark Tank S1, Three Sixty, HOKIPO) while engineering automated tools and open-source workflows that save growth teams hundreds of hours.
           </p>
 
           <div class="hero-cta-group">
@@ -1895,8 +2203,12 @@ html, body {
               <span>View Case Studies</span>
               <span>↓</span>
             </a>
-            <a href="https://wa.me/918473932498?text=Hi%20Anupam,%20let%27s%20discuss%20our%20Meta%20creative%20pipeline." target="_blank" class="btn btn-outline">
-              <span>WhatsApp Direct Chat</span>
+            <a href="#ai-systems" class="btn btn-outline" style="border-color: var(--accent-lime); color: var(--text-primary);">
+              <span>AI Agent Lab</span>
+              <span>⚡</span>
+            </a>
+            <a href="https://wa.me/918473932498?text=Hi%20Anupam,%20let%27s%20discuss%20our%20Meta%20creative%20and%20AI%20pipeline." target="_blank" class="btn btn-outline">
+              <span>WhatsApp Direct</span>
               <span>↗</span>
             </a>
           </div>
@@ -1915,8 +2227,8 @@ html, body {
               <span class="hero-metric-label">Production Briefs</span>
             </div>
             <div class="hero-metric-item">
-              <span class="hero-metric-num">3.8x</span>
-              <span class="hero-metric-label">Avg Blended ROAS</span>
+              <span class="hero-metric-num">100+ Hrs</span>
+              <span class="hero-metric-label">Saved Monthly via AI</span>
             </div>
           </div>
         </div>
@@ -1927,9 +2239,9 @@ html, body {
               <img src="assets/logos/anupam_cup_studio_light.png" alt="Anupam Nath - Creative Strategist">
             </div>
             <h3 class="hero-profile-name">Anupam Nath</h3>
-            <span class="hero-profile-role">Senior Performance Creative Strategist</span>
+            <span class="hero-profile-role">Senior Creative Strategist &amp; AI Systems Architect</span>
             <div class="hero-profile-quote">
-              "If your ad looks like an ad, people scroll. If your 3-second hook doesn't punch someone in the thumb, Zuckerberg takes your daily budget and gives you zero sales. After 5+ years and 450+ briefs, I fix the ads so the algorithm actually has something that converts."
+              "Anyone can prompt an AI model for 50 generic ad variants in 10 minutes. The real battle is diagnosing the unspoken customer friction, testing distinct psychological angles, and engineering automated agent workflows so growth teams ship winning creative without burning hundreds of manual hours."
             </div>
           </div>
         </div>
@@ -2221,6 +2533,190 @@ html, body {
   </section>
 
   <!-- ==========================================================================
+       AI AGENT SYSTEMS & AUTOMATION LAB SECTION
+       ========================================================================== -->
+  <section class="ai-systems-section" id="ai-systems">
+    <div class="container">
+      <div class="section-header-block">
+        <div class="section-eyebrow">
+          <span class="tag-mono tag-lime">The 2026 Competitive Advantage</span>
+          <span class="tag-mono tag-dark">Autonomous Workflows &amp; Tooling Lab</span>
+        </div>
+        <h2 class="section-title">AI Agent Systems &amp; Growth Automation Architecture</h2>
+        <p class="section-subtitle">
+          Generative AI commoditized raw asset creation. The modern moat is broad strategic diagnosis, deep consumer psychology, and automated agent pipelines that eliminate operational drag and scale creative velocity.
+        </p>
+      </div>
+
+      <div class="ai-credo-box">
+        <div class="ai-credo-text">
+          ⚡ <strong>Strategic Builder Manifesto:</strong> "Anyone can prompt an AI model for 50 generic ad variants. The real battle is diagnosing the unspoken customer friction, testing non-overlapping psychological angles, and engineering automated agent workflows so teams ship winning creative without burning hundreds of manual hours."
+        </div>
+        <div class="ai-credo-stat">
+          <div class="ai-stat-pill">
+            <span class="ai-stat-num">35 Mins</span>
+            <span class="ai-stat-label">From 4 Days Research</span>
+          </div>
+          <div class="ai-stat-pill">
+            <span class="ai-stat-num">100+ Hrs</span>
+            <span class="ai-stat-label">Saved Monthly / Brand</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-grid">
+        <!-- Workflow 01: Multi-Agent Sentiment & Friction Miner -->
+        <div class="ai-card">
+          <div>
+            <div class="ai-card-header">
+              <span class="ai-card-num">01 · Qualitative Mining</span>
+              <span class="tag-mono tag-lime" style="font-size: 10px;">Multi-Agent Python</span>
+            </div>
+            <h3 class="ai-card-title">Multi-Agent Customer Friction &amp; Sentiment Miner</h3>
+            <p class="ai-card-desc">
+              Replaces 20+ hours of manual review digging with an autonomous 3-agent pipeline. Scrapes 5,000+ Reddit threads, Amazon 1-star reviews, and Meta comment feeds, stripping promotional noise to extract authentic customer anxieties, price-math hesitations, and unspoken emotional objections.
+            </p>
+            <div class="ai-pipeline-box">
+              <span class="ai-pipeline-label">Autonomous Agent Pipeline Flow</span>
+              <div class="ai-pipeline-flow">
+                <span class="ai-flow-step">Raw Reviews &amp; Social Feeds</span>
+                <span class="ai-flow-arrow">→</span>
+                <span class="ai-flow-step">Agent 1: Noise Purge</span>
+                <span class="ai-flow-arrow">→</span>
+                <span class="ai-flow-step">Agent 2: Emotional Clustering</span>
+                <span class="ai-flow-arrow">→</span>
+                <span class="ai-flow-step">6 Non-Overlapping Angles</span>
+              </div>
+            </div>
+          </div>
+          <div class="ai-card-impact">
+            <span class="ai-impact-label">Team Velocity Impact</span>
+            <span class="ai-impact-metric">4 Days → 35 Mins Qualitative Sprint</span>
+          </div>
+        </div>
+
+        <!-- Workflow 02: Creative OS Automated Briefing Engine -->
+        <div class="ai-card">
+          <div>
+            <div class="ai-card-header">
+              <span class="ai-card-num">02 · Creative Direction</span>
+              <span class="tag-mono tag-lime" style="font-size: 10px;">n8n · Claude · Figma API</span>
+            </div>
+            <h3 class="ai-card-title">Creative OS: Automated Brief-to-Storyboard Engine</h3>
+            <p class="ai-card-desc">
+              Eliminates the traditional agency bottleneck between strategic hypotheses and creator execution. Transforms raw angle hypotheses into second-by-second UGC video scripts, native TikTok/Reels pacing cues, dynamic typography overlays, and frictionless value-stack offers.
+            </p>
+            <div class="ai-pipeline-box">
+              <span class="ai-pipeline-label">Automated Storyboard Architecture</span>
+              <div class="ai-pipeline-flow">
+                <span class="ai-flow-step">Hypothesis Matrix</span>
+                <span class="ai-flow-arrow">→</span>
+                <span class="ai-flow-step">Hook Generation (0-3s)</span>
+                <span class="ai-flow-arrow">→</span>
+                <span class="ai-flow-step">B-Roll Visual Directives</span>
+                <span class="ai-flow-arrow">→</span>
+                <span class="ai-flow-step">Ready-to-Shoot Brief</span>
+              </div>
+            </div>
+          </div>
+          <div class="ai-card-impact">
+            <span class="ai-impact-label">Production Output</span>
+            <span class="ai-impact-metric">450+ Briefs Directed · 75% Faster Delivery</span>
+          </div>
+        </div>
+
+        <!-- Workflow 03: Algorithmic Creative Decay & Fatigue Predictor -->
+        <div class="ai-card">
+          <div>
+            <div class="ai-card-header">
+              <span class="ai-card-num">03 · Performance Monitoring</span>
+              <span class="tag-mono tag-lime" style="font-size: 10px;">Meta Marketing API · Webhooks</span>
+            </div>
+            <h3 class="ai-card-title">Algorithmic Creative Decay &amp; Fatigue Predictor</h3>
+            <p class="ai-card-desc">
+              Solves the profit leak where media buyers only catch ad fatigue after blended CPA spikes by 40%. Automatically monitors hourly Thumbstop decay (3s video views / impressions), outbound CTR degradation, and frequency velocity, firing Slack alerts 48 hours before account ROAS deteriorates.
+            </p>
+            <div class="ai-pipeline-box">
+              <span class="ai-pipeline-label">Metric Anomaly Detection Loop</span>
+              <div class="ai-pipeline-flow">
+                <span class="ai-flow-step">Meta Hourly Stream</span>
+                <span class="ai-flow-arrow">→</span>
+                <span class="ai-flow-step">Thumbstop Decay Slope</span>
+                <span class="ai-flow-arrow">→</span>
+                <span class="ai-flow-step">Frequency Saturation</span>
+                <span class="ai-flow-arrow">→</span>
+                <span class="ai-flow-step">Auto-Queue Iteration</span>
+              </div>
+            </div>
+          </div>
+          <div class="ai-card-impact">
+            <span class="ai-impact-label">Budget Protection</span>
+            <span class="ai-impact-metric">48-Hour Early Warning · Zero Blind Spend</span>
+          </div>
+        </div>
+
+        <!-- Workflow 04: Open-Source Builder Lab & Live Web Prototypes -->
+        <div class="ai-card">
+          <div>
+            <div class="ai-card-header">
+              <span class="ai-card-num">04 · Builder Mindset</span>
+              <span class="tag-mono tag-lime" style="font-size: 10px;">Lovable · Replit · GitHub</span>
+            </div>
+            <h3 class="ai-card-title">Open-Source Builder Lab &amp; Live Web Prototypes</h3>
+            <p class="ai-card-desc">
+              I don't just write strategy in Google Docs; I build working software to solve real friction. From digital cognitive overload to chaotic transit navigation, I ship live web applications and open-source tooling using modern AI coding agents and full-stack frameworks.
+            </p>
+            <div class="ai-pipeline-box">
+              <span class="ai-pipeline-label">Shipped Live Products</span>
+              <div class="ai-pipeline-flow">
+                <span class="ai-flow-step">⚡ Zapo: Content-to-Action Engine</span>
+                <span class="ai-flow-step">🚆 Station Savvy: Plain-Language Transit</span>
+                <span class="ai-flow-step">🛠 Open-Source Angle Matrix Repos</span>
+              </div>
+            </div>
+            <div class="ai-prototype-links">
+              <a href="https://mind-digester-app.lovable.app" target="_blank" class="ai-btn-sm ai-btn-lime">
+                <span>Try Zapo Live</span>
+                <span>↗</span>
+              </a>
+              <a href="https://station-savvy-track.lovable.app/" target="_blank" class="ai-btn-sm ai-btn-dark">
+                <span>Try Station Savvy</span>
+                <span>↗</span>
+              </a>
+              <a href="apps-tools.html" class="ai-btn-sm ai-btn-dark">
+                <span>Explore Builder Lab</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+          <div class="ai-card-impact" style="margin-top: 20px;">
+            <span class="ai-impact-label">Open-Source Code</span>
+            <a href="https://github.com/anupamnath222-hue" target="_blank" style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-decoration: none;">GitHub (@anupamnath222-hue) ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-hub-footer">
+        <div class="ai-hub-info">
+          <h4>Looking to automate your growth marketing pipeline?</h4>
+          <p>I design custom AI agent workflows, creative OS operating systems, and sentiment mining pipelines for 8-figure DTC brands.</p>
+        </div>
+        <div class="ai-hub-actions">
+          <a href="apps-tools.html" class="btn btn-outline" style="border-color: rgba(255, 255, 255, 0.2); color: #FFFFFF;">
+            <span>Explore Tools &amp; Prototypes</span>
+            <span>→</span>
+          </a>
+          <a href="https://wa.me/918473932498?text=Hi%20Anupam,%20interested%20in%20your%20AI%20agent%20workflows%20and%20creative%20strategy." target="_blank" class="btn btn-primary">
+            <span>Discuss AI Workflows</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==========================================================================
        CREATIVE ARCHETYPES VAULT
        ========================================================================== -->
   <section class="vault-section" id="vault">
@@ -2449,9 +2945,9 @@ html, body {
       <div class="method-grid">
         <div class="method-card">
           <span class="method-num">01</span>
-          <h4 class="method-title">Unspoken Friction &amp; Sentiment Mining</h4>
+          <h4 class="method-title">Multi-Agent Friction &amp; Sentiment Mining</h4>
           <p class="method-desc">
-            We systematically mine category conversations, customer feedback, and post-purchase hesitation patterns to uncover the exact silent objections preventing cold prospects from checking out.
+            We deploy autonomous AI scraper agents to parse 5,000+ customer reviews, Reddit debates, and post-purchase surveys: clustering raw customer anxieties into core psychological friction points in 35 minutes instead of 4 days.
           </p>
         </div>
 
@@ -2459,23 +2955,23 @@ html, body {
           <span class="method-num">02</span>
           <h4 class="method-title">Cognitive Angle Matrix &amp; Persona Hypothesis</h4>
           <p class="method-desc">
-            We architect 6 to 8 non-overlapping psychological hooks per sprint: mapping skeptic objections, price-math justifications, and aspirational triggers to distinct buyer cohorts.
+            Human strategic psychology maps the mined friction into 6 to 8 non-overlapping direct-response angles per sprint: counter-arguing skeptic objections, anchoring price-math justifications, and targeting specific buyer cohorts.
           </p>
         </div>
 
         <div class="method-card">
           <span class="method-num">03</span>
-          <h4 class="method-title">Direct-Response Scripting &amp; Creative Direction</h4>
+          <h4 class="method-title">Creative OS Scripting &amp; Storyboard Generation</h4>
           <p class="method-desc">
-            We deliver second-by-second production briefs with proven 0 to 3s thumbstop hooks, native mobile pacing, objection-demolishing B-roll, and frictionless value-stack offers.
+            Our automated Creative OS converts validated angles into second-by-second UGC creator scripts with proven 0 to 3s thumbstop visual hooks, native mobile pacing, objection-demolishing B-roll, and frictionless value-stack offers.
           </p>
         </div>
 
         <div class="method-card">
           <span class="method-num">04</span>
-          <h4 class="method-title">Andromeda Machine Learning Scale &amp; Variation</h4>
+          <h4 class="method-title">Advantage+ Distribution &amp; Predictive Fatigue Monitor</h4>
           <p class="method-desc">
-            We deploy diverse visual formats into broad Meta Advantage+ delivery, letting algorithmic proxy targeting find distinct high-intent buyer cohorts and graduating winners into evergreen BAU scaling.
+            We launch into Meta Andromeda broad delivery backed by automated webhook monitors tracking 3-second Thumbstop decay to queue fresh angle iterations 48 hours before CPA spikes.
           </p>
         </div>
       </div>
@@ -2504,26 +3000,27 @@ html, body {
             <span class="tag-mono tag-dark">Direct-Response Creative Strategist</span>
           </div>
 
-          <h3>I build performance creative engines that solve business problems.</h3>
+          <h3>I build performance creative engines and AI agent workflows that solve business problems.</h3>
 
           <p>
             Hi, I'm Anupam. Over the past 5+ years, I've bridged the gap between consumer psychology, creative storytelling, and hard paid media unit economics: directing <strong>450+ production-ready briefs</strong> across <strong>25+ high-growth brands</strong> including Frankly Wearing, Kyari, Tata Play Fiber, HOKIPO, and Three Sixty.
           </p>
 
           <p>
-            I don't make ads that look pretty in pitch decks and lose money in Ads Manager. In modern Meta Advantage+ and Andromeda retrieval architecture, <strong>the creative is the targeting</strong>. My job is to diagnose why your cold prospects are abandoning, engineer distinct psychological angles that disarm their skepticism, and scale profitable ad spend without auction fatigue.
+            In today's landscape, generative AI has commoditized raw asset creation: anyone can prompt an image or video in seconds. The real moat is broad strategic diagnosis, deep customer empathy, and <strong>autonomous AI agent systems</strong> that eliminate operational gridlock for marketing teams. I build tools, open-source workflow pipelines, and direct-response engines that solve real business bottlenecks.
           </p>
 
           <div class="about-toolbox">
-            <div class="toolbox-title">Creative Strategy Stack &amp; Workflow</div>
+            <div class="toolbox-title">Creative Strategy &amp; AI Automation Stack</div>
             <div class="toolbox-pills">
-              <span class="tool-pill">Meta Ads Manager &amp; Andromeda Retargeting</span>
-              <span class="tool-pill">Motion App &amp; Creative Analytics</span>
+              <span class="tool-pill">Meta Ads Manager &amp; Andromeda Advantage+</span>
+              <span class="tool-pill">Python &amp; Multi-Agent Workflow Pipelines</span>
+              <span class="tool-pill">n8n Growth Automation &amp; Webhooks</span>
               <span class="tool-pill">Customer Psychology &amp; Sentiment Mining</span>
-              <span class="tool-pill">UGC Creator Briefing &amp; Scripting</span>
-              <span class="tool-pill">Generative AI Motion Prototyping</span>
-              <span class="tool-pill">Figma Visual Storyboards</span>
-              <span class="tool-pill">Premiere Pro &amp; CapCut Direction</span>
+              <span class="tool-pill">UGC Creator Scripting &amp; Creative OS</span>
+              <span class="tool-pill">Claude Code, Replit &amp; AI Prototyping</span>
+              <span class="tool-pill">Motion App &amp; Creative Decay Analytics</span>
+              <span class="tool-pill">Figma Storyboards &amp; CapCut Direction</span>
             </div>
           </div>
         </div>
@@ -2614,7 +3111,40 @@ html, body {
           </a>
         </div>
 
-        <!-- Capability 3: Multi-Market Adaptation & Localization -->
+        <!-- Capability 3: Autonomous AI Agent Workflows & Creative OS -->
+        <div class="service-card">
+          <div>
+            <span class="service-badge badge-pop">AI Engineering</span>
+            <h3 class="service-title">Autonomous AI Agent Workflows &amp; Creative OS</h3>
+            <p class="service-desc">
+              Building custom multi-agent pipelines and automated tools that eliminate operational lag: converting 5,000+ customer reviews into direct-response briefs in 35 minutes.
+            </p>
+            <ul class="service-deliverables-list">
+              <li class="service-deliverable-item">
+                <span class="service-check">✓</span>
+                <span>Multi-agent Python pipelines parsing Reddit, Amazon, and Meta comments for friction</span>
+              </li>
+              <li class="service-deliverable-item">
+                <span class="service-check">✓</span>
+                <span>Automated Creative OS converting angle matrices into second-by-second UGC video briefs</span>
+              </li>
+              <li class="service-deliverable-item">
+                <span class="service-check">✓</span>
+                <span>Algorithmic Meta Marketing API fatigue alerts queueing fresh iterations 48h early</span>
+              </li>
+              <li class="service-deliverable-item">
+                <span class="service-check">✓</span>
+                <span>Open-source tooling and full-stack web prototypes built to solve industry pain points</span>
+              </li>
+            </ul>
+          </div>
+          <a href="#ai-systems" class="btn btn-outline">
+            <span>Explore AI Workflows</span>
+            <span>⚡</span>
+          </a>
+        </div>
+
+        <!-- Capability 4: Multi-Market Adaptation & Localization -->
         <div class="service-card">
           <div>
             <span class="service-badge badge-norm">Cross-Border Growth</span>
